@@ -322,6 +322,5 @@ if __name__ == "__main__":
     docs_dir = OUT / "docs"
     docs_dir.mkdir(parents=True, exist_ok=True)
     copy_site_assets(docs_dir)
-    build_data_json(docs_dir)
     write_readme()
     print(f"Populated clean repository and docs assets in {OUT}")
