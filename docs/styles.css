@@ -42,8 +42,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  height: 58px;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  min-height: 58px;
+  padding: 10px 22px;
 }
 .brand {
   font-weight: 800;
@@ -354,7 +356,7 @@ body {
   position: relative;
   background: #fff;
   border-radius: 14px;
-  padding: 18px;
+  padding: 40px 18px 18px;
   max-width: 92vw;
   max-height: 92vh;
   text-align: center;
