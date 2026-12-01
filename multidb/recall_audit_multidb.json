@@ -1,0 +1,12 @@
+{
+ "total_raw_refs_across_19_sources": 2185,
+ "in_scope_2020plus_per_source": 623,
+ "in_scope_2020plus_unique": 560,
+ "old_tier1_799_hits_unique": 93,
+ "new_unique_screened_hits_unique": 451,
+ "new_tier1_elig_hits_unique": 448,
+ "new_tier1_elig_hits_per_source": 506,
+ "old_recall_pct": 16.6,
+ "new_recall_pct": 80.0,
+ "new_recall_per_source_pct": 81.2
+}

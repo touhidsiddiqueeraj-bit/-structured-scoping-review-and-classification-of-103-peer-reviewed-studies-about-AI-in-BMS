@@ -1,0 +1,29 @@
+{
+ "raw_by_db": {
+  "OpenAlex": 19789,
+  "Crossref": 15000,
+  "DOAJ": 3178,
+  "EuropePMC": 1020
+ },
+ "total_raw": 38987,
+ "removed_missing_doi": 425,
+ "removed_outside_2019_2026": 0,
+ "removed_short_title": 47,
+ "valid_pre_dedupe": 38515,
+ "duplicates_removed_total": 12181,
+ "unique_screened": 26334,
+ "excluded_title_gate": 14711,
+ "retained_after_title_gate": 11623,
+ "excluded_venue_or_type": 618,
+ "retained_after_venue_screen": 11005,
+ "excluded_scope": 1396,
+ "excluded_scope_breakdown": {
+  "scope screening: grid_infra_pe": 456,
+  "scope screening: materials_chem": 460,
+  "scope screening: pure_classical_non_ml": 319,
+  "scope screening: grid_or_other_storage": 74,
+  "scope screening: non_li_battery": 73,
+  "scope screening: erratum/correction/editorial": 14
+ },
+ "tier1_eligible": 9609
+}

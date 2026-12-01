@@ -1,0 +1,593 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-\do_}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{lineno}
+\IfFileExists{newtxtext.sty}{%
+  \usepackage{newtxtext}
+  \usepackage{newtxmath}
+}{%
+  \usepackage[T1]{fontenc}
+  \usepackage{tgtermes}
+  \usepackage{mathptmx}
+}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+% reduce overfull/underfull boxes in justified text
+\tolerance=2000
+\emergencystretch=1em
+\hbadness=3000
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Validation practice in machine-learning battery management research: a multi-database scoping review of 9,609 eligible studies with in-depth classification and stratified replication audit\par}
+
+\vspace{1.4em}
+{\large Hussain Touhid Siddiquee\textsuperscript{1,*}\quad Syeda Salsabil Islam\textsuperscript{1}\quad Jasimul Islam Chowdhury\textsuperscript{1}\par}
+
+\vspace{0.9em}
+{\small
+\textsuperscript{1}\,Department of Electrical and Electronic Engineering, Leading University,\\
+Ragibnagar, Kamal Bazar, South Surma, Sylhet 3112, Bangladesh\\[0.4em]
+\textsuperscript{*}\,Corresponding author: Hussain Touhid Siddiquee, ORCID 0009-0002-8804-6195\\
+touhidsiddiqueeraj@gmail.com\quad|\quad+880 1930 317225\\[0.4em]
+Co-author ORCIDs:\quad S.S.I. 0009-0000-2658-273X\quad|\quad J.I.C. 0009-0002-1678-9993
+\par}
+\end{center}
+
+\vspace{0.8em}
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{0.6em}
+\noindent\textbf{Abstract}
+
+\noindent Machine learning (ML) is now a load-bearing component of battery management systems (BMS), yet the validation practices behind published accuracy claims are rarely examined. Guided by a Population--Concept--Context framework and PRISMA-ScR reporting (no review protocol was pre-registered; search strings, rules, codebook, and logs are released in Supporting Information), we conducted an uncapped multi-database scoping review across OpenAlex, Crossref, DOAJ, and Europe PMC (2019--2026; 38,987 raw records, 26,334 unique records screened, 9,609 Tier-1 eligible journal studies). Multi-database expansion raised benchmark recall from 16.6\% to 80.0\% (448/560 references) and captured all 103 curated Tier-2a studies organically. After adjudicating eight Round-2 full-text discrepancies in Tier 2a (86 primary-application studies, 17 reviews; two-round reliability $\kappa$ = 0.92--1.00), only 8 of 86 primary studies (9.3\%) validate online or on real vehicles; 16 (18.6\%) use within-cell or k-fold splits that can leak trajectory information; 38 (44.2\%) rely on private laboratory data; and 23 (26.7\%) concentrate on three shared public benchmarks. Physics-informed/hybrid and other method families show no detectable difference in validation stringency (36.4\% versus 53.1\% strong protocols, Fisher's exact p = 0.22; 80\% power only for $\ge$33 percentage-point gaps). A probability-stratified multi-database replication cohort (Tier 2b, n = 100 across databases and functions) verified 75.8\% mechanical screening precision (47/62 evidence-bearing studies) and replicated both the weak-split share (20.8\% versus 18.6\% among determinable primaries, p = 0.775) and scarce online testing (5.0\%, p = 0.501), while exposing paywall and abstract reporting opacity (38\% title-only; 16 of 40 in-scope primaries not reporting split isolation). We map these gaps onto UN GTR 20, GB 38031-2025, ISO 26262, and ISO/PAS 8800, propose a twelve-item reporting checklist, and release all search scripts, corpora, audit logs, and replication sheets.
+
+\vspace{0.9em}
+\noindent\textbf{Keywords:} machine learning; battery management system; lithium-ion battery; state of charge; state of health; remaining useful life
+
+\vspace{0.5em}
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{1.2em}
+\doublespacing
+\linenumbers
+
+\section{Introduction}
+
+\subsection{The battery management problem}
+
+Lithium-ion batteries now anchor three converging transitions --- electrified road transport, renewable-heavy stationary storage, and the electrification of aerospace and marine systems --- and in each the battery is an actively managed asset whose usable capacity, lifetime, and safety depend on real-time operating decisions. The battery management system (BMS) is the embedded cyber-physical layer that makes those decisions --- sensing, state estimation, protection, balancing, and charging negotiation \cite{r1}. The difficulty stems from the fact that the quantities that matter most --- state of charge (SOC), state of health (SOH), internal temperature, and the onset of degradation or fault mechanisms --- are not directly measurable and must be inferred from noisy, partially observable terminal measurements under widely varying conditions. Model-based approaches built on equivalent-circuit or electrochemical models face a persistent fidelity-versus-tractability trade-off, and their parameters drift as cells age \cite{r2}. It is in this inference-and-decision layer that machine learning has made its most forceful entry, and the stakes are highest in transportation electrification: electric-vehicle packs face automotive safety expectations --- UN Global Technical Regulation (GTR) 20 on electric-vehicle safety (in-vehicle rechargeable electrical energy storage systems), GB 38031 on traction battery safety requirements, and ISO 26262 on functional safety of electric/electronic systems --- that make state estimation, degradation prognosis, and fault detection safety-relevant BMS functions, not research add-ons. Section 9 returns to these three standards and maps each estimation function to the property the standard actually demands (detection reliability, gradient/temperature limits, protection timing) --- the mapping that turns the validation findings of this review into vehicle-level stakes.
+
+Machine learning entered battery management through estimation on hand-engineered features. Two studies then reset expectations. Severson and colleagues predicted the entire cycle life of lithium-ion cells with a median test error near 9\% from the first hundred cycles alone, on a public dataset of 124 cells \cite{r3}. Attia and colleagues demonstrated closed-loop Bayesian optimization of fast-charging protocols, identifying high-cycle-life protocols among 224 candidates in 16 days of cycling rather than the more than 500 days an exhaustive search would take \cite{r4}. The five years that followed produced applications across every BMS function: recurrent and convolutional networks for SOC and SOH \cite{r5,r6}, graph and transformer architectures for prognostics \cite{r7,r8}, physics-informed neural networks (PINNs) embedding electrochemical and thermal priors \cite{r9,r10}, transfer learning across chemistries and vehicles \cite{r11,r12}, reinforcement learning agents \cite{r13}, and, most recently, large language model (LLM)-based studies of station-side incident-risk analysis and vehicle-cloud management \cite{r14,r15}.
+
+\subsection{Existing reviews and the literature gap}
+
+The review literature has grown alongside the applications but is fragmented along the same axes as the primary studies: an early perspective on data-driven SOC and SOH prediction \cite{r16} set the agenda; function-specific reviews cover SOC estimation \cite{r17,r18}, SOH estimation \cite{r19}, and prognostics \cite{r20}; method-specific reviews follow deep-learning state estimation \cite{r1}, physics-informed impedance diagnostics \cite{r21}, or interpretable prognosis \cite{r22}; and domain reviews examine fault diagnosis \cite{r23,r24} and thermal management \cite{r25}, alongside broader degradation-method surveys \cite{r26} and EV-powertrain ML reviews with BMS scope \cite{r27}. What is missing is a cross-functional, multi-database account of the field's trajectory: which method families are used for which tasks, on which data, validated how --- and, among existing cross-functional surveys, none to our knowledge quantifies validation practice across studies or audits reproducibility across multiple databases. Table~8 in Section~9 positions this review against its closest competitors and states the added value explicitly; in brief, prior reviews synthesize \textit{what is claimed}, while this review additionally maps the field across 9,609 multi-database journal articles, measures validation protocol strength in an adjudicated 103-study Tier-2a subset, tests generalizability with a 100-study probability-stratified Tier-2b replication sample, ties the gaps to automotive safety standards, and releases all screening and audit artifacts.
+
+\subsection{Objectives, research questions, and contribution}
+
+Following the Population--Concept--Context (PCC) framework for scoping reviews, this study defines: \textit{Population}, lithium-ion batteries and packs managed by onboard, laboratory, or cloud-assisted BMS architectures; \textit{Concept}, machine-learning algorithms for estimation, prognostics, control, thermal management, or safety and the empirical validation split architectures, datasets, and classical baselines used to support them; and \textit{Context}, peer-reviewed journal articles indexed across OpenAlex, Crossref, DOAJ, and Europe PMC from 2019 through 2026, linked to deployment assurance demands in UN GTR 20, GB 38031-2025, ISO 26262:2018, and ISO/PAS 8800:2024. Within this PCC scope, the review addresses four specific research questions:
+\begin{enumerate}
+\item \textbf{RQ1 (Field landscape and database coverage):} What is the multi-database scale, database overlap, annual growth, functional allocation, and open-access availability of peer-reviewed ML-BMS literature across 2019--2026?
+\item \textbf{RQ2 (Validation rigor and data fragmentation):} What proportion of primary ML-BMS studies use cell-isolated, cross-chemistry, cross-domain, or online/vehicle protocols versus leaking within-cell/k-fold splits, and how concentrated are their datasets?
+\item \textbf{RQ3 (Method-family rigor, sensitivity, and generalization):} Do physics-informed or hybrid architectures achieve higher validation stringency than purely data-driven peers, how sensitive are headline estimates to coding error, and do Tier-2a gap rates replicate in an unbiased stratified sample across the four databases?
+\item \textbf{RQ4 (Standards readiness and reporting criteria):} Where do current ML validation practices fall short of UN GTR 20, GB 38031-2025, ISO 26262, and ISO/PAS 8800 requirements, and what standardized reporting checklist makes future claims auditable?
+\end{enumerate}
+
+This paper makes four contributions answering RQ1--RQ4: (i) an uncapped multi-database \textit{eligible corpus} (Tier 1) of 9,609 peer-reviewed journal records (2019--2026) synthesized across OpenAlex, Crossref, DOAJ, and Europe PMC with uniform rules --- no result-window caps, year gaps, function quotas, or citation thresholds --- and complete record-level screening provenance; (ii) an adjudicated \textit{classified subset} (Tier 2a) of 103 studies (86 primary-application papers and 17 reviews) coded along six fields, incorporating eight full-text/Round-2 adjudications, a two-round 30-paper inter-coder reliability protocol ($\kappa$ = 0.92--1.00), and label-noise sensitivity bounds; (iii) a probability-stratified \textit{multi-database replication audit} (Tier 2b, n = 100) testing both mechanical screening precision and the persistence of validation gaps across the 9,609-study pool; and (iv) a function-by-function synthesis (Sections 4--8), safety-standard requirement mapping, and twelve-item reporting checklist (Section 9). Selection proceeds via the PRISMA-ScR pipeline in Fig~1, and Section 3 presents the quantitative landscape across Tier 1, Tier 2a (mapped by function and method in Fig~2), and Tier 2b. The remainder of the paper is organized as follows: Section 2 details the multi-database search, screening, classification, and replication methodology; Section 3 reports the quantitative corpus overview and validation audit; Sections 4--8 critically examine each BMS function and cross-cutting direction; and Sections 9--10 synthesize standards gaps, future research directions, and conclusions.
+
+\section{Review Methodology}
+
+This review is reported according to the PRISMA Extension for Scoping Reviews (PRISMA-ScR); the completed checklist is provided as S1 Checklist, and the multi-database study-selection flow diagram is Fig~1. No review protocol was pre-registered prior to data collection; all verbatim search queries, screening rules, codebooks, adjudication records, and analysis pipelines are documented in this section, S2 Appendix, S3 Data, and S4 File (Data availability).
+
+\subsection{Multi-database search strategy and recall benchmark}
+
+To overcome single-database coverage bias and eliminate result-window truncation, candidate records published from 2019 through 2026 were retrieved programmatically on 28 November 2026 across four independent scholarly databases:
+\begin{enumerate}
+\item \textbf{OpenAlex} (19,789 raw records): queried exhaustively using authenticated \texttt{cursor=*} pagination across the full 2019--2026 corpus for machine-learning and lithium-ion BMS title-and-abstract terms (\texttt{title\_and\_abstract.search}), eliminating per-year slicing and pagination truncation.
+\item \textbf{Crossref} (15,000 raw records): queried via the REST API across 30 domain-structured query strings executed over five gap-free passes (including a dedicated \texttt{2024-01-01} to \texttt{2024-12-31} pass at \texttt{rows=100}, completely eliminating the January--May 2024 hole present in an earlier preliminary search).
+\item \textbf{DOAJ} (3,178 raw records): queried via year-sliced 2019--2026 API calls to bypass the 1,000-record per-query pagination ceiling across open-access battery and energy journals.
+\item \textbf{Europe PMC} (1,020 raw records): queried with \texttt{cursorMark} pagination to capture biomedical, materials-safety, and open-access full-text PMC records.
+\end{enumerate}
+All verbatim search strings, API endpoints, pagination logic, and exclusion regexes are itemized in S2 Appendix (section S8) and archived in executable scripts (S4 File). A benchmark recall audit against the 2,185 deposited reference entries of 19 seed and review sources (yielding 560 unique, 2020-onward, DOI-bearing, in-scope battery-ML references; S2 Appendix, section S4) shows that multi-database retrieval increases Tier-1 recall from 16.6\% (93/560) in our initial single-database Crossref pass to 80.0\% (448/560 unique DOIs; 506/623 = 81.2\% per-source instances), while capturing all 103 studies of the original curated Tier-2a subset organically (103/103, 100\%), including previously missed early LLM-estimation literature (\texttt{10.1109/tec.2025.3548400}, cited in Section 3.1 and Section 8.3). Remaining uncaptured benchmark references ($\approx$20.0\%) correspond primarily to preprints, IEEE/conference proceedings outside journal scope, or non-BMS electrochemistry articles excluded deliberately by Stage 2--3 filters.
+
+\subsection{Multi-stage mechanical screening and multi-tier design}
+
+The PRISMA-ScR screening cascade is shown in Fig~1. Combining all four databases yielded 38,987 raw records. Pre-screening quality filters removed 425 records lacking a valid DOI and 47 records with titles shorter than 20 characters (leaving 38,515 valid records), and DOI-normalized deduplication across and within databases removed 12,181 duplicates, yielding 26,334 unique records for screening.
+
+Screening proceeded mechanically via three auditable, deterministic stages applied uniformly without function quotas, year caps, or citation thresholds (scripts and record-level outcomes for all 26,334 unique DOIs released as \texttt{screening\_log\_multidb.csv} in S4 File):
+\begin{itemize}
+\item \textbf{Stage 1 --- Title relevance gate:} Requiring co-occurrence of at least one battery-domain term and one machine-learning/algorithm term (\texttt{tagging\_terms.json}) excluded 14,711 off-topic records and retained 11,623 candidates.
+\item \textbf{Stage 2 --- Venue and publication-type screen:} Restricting inclusion to peer-reviewed journal articles excluded 618 conference proceedings, preprints, book chapters, monographs, and unreviewed items, retaining 11,005 journal articles. (Our conference-venue sensitivity probe of 14 proceedings remains archived in S2 Appendix, section S6 and S3 Data.)
+\item \textbf{Stage 3 --- BMS-scope and classical-method exclusion screen:} Automated scope and methodology rules removed 1,396 out-of-scope or non-ML journal articles: 456 grid-infrastructure/power-electronics/inverter studies, 319 pure classical non-ML estimation/filter papers lacking a learning component, 460 materials/DFT/electrode-synthesis studies, 74 grid or non-BMS storage systems, 73 non-lithium battery chemistries, and 14 errata, corrections, or editorials.
+\end{itemize}
+
+This pipeline establishes a final \textbf{Tier 1} eligible multi-database scoping corpus of \textbf{9,609 journal articles} (2019--2026), every one individually verified with a Crossref-registered DOI. Database presence is genuinely complementary: OpenAlex covers 8,096 records (84.3\%), Crossref 3,078 (32.0\%), DOAJ 2,158 (22.5\%), and Europe PMC 291 (3.0\%); fully 6,355 eligible records (66.1\%) appear in only a single database (5,019 OpenAlex-only, 771 Crossref-only, 557 DOAJ-only, 8 Europe PMC-only). From Tier 1, in-depth analysis proceeds along two complementary Tier-2 tracks: \textbf{Tier 2a} (n = 103) retains the curated, citation- and landmark-anchored in-depth cohort (now 100\% organically captured inside Tier 1) for granular 6-field coding and historical continuity, after formal Round-2 full-text adjudication; and \textbf{Tier 2b} (n = 100) draws a new probability-stratified random sample across the four databases and eight BMS functions to test both mechanical screening precision and the external validity of Tier-2a validation gaps across the 9,609-study population.
+
+\begin{figure}[htbp]
+\singlespacing
+\centering
+\includegraphics[width=5.1in]{figs/fig1_prisma.png}
+\caption{Multi-database PRISMA-ScR study-selection flowchart across three tiers (2019--2026; retrieval cutoff 28 November 2026). Four databases (38,987 raw records) were cleaned, deduplicated (26,334 unique records), and passed uniformly through Stage 1 title relevance gating (11,623 retained), Stage 2 journal-only venue screening (11,005 retained), and Stage 3 BMS-scope and classical-method screening (9,609 Tier-1 eligible studies). Tier 1 feeds both the adjudicated in-depth Tier-2a audit (n = 103: 86 primary + 17 reviews) and the probability-stratified Tier-2b multi-database replication sample (n = 100). Complete 26,334-row screening provenance is archived in S4 File (\texttt{screening\_log\_multidb.csv}).}
+\label{fig:fig1_prisma.png}
+\end{figure}
+
+\subsection{Classification framework, adjudication, reliability, and limitations}
+
+Each Tier-2a study (n = 103) is classified along six fields: management function (eight values including Cross-cutting); dominant method family (Classical ML, Deep learning, Physics-informed/hybrid, Optimization-augmented learning, Transfer/domain adaptation, Reinforcement/control learning, Foundation models/LLM, or Review/perspective); cell chemistry; primary data source; validation protocol; and coded key findings and limitations. Before recomputing corpus statistics for this multi-database revision, the authors adjudicated eight verified discrepancies surfaced during Round-2 full-text and repository checks (itemized in S3 Data sheet \texttt{Adjudication\_Log} and S2 Appendix, section S7): two SOC review articles (\texttt{10.1109/access.2021.3068776} and \texttt{10.1016/j.est.2024.114281}) originally coded as primary studies were reclassified to \texttt{Review / perspective}, moving the adjudicated primary denominator from 88 to \textbf{86 primary-application papers} and the total review count to \textbf{17 reviews} (14 generic \texttt{Review / perspective} articles plus 3 method-coded review syntheses, \texttt{10.1016/j.rser.2023.113807}, \texttt{10.3390/batteries10120442}, and \texttt{10.1002/batt.202300046}, all excluded from primary-application denominators); one graph-network SOH study (\texttt{10.1016/j.est.2024.113502}) was adjudicated from \texttt{cross-cell holdout} to \texttt{within-cell split} based on its accepted-manuscript PDF 70/30 temporal split; four studies were updated after full-text or code verification for chemistry, data source, or split architecture (\texttt{10.1038/s41467-020-15235-7}, \texttt{10.1016/j.apenergy.2024.124713}, \texttt{10.1016/j.energy.2021.120205}, and \texttt{10.1016/j.ress.2022.109046}); and one ECM-property mapping study (\texttt{10.1016/j.est.2024.113257}) was updated to synthetic P2D LMO simulation. Two further boundary nuances logged under Codebook v1.1 --- purely analytical non-ML methods in balancing/fault diagnostics (\texttt{10.1016/j.est.2023.106931}, \texttt{10.1016/j.est.2023.107575}) and stationary containerized ESS field readings (\texttt{10.1016/j.jpowsour.2024.235609}) --- are preserved explicitly in S2 Appendix (section S7) for sensitivity transparency.
+
+Validation protocols are coded under four strict isolation definitions: (1) \textit{within-cell split} (train/test segments drawn from the same cell trajectory); (2) \textit{unsupervised k-fold cross-validation} (random sample folds without cell isolation); (3) \textit{cross-cell holdout} (plus \textit{cross-chemistry} and \textit{cross-domain} holdout enforcing isolation across unseen cells, chemistries, or operating domains); and (4) \textit{online or real-vehicle/fleet validation}. Together, cross-cell, cross-chemistry, cross-domain, and online/real-vehicle protocols form the \textit{strong protocols}; the four remaining execution categories (\textit{experimental hardware}, \textit{simulation plus hardware spot-check}, \textit{simulation-only}, and \textit{case study}) report hardware or computational context without train--test isolation and are never counted as strong isolation protocols. For Tier 2b (n = 100), open-access full texts (Europe PMC BioC XML and open-access PDFs) and indexed abstracts from OpenAlex, Crossref, and DOAJ yielded 62 evidence-bearing studies (55 abstract-only, 7 full-text), whereas 38 paywalled records lacking public abstracts were strictly coded as \texttt{not reported} per Codebook v1.1 rather than inferred from titles alone, yielding both an overall-primary prevalence bound and a determinable-protocol rate for exact comparison with Tier 2a.
+
+Inter-coder reliability on Tier 2a was assessed via a two-round 30-paper stratified sample executed by two co-author coders (S2 Appendix, section S2). Blind round-1 agreement on predominantly abstract-level evidence passed threshold on function ($\kappa$ = 0.92), method family ($\kappa$ = 0.88), and data source ($\kappa$ = 0.88), while falling below 0.66 on chemistry ($\kappa$ = 0.55) and validation protocol ($\kappa$ = 0.48), motivating Codebook v1.1 (adding explicit \texttt{not reported}, \texttt{not-ML}, and tie-break rules). Re-coding on a shared evidence base lifted agreement across all five fields to $\kappa$ = 0.92--1.00 (validation $\kappa$ = 0.92; strong/non-strong $\kappa$ = 0.83). Incorporating the eight Round-2 adjudications, the central strong-protocol share among the 86 primary Tier-2a studies is 42/86 (48.8\%), spanning 39.5\%--59.3\% (34--51 papers) under symmetric Monte Carlo label-noise simulation and dropping to a worst-case bound of 18.6\% (10--23 papers, 11.6\%--26.7\%) under directional strong-to-weak abstract fallback (Section 3.3). Inherent design limitations remain: citation-anchored Tier-2a selection favors highly cited journal works (which is precisely why Tier 2b probability sampling was added); paywall restrictions prevented full-text inspection for 38 of 100 Tier-2b papers; and split-architecture coding does not guarantee leakage-free feature scaling unless raw code is released.
+
+\subsection{Use of AI tools in this review}
+
+During manuscript preparation, writing-assistance tools were used for grammar and readability refinement; all technical claims, quantitative checks, and design decisions are the authors' own. In accordance with PLOS policy on artificial-intelligence tools, an AI research assistant (coder D) supported an exploratory post-freeze validation re-coding audit in the initial study (S2 Appendix, section S7). In this multi-database revision, all eight Round-2 label adjudications in Tier 2a and all 100 stratified Tier-2b records were verified directly by the authors against retrieved API metadata, indexed abstracts, open-access BioC XML/full-text PDFs, and released code repositories, with every primary-source check logged explicitly in S3 Data and S4 File.
+
+\section{Corpus Overview, Eight-Year Evolution, and Stratified Replication}
+
+\subsection{Multi-database publication trend and Tier-2a method-family evolution}
+
+To establish the empirical landscape prior to in-depth functional critique, Fig~2 summarizes the adjudicated Tier-2a distribution across functions and method families (86 primary-application studies), and Fig~3 pairs multi-database annual output across all 9,609 eligible studies (Panel A) with Tier-2a methodological shifts (Panel B). On the uncapped multi-database tier (Tier 1, n = 9,609), annual peer-reviewed output increases monotonically without any retrieval discontinuity: 232 articles in 2019, 382 in 2020, 571 in 2021, 860 in 2022, 1,107 in 2023, 1,538 in 2024, 2,185 in 2025, and 2,734 in 2026 (through 28 November 2026) --- representing 5.7-fold growth from 2020 to 2025 and 11.8-fold growth across 2019--2026 (Fig~3, Panel A). Eliminating the previous 20-record-per-pass cap and January--May 2024 gap recovers 1,538 eligible studies in 2024 alone (versus 56 in our earlier capped single-database retrieval), demonstrating uninterrupted multi-fold expansion rather than stagnation. Open-access metadata covers 4,921 of the 9,609 studies (51.2\%), and indexed abstracts are available for 5,918 (61.6\%).
+
+On the adjudicated Tier-2a core subset (n = 103: 86 primary-application papers plus 17 reviews), the method-family trajectory charts an internal compositional shift (Fig~3, Panel B; Table~1). Classical ML --- Gaussian process regression, support vector machines, ensembles, and shallow networks on engineered features --- contributes 12 of the 23 subset papers published from 2019 through 2021 (and 25 primary papers overall). Deep learning accounts for 20 primary studies, expanding sharply in 2023--2025 (16 of its 20 primary studies). Physics-informed and hybrid model--data learning shows the sharpest sustained expansion within the subset (1, 1, 3, 3, 5, 4, and 5 primary papers across 2020--2026, totaling 22 primary papers plus 2 physics-informed review syntheses), with 14 of its 22 primary studies (63.6\%) published in 2024--2026 and tying/leading 2026 representation alongside emerging foundation models. Optimization-augmented learning (Bayesian optimization, surrogate-assisted, and meta-heuristic schemes) peaks in 2024 (5 of its 11 primary papers); transfer and domain-adaptation approaches appear mainly from 2024 onward (3 of 5 primary papers in 2024--2025); reinforcement learning appears as the dominant method in 1 primary paper \cite{r13} and as an embedded component in hybrid prognosis \cite{r28}; and foundation models/LLMs enter Tier 2a in 2026 with 2 primary studies \cite{r14,r15}, while journal-published LLM estimation began in 2025 \cite{r29} --- a study now organically captured in our expanded Tier-1 corpus. Within Tier 1's title-level thematic tags, physics-informed (661 studies, 6.9\%), cloud/fleet (504, 5.2\%), review/survey (365, 3.8\%), transfer learning (332, 3.5\%), interpretability (324, 3.4\%), digital twins (129, 1.3\%), second-life triage (116, 1.2\%), foundation models (46, 0.5\%), and graph networks (41, 0.4\%) quantify these broad themes across all 9,609 publications.
+
+\begin{figure}[htbp]
+\singlespacing
+\centering
+\includegraphics[width=5.3in]{figs/fig2_function_method_map.png}
+\caption{Adjudicated Tier-2a primary studies mapped across battery-management functions and method families (n = 86 primary-application papers). The remaining 17 classified papers comprise 14 generic reviews (\texttt{Review / perspective}) plus 3 review syntheses coded under their dominant method family (two physics-informed \cite{r21,r93}, one classical \cite{r104}), all 17 of which are counted in the Reviews column of Table~2.}
+\label{fig:fig2_function_method_map.png}
+\end{figure}
+
+\begin{figure}[htbp]
+\singlespacing
+\centering
+\includegraphics[width=5.3in]{figs/fig3_method_evolution.png}
+\caption{Multi-database Tier-1 growth and Tier-2a methodological evolution (2019--2026*). (A) Annual peer-reviewed output in the uncapped four-database Tier-1 corpus (n = 9,609; cutoff 28 November 2026), showing 11.8-fold expansion across 2019--2026 and zero 2024 gap. (B) Adjudicated Tier-2a subset (n = 103) by publication year and method group, with annual totals matching Table~2.}
+\label{fig:fig3_method_evolution.png}
+\end{figure}
+
+\begin{table}[htbp]
+\singlespacing
+\caption{Method families in adjudicated Tier 2a: representative techniques, strengths, and limitations. Counts reflect the 86 primary-application studies plus the 14 generic \texttt{Review / perspective} papers; the 3 review syntheses coded under method families (2 physics-informed, 1 classical) are tracked in Table~2 (17 total reviews). Abbreviations: SVM, support vector machine; SVR, support vector regression; LSTM, long short-term memory; GRU, gated recurrent unit; CNN, convolutional neural network.}
+\label{tab:TABLE_METH}
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.62in}>{\raggedright\arraybackslash}p{0.34in}>{\raggedright\arraybackslash}p{1.28in}>{\raggedright\arraybackslash}p{1.28in}>{\raggedright\arraybackslash}p{1.05in}}
+\toprule
+\textbf{Method family} & \textbf{Papers} & \textbf{Representative techniques} & \textbf{Strengths} & \textbf{Limitations} \\
+\midrule
+Classical ML & 25 & Gaussian process regression, SVM/SVR, ensembles, shallow networks on engineered features & Native predictive distributions (calibration must be checked); small-data friendly; cheap to embed & Manual feature engineering; ceilings under complex non-linear dynamics \\
+Deep learning & 20 & LSTM/GRU, CNN, attention/Transformer, autoencoders, graph networks & Learns features from raw curves; strong trajectory modeling & Data-hungry; weak out-of-distribution extrapolation; opaque \\
+Physics-informed / hybrid & 22 & PINNs, physics-constrained autoencoders, filter-embedded networks, multiphysics fusion & Inductive bias aids extrapolation; reduced label demand & Inherits simplified-model bias; harder optimization \\
+Optimization-augmented & 11 & Bayesian optimization, surrogate-assisted multi-objective design, meta-heuristic tuning & Sample-efficient protocol search; explicit trade-off handling & Offline tuning cost; surrogate approximation error \\
+Transfer / domain adaptation & 5 & Domain-adversarial training, fine-tuning across chemistry/protocol & Directly targets cross-cell/domain shift & Negative transfer risk; requires shared protocol metadata \\
+Reinforcement / control learning & 1 & Deep-RL prognostic model selection (also embedded in hybrid schemes) & Adaptive sequential decision-making & Training stability; scarce hardware validation \\
+Foundation models / LLM & 2 & LLM incident-risk analysis; LLM-based SOH estimation with uncertainty-gated fallback & Reasoning over heterogeneous text and fleet context & Hallucination risk; latency and compute overhead \\
+Review / perspective & 14 (+3 synth.) & Narrative and systematic syntheses & Consolidates cross-study themes and open gaps & No primary empirical validation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Measured application areas, transportation-electrification cut, and venues}
+
+Because uniform title-based tagging (\texttt{tagging\_terms.json}) was applied across all 9,609 multi-database Tier-1 records, functional concentrations are measured across the uncapped literature rather than extrapolated from a small sample. At least one specific BMS-function tag attaches to 7,016 records (73.0\%), leaving 2,593 general, second-life, digital-twin, or cross-cutting articles (27.0\%); against the 80 adjudicated core-area papers in Tier 2a, this mechanical tagger matches the human label on 79 of 80 papers (98.8\%; 78 of 79 pre-adjudication, missing only one early-lifetime study lacking explicit RUL phrasing). Health estimation (SOH) leads Tier 1 at 2,948 articles (30.7\%), followed by state estimation (SOC) at 1,800 (18.7\%), prognostics (RUL) at 1,372 (14.3\%), fault and safety at 815 (8.5\%), thermal management at 467 (4.9\%), charging control at 261 (2.7\%), and cell balancing and ECM identification at 238 (2.5\%). Because titles may carry multiple tags, percentages are not summed; the estimation union (SOC, SOH, or RUL) spans 5,611 of 9,609 studies (58.4\%). This pattern closely mirrors the adjudicated Tier-2a core (Fig~2; Table~2; Table~5 maps representative studies).
+
+Two structural findings matter directly for transportation electrification. First, fleet- and pack-level evidence remains sparse relative to cell-level modeling: across all 9,609 Tier-1 papers, only 160 titles (1.7\%) explicitly reference fleet-scale deployment and 228 (2.4\%) explicitly target packs (with 504, or 5.2\%, carrying the broader cloud/fleet thematic tag); correspondingly, in adjudicated Tier 2a only 10 of 86 primary papers (11.6\%) draw primarily on real vehicle or fleet data versus 38 resting on private laboratory cycling or EIS (44.2\%). Second, publication venues concentrate in energy-storage journals rather than automotive functional-safety or transportation-engineering outlets: across Tier 1, \textit{Journal of Energy Storage} (1,265 papers), \textit{Energy} (479), \textit{Energies} (449), \textit{Batteries} (407), \textit{Journal of Power Sources} (310), \textit{IEEE Access} (286), \textit{Applied Energy} (280), and \textit{IEEE Transactions on Transportation Electrification} (257) lead output, closely tracking Tier 2a (\textit{Journal of Energy Storage} 15, \textit{Energy} 13, \textit{Applied Energy} 9, \textit{Journal of Power Sources} 6). Cell balancing remains thinly populated (238 Tier-1 papers, 2.5\%; 2 Tier-2a studies, including a contrarian report proposing selective omission of balancing \cite{r30}).
+
+\begin{table}[htbp]
+\singlespacing
+\caption{Adjudicated Tier-2a corpus composition: BMS management function by publication year (n = 103). Reviews counts the 14 generic \texttt{Review / perspective} studies plus 3 method-coded review syntheses (17 total reviews); Primary = Total $-$ Reviews gives the 86 primary-application studies mapped in Fig~2.}
+\label{tab:TABLE2}
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.05in}>{\raggedright\arraybackslash}p{0.19in}>{\raggedright\arraybackslash}p{0.19in}>{\raggedright\arraybackslash}p{0.19in}>{\raggedright\arraybackslash}p{0.19in}>{\raggedright\arraybackslash}p{0.19in}>{\raggedright\arraybackslash}p{0.19in}>{\raggedright\arraybackslash}p{0.19in}>{\raggedright\arraybackslash}p{0.19in}>{\raggedright\arraybackslash}p{0.23in}>{\raggedright\arraybackslash}p{0.29in}>{\raggedright\arraybackslash}p{0.29in}}
+\toprule
+\textbf{Function} & \textbf{'19} & \textbf{'20} & \textbf{'21} & \textbf{'22} & \textbf{'23} & \textbf{'24} & \textbf{'25} & \textbf{'26} & \textbf{Total} & \textbf{Reviews} & \textbf{Primary} \\
+\midrule
+Cell balancing \& ECM & 0 & 0 & 0 & 0 & 1 & 1 & 0 & 0 & 2 & 0 & 2 \\
+Charging control & 0 & 2 & 0 & 0 & 2 & 3 & 1 & 0 & 8 & 0 & 8 \\
+Cross-cutting & 0 & 1 & 0 & 6 & 7 & 3 & 2 & 4 & 23 & 5 & 18 \\
+Fault \& safety & 0 & 0 & 2 & 0 & 2 & 3 & 2 & 0 & 9 & 2 & 7 \\
+Health estimation (SOH) & 0 & 2 & 3 & 2 & 5 & 3 & 4 & 2 & 21 & 1 & 20 \\
+Prognostics (RUL) & 1 & 1 & 3 & 2 & 1 & 1 & 6 & 0 & 15 & 2 & 13 \\
+State estimation (SOC) & 0 & 3 & 4 & 2 & 1 & 5 & 2 & 0 & 17 & 6 & 11 \\
+Thermal management & 0 & 0 & 1 & 1 & 3 & 1 & 1 & 1 & 8 & 1 & 7 \\
+Total & 1 & 9 & 13 & 13 & 22 & 20 & 18 & 7 & 103 & 17 & 86 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data landscape, validation practice, and sensitivity analyses}
+
+In adjudicated Tier 2a (86 primary-application papers), empirical foundations exhibit a sharp two-pole split (Fig~4). Private laboratory measurements account for 38 of 86 primaries (44.2\%: 32 own-cell cycling studies and 6 laboratory impedance studies), while 23 primaries (26.7\%) rely on just three public benchmarks: Severson/MIT--Stanford--Toyota (MATR, 13 studies), NASA Ames (5 studies), and CALCE (5 studies). Thirteen primaries (15.1\%) rest solely on simulations, 10 (11.6\%) draw on real vehicle or fleet data, and 2 (2.3\%) combine multiple public/private cohorts. Chemistry concentrates heavily on NMC (48 of 86 primaries, 55.8\%), followed by LFP (16, 18.6\%) and mixed chemistries (15, 17.4\%), with single-chemistry coverage of LCO (2), various (2), Li-metal (1), Li-S (1), and LMO (1). As detailed in Table~3, real-vehicle data use overlaps only 8 of 10 times with online/real-vehicle validation (plus 1 cross-domain holdout and 1 case study).
+
+Across validation protocols in the 86 primary Tier-2a studies, strong cell- or domain-isolated protocols account for 42 papers (48.8\%): cross-cell holdout (24, 27.9\%), online/real-vehicle validation (8, 9.3\%), cross-chemistry holdout (7, 8.1\%), and cross-domain holdout (3, 3.5%). Conversely, 16 primaries (18.6\%) rely on trajectory-leaking splits --- within-cell temporal/random splits (11, 12.8\%) or unsupervised k-fold cross-validation across shared cells (5, 5.8\%) --- and 28 (32.6\%) establish hardware or simulation operation without isolation (18 experimental hardware [20.9\%], 5 simulation-only [5.8\%], 4 simulation plus hardware spot-check [4.7\%], and 1 case study [1.2\%]). All 103 Tier-2a codings, including the 8 verified adjudications, are auditable row by row in S3 Data (\texttt{Papers} and \texttt{Adjudication\_Log}) and S4 File. As an additional abstract-level baseline probe (S2 Appendix, section S5.2), only 4 of 38 screenable Tier-2a primary abstracts explicitly compare against a classical model baseline on identical data.
+
+Strong-protocol usage splits starkly across method families: Classical ML achieves 18/25 (72.0%), Deep learning 10/20 (50.0%), Transfer/domain adaptation 5/5 (100\%), Foundation models/LLM 1/2 (50.0%), Physics-informed/hybrid 8/22 (36.4%), Optimization-augmented learning 0/11 (0.0\%; 6 hardware demos, 3 simulation, 1 sim+spot-check, 1 k-fold CV), and Reinforcement learning 0/1 (0.0\%; within-cell split). Testing whether physics priors measurably elevate validation stringency reveals no statistically significant advantage: Physics-informed/hybrid studies achieve 8/22 (36.4\%) strong isolation protocols versus 34/64 (53.1\%) among other families (Fisher's exact odds ratio OR = 0.50, 95\% CI 0.16--1.51, p = 0.22). Including experimental hardware demonstrations raises the comparison to 12/22 (54.5\%) versus 48/64 (75.0\%) (OR = 0.40, 95\% CI 0.13--1.26, p = 0.105). As shown in our updated exact power calculation (S2 Appendix, section S3), two-sided Fisher testing at n = 22 vs 64 has $\ge$80\% statistical power only to detect large differences ($\ge$+33 or $\le$$-$34 percentage points relative to the 53.1\% baseline).
+
+Monte Carlo label-noise sensitivity analysis across 4,000 seeded draws (propagating the observed Round-1 coder disagreement rates from S2 Appendix, section S2 across the adjudicated 86 primaries) bounds the Tier-2a strong-protocol share at 39.5\%--59.3\% (34--51 papers, median 43 or 50.0\%) under symmetric flipping, with the physics-informed contrast non-significant in 94.9\% of draws; under the worst-case directional strong-to-weak abstract fallback scenario, the bound drops to 11.6\%--26.7\% (10--23 papers, median 16 or 18.6\%), with non-significance preserved in 96.9\% of draws.
+
+\begin{table}[htbp]
+\singlespacing
+\caption{Cross-tabulation of fleet-data use against online validation in adjudicated Tier 2a (n = 103). Eight of 10 primary studies using real-vehicle/fleet data validate online; one uses cross-domain holdout and one is a case study.}
+\label{tab:TABLE_FLEET}
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.12in}>{\raggedright\arraybackslash}p{1.44in}>{\raggedright\arraybackslash}p{1.62in}>{\raggedright\arraybackslash}p{0.55in}}
+\toprule
+\textbf{} & \textbf{Online / real-vehicle validation} & \textbf{All other validation protocols} & \textbf{Total papers} \\
+\midrule
+Real-vehicle / fleet data & 8 & 2 (cross-domain holdout; case study) & 10 \\
+Other data sources & 0 & 93 & 93 \\
+Total & 8 & 95 & 103 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\singlespacing
+\centering
+\includegraphics[width=4.4in]{figs/fig4_dataset_saturation.png}
+\caption{Concentration on three shared public benchmarks (Severson-MATR, NASA, CALCE) versus total adjudicated Tier-2a papers per year (2019--2026*; 23/86 primary studies and 23/103 total Tier-2a studies).}
+\label{fig:fig4_dataset_saturation.png}
+\end{figure}
+
+\subsection{Probability-stratified multi-database replication audit (Tier 2b)}
+
+To verify whether conclusions derived from the citation-anchored Tier-2a subset generalize across the 9,609-study multi-database population --- and to quantify mechanical screening accuracy and open-evidence visibility --- we audited a probability-stratified sample of 100 Tier-1 studies drawn across all four databases (OpenAlex 83, Crossref 36, DOAJ 20, Europe PMC 3; non-exclusive due to overlap) and all eight BMS functional strata (Tier 2b; S3 Data sheet \texttt{Tier2b\_Replication}, S4 File \texttt{tier2b\_coded.csv}, and S2 Appendix, section S9).
+
+{\sloppy Sixty-two of the 100 sampled papers provided assessable empirical evidence (55 indexed abstracts plus 7 retrieved open-access full texts: three Europe PMC BioC records --- \texttt{PMC9679679} [\texttt{10.1016/j.dib.2022.108698}], \texttt{PMC11548227} [\texttt{10.3390/s24216800}], and \texttt{PMC7952569} [\texttt{10.1038/s41598-021-84729-1}] --- and four open-access PDFs [\texttt{10.55041/ijsmt.v2i4.243}, \texttt{10.3934/energy.2023043}, \texttt{10.1080/15472450.2021.2010053}, and \texttt{10.28926/briliant.v9i4.1955}]); the remaining 38 paywalled records lacked indexed abstracts and were coded strictly as \texttt{not reported} per Codebook v1.1 rather than guessed. Among the 62 evidence-bearing studies, \textbf{47 (75.8\%)} were confirmed in-scope BMS-ML works (40 primary studies, 7 reviews), leaving 15 boundary false positives (e.g., EV charging-session habit clustering, mechanical cell-stack web-tension control, V2G grid auction dispatch, HVIL maintenance flow diagrams, YOLO exterior flame video, non-ML Kalman filtering, lead-acid and sodium-ion batteries, and driver range-anxiety surveys), quantifying true Stage 1--3 mechanical screening precision across the 9,609-study pool.\par}
+
+Table~4 compares Tier 2a (n = 86 primary) against the 40 in-scope evidence-bearing Tier-2b primaries. Sixteen of the 40 Tier-2b primaries (40.0\%) omitted split-isolation details from their public abstracts or texts (\texttt{not reported}), leaving 24 protocol-determinable primaries. Among those 24 determinable studies, \textbf{10 (41.7\%)} employ strong isolation protocols (6 cross-domain holdout, 2 online/real-vehicle, 1 cross-cell holdout, 1 cross-chemistry holdout), closely matching Tier 2a's 48.8\% (42/86; Fisher's exact p = 0.645), and \textbf{5 (20.8\%)} use weak leaking splits (5 within-cell splits), matching Tier 2a's 18.6\% (16/86; p = 0.775). Across all 40 evidence-bearing primaries, only 2 (5.0\%) validate online/on-vehicle (p = 0.501 versus Tier 2a's 9.3\%), only 3 (7.5\%) use real-vehicle data (p = 0.754), 15 (37.5\%) rely on private lab cells (13 own-cell, 2 EIS-lab), 7 (17.5\%) reuse the three shared public benchmarks, and 11 (27.5\%) explicitly state a classical baseline --- replicating every core empirical deficit observed in Tier 2a across the broader multi-database literature.
+
+\begin{table}[htbp]
+\singlespacing
+\caption{Stratified multi-database replication audit (Tier 2b, n = 100 sampled from 9,609 Tier-1 articles) compared against adjudicated Tier 2a (n = 86 primaries). Fisher exact tests compare determinable protocol shares and full-denominator rates.}
+\label{tab:TABLE_TIER2B}
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.65in}>{\raggedright\arraybackslash}p{1.05in}>{\raggedright\arraybackslash}p{1.15in}>{\raggedright\arraybackslash}p{0.85in}}
+\toprule
+\textbf{Audit metric} & \textbf{Adjudicated Tier 2a (n = 86 prim.)} & \textbf{Stratified Tier 2b (n = 40 in-scope prim. from 62 w/ evidence)} & \textbf{Fisher p-value} \\
+\midrule
+Mechanical screening precision & 103/103 organic & 47/62 evidence-bearing (75.8\%) & --- \\
+Paywall / abstract opacity & Full-text/Round-2 audited & 38/100 title-only; 16/40 prim. split \texttt{not reported} & --- \\
+Strong protocols (determinable denom.) & 42/86 (48.8\%) & 10/24 (41.7\%) [10/40 = 25.0\% all ev.] & p = 0.645 (det.) \\
+Weak leaking splits (determinable) & 16/86 (18.6\%) & 5/24 (20.8\%) [5/40 = 12.5\% all ev.] & p = 0.775 (det.) \\
+Online / real-vehicle validation & 8/86 (9.3\%) & 2/40 (5.0\%) & p = 0.501 \\
+Real-vehicle / fleet data source & 10/86 (11.6\%) & 3/40 (7.5\%) & p = 0.754 \\
+Private lab data (self-lab + EIS) & 38/86 (44.2\%) & 15/40 (37.5\%) & --- \\
+Three shared benchmarks & 23/86 (26.7\%) & 7/40 (17.5\%) & --- \\
+Classical baseline stated & 4/38 abstract-screenable (10.5\%) & 11/40 (27.5\%) & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Machine Learning for Battery State Estimation}
+
+SOC estimation is the most mature BMS function, and the classified subset shows how machine learning entered it. The early pattern pairs learning with classical estimation: Gaussian process regression for pack-level SOC with native uncertainty quantification \cite{r32}, and --- most influentially --- recurrent networks embedded in unscented Kalman filters (UKFs), where the LSTM supplies a learned observation model and the filter supplies the recursive correction \cite{r5}. A second generation tuned network structure itself: particle-swarm-optimized LSTM improved accuracy and noise robustness \cite{r33}, and evolutionary-assisted CNN--BiLSTM hybrids report sub-1\% drive-cycle errors \cite{r34}. Simulation-informed training pipelines substitute automotive-accurate simulated data for exhaustive cell testing \cite{r35}, comparative benchmarks on standard drive cycles weigh ML regression families \cite{r36}, pack heterogeneity is surveyed in a joint review of pack-SOC, cell-inconsistency, and balancing estimation \cite{r37}, unified frameworks estimate SOH and SOC jointly from partial charging data \cite{r38}, large-format applications extend estimation to containerized storage strings \cite{r39}, and a review of cutting-edge SOC algorithms weighs accuracy against embedded compute budgets \cite{r40} alongside primary comparative benchmarks \cite{r41}. Both \cite{r37} and \cite{r40} were confirmed as reviews and formally adjudicated into the Tier-2a review count (Table~2; \texttt{Adjudication\_Log}).
+
+The most substantive recent shift is toward hybrid schemes in which a filter, an equivalent-circuit model, or a physics prior constrains the learner: a genetic algorithm (GA)-optimized LSTM coupled with improved adaptive Kalman filtering reaches low error under measurement noise that breaks pure-network estimators \cite{r42}; equivalent-circuit-informed ML on impedance features estimates SOC across temperatures \cite{r43}; and physics-informed recurrent structures embed battery dynamics directly into the training objective \cite{r10}. These schemes trade engineering complexity for extrapolation behavior --- the property that matters most onboard, though the corpus can verify only the premise of that argument: no subset study measures out-of-envelope degradation directly, and the validation audit (Section 3.3) detects no difference in protocol stringency between hybrids and purely data-driven peers. Yet 10 of the 11 adjudicated Tier-2a SOC primary papers rest on private laboratory data --- 9 own-cell cycling studies and 1 laboratory impedance study --- with 8 of the 11 on NMC chemistry (2 LFP, 1 mixed), and the eleventh is a simulation-based EV study \cite{r35}, with no public-benchmark and no real-vehicle source; the cluster's stationary containerized storage study \cite{r39} is coded on laboratory/prototype cell data under the primary schema (with field-stationary considerations logged in S2 Appendix, section S7), and benchmark heterogeneity makes cross-paper comparison nearly meaningless \cite{r1,r18}. Within the subset's own reporting, accuracy on laboratory cells no longer appears to be the binding constraint in this cluster; guaranteed accuracy on arbitrary packs over full cell aging, which the onboard estimator would need, is not demonstrated anywhere in the subset.
+
+\section{Machine Learning for Health Estimation and Prognostics}
+
+SOH estimation and RUL prediction form the largest functional block of the adjudicated Tier-2a subset (33 primary papers: 20 SOH, 13 RUL, plus 3 reviews). The founding pattern is classical: extract health-sensitive features from partial charge or discharge curves, then regress with Gaussian process or similar shallow models --- incremental-capacity analysis with explicit uncertainty bounds \cite{r44}, differential thermal voltammetry \cite{r45}; Gaussian-process classification of impedance spectra that identifies degradation modes on commercial LCO cells (adjudicated from NMC via full-text PMC7136228) \cite{r46}; and deep Gaussian processes coupling prognosis with degradation-mode identification \cite{r47}. Measurement relaxations followed: random partial charging data proved sufficient for accurate SOH \cite{r48}, and charging-segment adjustment refined features for vehicle-level use \cite{r49}. The landmark systematization is Roman et al.'s 179-cell pipeline showing that relaxed charge-curve features support accurate SOH estimation across a heterogeneous commercial fleet \cite{r50}.
+
+Deep architectures entered as sequence models over capacity-fade trajectories and representation learners over raw curves: graph convolutional networks fusing multiple health indicators \cite{r7}, graph networks over partial discharge curves \cite{r31} (verified on full-text adjudication to use a 70/30 within-cell temporal split rather than cross-cell holdout), BiLSTM--Transformer hybrids under fast-charging stress \cite{r8}, hybrid-fusion networks for real-time prediction streams \cite{r51}, interpretable deep learning with network-parameter optimization over Severson-MATR LFP cells \cite{r52}, and SHAP-guided CNN/LSTM/Transformer SOH modeling across BIT, CALCE, and MIT leave-one-battery-out protocols \cite{r94}. Field-data studies absorb real-vehicle noise \cite{r6} and estimate pack-level SOH from fleet streams \cite{r53}, while deep models estimate SOH without additional degradation experiments by learning trajectory features that generalize across chemistries \cite{r54}. Early-life prediction --- forecasting lifetime from the first cycles --- compresses test times from months to days \cite{r3,r55,r56}, hybrid physics-plus-learned models give early RUL from limited cycles \cite{r57}, the approach extends to lithium-metal chemistries \cite{r58}, and it now runs on embedded boards in real time \cite{r59}.
+
+The prognostics cluster shows the clearest physics-informed turn: physics-informed online degradation models \cite{r60}, hybrid reinforcement learning that reduces the data demand of SOH estimation \cite{r28}, a generalizable PINN from limited early-cycle data \cite{r61}, EIS-informed physics-constrained networks \cite{r62}, a generic physics-informed RUL framework for small early-life samples \cite{r63}, multi-feature hybrids across datasets \cite{r64}, recurrent networks anticipating uncertain duty \cite{r65}, and signal-decomposition hybrids on noisy capacity series \cite{r66}. Transfer learning attacks generalization directly: domain-adversarial training across operating conditions \cite{r11}, deep transfer with partial charging curves across cell types \cite{r12}, transfer under fast-charging protocols \cite{r67}, cross-chemistry EIS estimation \cite{r68}, and a general framework quantifying the laboratory-to-fleet domain gap \cite{r69}. The critical assessment: the cluster's accuracy claims concentrate on shared public benchmarks (17 of 33 primary papers: 9 Severson-MATR, 4 CALCE, 4 NASA) and unshared private laboratory data (10 of 33: 8 own-cell cycling, 2 EIS-lab), alongside 4 real-vehicle studies and 2 mixed multi-dataset studies, while 9 of 33 (and 16 of all 86 primary papers) use within-cell or unsupervised k-fold validation; the transfer-learning papers, the honest exception, reveal how much domain shift remains unaddressed. SOH estimation under controlled conditions shows signs of approaching incremental returns within this subset; calibrated lifetime and safety margins for arbitrary packs in the field remain open \cite{r2,r20}.
+
+\begin{table}[htbp]
+\singlespacing
+\caption{Representative adjudicated Tier-2a studies by management function and method family. Entries gloss each study as: study summary (data basis; headline contribution). References in brackets refer to the numbered list.}
+\label{tab:TABLE_REP}
+\centering
+\scriptsize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.85in}>{\raggedright\arraybackslash}p{1.55in}>{\raggedright\arraybackslash}p{3.45in}}
+\toprule
+\textbf{Function} & \textbf{Method family} & \textbf{Representative studies (data; contribution)} \\
+\midrule
+State estimation (SOC) & Filter-embedded learning; meta-heuristic DL & LSTM+UKF embedded estimator (laboratory cells; learned observation model in a UKF) \cite{r5}; PSO-LSTM (laboratory cells; meta-heuristically tuned recurrent SOC) \cite{r33}; GA-LSTM with adaptive Kalman filtering (laboratory cells; low error under noise) \cite{r42} \\
+Health estimation (SOH) & Classical ML; deep learning; transfer learning & ML pipeline over 179 cells (own cell fleet; relaxed charge-curve features) \cite{r50}; deep learning without extra degradation experiments (public MATR dataset; cross-chemistry generalization) \cite{r54}; real-world vehicle SOH (fleet data; field-noise robustness) \cite{r6} \\
+Prognostics (RUL) & Classical ML; physics-informed; RL & Early-life cycle prediction (public MATR dataset; about 9\% median test error) \cite{r3}; physics-informed early-cycle RUL (multiple datasets; small-data prognosis) \cite{r63}; deep-RL prognostic model fusion (public NASA dataset; adaptive model selection) \cite{r13} \\
+Charging control & Bayesian optimization; mechanism-aware control & Closed-loop Bayesian protocol optimization (hardware prototype; 224 candidates in 16 days vs >500 days of exhaustive search) \cite{r4}; plating-perceiving fast charging (hardware prototype; plating-free protocols) \cite{r70}; ensemble-surrogate charging optimization (laboratory cells; multi-objective strategies) \cite{r71} \\
+Thermal management & Artificial neural network (ANN) surrogate; physics-informed; optimization & ANN temperature prediction (laboratory cells; low-error thermal model) \cite{r72}; PINN heat-generation estimation (simulation; embedded thermal physics) \cite{r9}; ML-assisted battery thermal management system (BTMS) design (simulation; multi-objective cooling design) \cite{r73} \\
+Fault \& safety & Shallow ML; multiphysics + ML; transfer learning & SVM fault diagnosis (hardware prototype; sensor and connection faults) \cite{r74}; multiphysics-ML runaway prediction (simulation and hardware; module-level hazard) \cite{r75}; cross-fleet runaway-diagnosis transfer (fleet data; small-sample diagnosis) \cite{r76} \\
+Cross-cutting & Physics-informed; explainable AI (XAI); digital twin; LLM & EIS diagnostics PINN review (multiple studies; paradigm synthesis) \cite{r21}; uncertainty-aware early-life prediction (public MATR dataset; calibrated forecasts) \cite{r77}; LLM-based SOH estimation with uncertainty-aware fallback (field data; earliest LLM estimator in Tier 2a --- an earlier 2025 journal study \cite{r29} is captured in Tier 1; see Section 8.3) \cite{r15} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Machine Learning for Charging Control and Optimization}
+
+Charging control is the function where machine learning has changed experimental practice most directly. The defining result is Attia et al.: a Bayesian optimization loop identified high-cycle-life protocols among 224 candidates in 16 days of closed-loop cycling, against more than 500 days for an exhaustive search without early prediction \cite{r4}. Ensemble surrogates make multi-objective strategy optimization tractable \cite{r71}, and Bayesian fast-charging optimization reduces charge time under degradation constraints \cite{r78}. A second line embeds degradation mechanisms into the decision itself: machine-learning fast charging that perceives and regulates internal lithium-plating onset enables plating-free rapid protocols \cite{r70}, adaptive multistage schemes adjust stage boundaries against measured degradation \cite{r79}, module-level optimization manages temperature gradients \cite{r80}, and pack-level extensions coordinate balance-aware charging \cite{r81,r82}.
+
+The deployment gap is most concrete here: of the eight charging papers, four demonstrate on laboratory hardware --- including the 224-candidate closed-loop campaign above --- and the remaining four rest on simulation-level evidence (three simulation-only, one with hardware spot-checks). No subset charging paper demonstrates a learned strategy validated online on a vehicle. The unsolved problem is certifiable learning-based charging --- which is why mechanism-aware schemes such as plating-perception control \cite{r70} are the cluster's most deployment-relevant results.
+
+\section{Machine Learning for Thermal Management, Faults and Safety}
+
+Thermal management (7 primary papers) divides by purpose. For estimation, ANN models predict cell temperature across operating conditions \cite{r72} and internal-temperature sensing extends to ultrahigh-rate discharge where surface measurement fails \cite{r83}. For design, ML surrogates amortize expensive computational fluid dynamics (CFD) evaluation across optimization loops \cite{r84,r73}, with experimentally validated parallel-liquid-cooling designs closing the loop \cite{r85}. For control, ANN controllers demonstrate parasitic-load reductions in simulation \cite{r86} --- but no subset paper closes this loop on hardware, leaving thermal control where charging control was five years ago. Physics-informed heat-generation estimation embeds thermal priors into the learning problem \cite{r9}, and the cluster is consolidated by a state-of-the-art review \cite{r25}.
+
+Fault and safety applications (7 primary papers) divide into diagnosis of realized faults and prediction of impending hazards: grid-search-optimized SVMs classify sensor and connection faults \cite{r74}, curvilinear-distance methods detect multiple pack fault types in operating fleets \cite{r87}, and multi-scenario deep anomaly detection covers real EV operating envelopes \cite{r88}; force-signal deep learning catches lithium-plating-type defects at manufacturing \cite{r89}. The hazard-prediction side is increasingly model-based: multiphysics models coupled with ML predict module-level thermal-runaway progression \cite{r75}, a multiphysics-informed DeepONet augments scarce experimental events with virtual data \cite{r90}, and multi-source domain transfer moves thermal-runaway diagnosis across fleets with small target samples \cite{r76}. The reviews in this cluster are candid that laboratory fault diagnosis has historically failed to transfer to real vehicles \cite{r24,r23}; the fleet-data anomaly-detection studies are therefore the cluster's most valuable trend, even though label scarcity for rare faults keeps evaluation largely qualitative.
+
+\section{Cross-Cutting Directions}
+
+\subsection{Physics-informed learning, interpretability, and uncertainty}
+
+Physics-informed and hybrid model--data learning is the classified subset's most consistently rising methodological theme (22 primary-application papers across all functions; Table 1) --- in state estimation \cite{r10,r91}, heat-generation estimation \cite{r9}, prognostics \cite{r60}, and impedance-based diagnostics --- consolidated by a physics-informed EIS-diagnostics review \cite{r21} --- with physics-constrained autoencoders improving health prediction over purely learned counterparts \cite{r92} and a reviewed physical-plus-data-driven fusion literature for internal-state estimation \cite{r93}. The caution is that most physics-informed studies embed simplified physics --- equivalent-circuit or reduced electrochemical models --- so the hybrid inherits model bias even as it gains structure, and its validation is no stronger than that of purely data-driven peers (Section 3.3). A smaller but consequential cluster makes learning systems inspectable: explainability-driven feature selection improves estimator robustness \cite{r94}, interpretable ML links manufacturing coating parameters to cell capacity \cite{r95}, interpretable hybrid ML untangles degradation chemistries in lithium--sulfur cells \cite{r96}, and uncertainty-aware models deliver calibrated early-life predictions \cite{r77}. For safety cases only calibrated uncertainty has a route into certification; attribution supports debugging.
+
+\subsection{Digital twins, cloud BMS, and new sensing}
+
+System-level architecture is emerging as a research object: digital twins track individual battery aging through incremental learning \cite{r97} and couple LSTM surrogates with real-time thermal observation \cite{r98}; cloud platforms perform in-situ life prediction at fleet scale \cite{r99}; second-life workflows use impedance-based accelerated SOH estimation to triage retired packs \cite{r100}, and learned battery models with numerical search estimate real-time state-of-power \cite{r101}. Non-electrical sensing broadens the measurement base --- ultrasonic signatures provide a SOC channel orthogonal to voltage sensing \cite{r102} --- and ML mappings from equivalent-circuit parameters to electrochemical properties give classical BMS models a physically interpretable learned layer \cite{r103}. These settings differ in latency budgets, error tolerance, and update cadence, and the field is beginning to design for those differences. Production-side mapping review \cite{r104}, coating interpretability \cite{r95}, and defect detection \cite{r89} complete the picture: cell quality is itself a BMS input.
+
+\subsection{Foundation models and LLM-based management}
+
+The classified subset's youngest theme is generative, and multi-database retrieval clarifies its chronology: LLM-based battery state estimation began in 2025 with an \textit{IEEE Transactions on Energy Conversion} letter \cite{r29} that escaped our initial single-database Crossref pass --- now captured directly in the expanded four-database Tier-1 corpus --- so no study in Tier 2a can claim to be the first of its kind. Within Tier 2a (2026), the two primary studies represent distinct architectural roles: a domain-specific LLM for risk analysis of battery \textit{energy-storage-system} incidents (station-side rather than onboard technology) \cite{r14}, and HA-LLM, which uses field vehicle data to estimate SOH with uncertainty-aware coordination between vehicle and cloud \cite{r15}. The status of \cite{r15} should be stated precisely: LLM-based estimation is empirically active, but before any foundation-model component feeds actuation, it must publish calibrated intervals, structured outputs, and a latency budget, leaving cell-level protection authority to physics-based envelopes and calibrated numeric estimators. Table~6 formalizes this architectural division of labor; its right-hand column states normative guardrails proposed here rather than claims about the published works.
+
+\begin{table}[htbp]
+\singlespacing
+\caption{Safety and verification taxonomy for foundation-model components in the BMS stack. The right-hand column states normative guardrails proposed by this review rather than claims about published studies.}
+\label{tab:TABLE_LLM}
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.413in}>{\raggedright\arraybackslash}p{1.188in}>{\raggedright\arraybackslash}p{1.565in}>{\raggedright\arraybackslash}p{1.565in}}
+\toprule
+\textbf{Dimension} & \textbf{Classical / deep ML estimators (established practice)} & \textbf{Published LLM studies (2026 in Tier 2a)} & \textbf{Required guardrail (this review)} \\
+\midrule
+Role in the stack & Calibrated numeric estimation and detection & Stationary-BESS incident risk analysis \cite{r14}; LLM-based SOH estimation with uncertainty-aware control on field vehicle data \cite{r15} & Estimation should belong to calibrated ML; while \cite{r15} is Tier 2a's earliest LLM SOH estimator, an earlier 2025 journal study \cite{r29} is captured in Tier 1 (Section 8.3); calibrated intervals remain mandatory prior to actuation \\
+Grounding & Trained on domain cycling data & Domain-tuned corpora and knowledge-enhanced prompting & Retrieval over verified corpora with source citations; no ungrounded recall \\
+Dominant failure mode & Bounded numeric error under distribution shift & Open-ended hallucinated text & Outputs restricted to structured, checkable forms; never free text into protection logic \\
+Uncertainty & Gaussian-process / conformal intervals in a subset of studies & Not reported for incident risk analysis \cite{r14}; Monte-Carlo uncertainty estimates with selective physics-estimator substitution demonstrated in the SOH estimator \cite{r15} & Calibrated intervals mandatory before any actuation-adjacent role \\
+Latency and compute & Millisecond-class, onboard & Second-class, cloud-dependent & Offline analysis and planning only unless real-time evidence is shown \\
+Safety authority & Bounded by physics envelopes and thresholds & Undefined in published studies & LLM components must never hold direct cell-level protection authority \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Research Gaps, Reporting Standards, and Future Directions}
+
+Cross-referencing the multi-database bibliometrics and replication audit of Section 3 with the function-level reviews yields six structural gaps. (1) Validation practice: 16 of the 86 adjudicated Tier-2a primary papers (18.6\%) use within-cell or unsupervised k-fold validation, only 8 of 86 (9.3\%) evaluate online or on fleets, and stratified Tier-2b replication across the 9,609-study pool confirms comparable deficits among determinable primaries (20.8\% weak splits, 5.0\% online, with 38\% of sampled records behind abstract-less paywalls and 40.0\% of evidence-bearing primaries omitting split isolation); standardized cross-cell, cross-chemistry, and lab-to-fleet transfer protocols must become reporting norms \cite{r69,r68}. (2) Two-pole data fragmentation: in Tier 2a, 23 primaries rest on three public benchmarks and 38 on private laboratory cells (32 own-cell, 6 EIS-lab; 37.5\% private lab and 17.5\% shared benchmarks in Tier 2b); federated learning over fleets, anonymized fleet releases, and multi-institution campaigns modeled on the 179-cell pipeline \cite{r50} would diversify evidence, and all papers must disclose split definitions, seeds, and compute budgets. (3) Edge deployment: few works treat onboard compute, memory, and latency as first-class constraints \cite{r59,r105}; quantization-aware training and cloud--edge co-design are needed. (4) Trust: uncertainty must be calibrated rather than post-hoc \cite{r77}, interpretability must bound behavior rather than merely attribute features, and hybrid physics--data architectures need rigorous holdout validation to realize their safety-case potential. (5) Foundation-model integration: an LLM-based estimator \cite{r15} and risk-analysis LLM \cite{r14} call for retrieval grounding, calibrated uncertainty, and explicit latency separation from safety envelopes (Table~6). (6) Under-served functions: cell balancing remains sparse \cite{r30}, charging needs certifiable adaptive protocols, and thermal control remains simulation-dominated \cite{r25}.
+
+\subsection{From corpus gaps to safety-standard requirements}
+
+The standards invoked in Section 1 --- UN GTR No. 20 (established 2018 \cite{r106}; Amendment 1 thermal-propagation proposal ECE/TRANS/WP.29/GRSP/2026/4 and status report ECE/TRANS/WP.29/GRSP/2026/3 \cite{r107}, considered at 79th GRSP and pending before WP.29 for November 2026), GB 38031-2025 \cite{r108} (effective July 2026, replacing five-minute pre-fire warning with no-fire/no-explosion thermal-diffusion, bottom-impact, and fast-charge-cycle tests), ISO 26262:2018 \cite{r109}, ISO/PAS 8800:2024 \cite{r110}, and ISO 21448 (SOTIF) \cite{r111} --- define what a deployed BMS function must evidence, and Table~7 translates the measured corpus gaps into those requirements. Under our explicit inference rule, published results can support a safety-case argument only when performance is evaluated on at least one held-out integration unit (cross-cell holdout or stronger isolation) with an explicit validation environment. Within-cell and k-fold protocols (16 Tier-2a primaries; 20.8\% of determinable Tier-2b primaries) cannot support an ISO 26262 or ISO/PAS 8800 argument; laboratory thermal-fault windows rarely quantify false-alarm and detection-delay distributions required by GB 38031-2025 / GTR 20; and simulation-only charging or thermal controllers lack hardware-in-the-loop evidence. Table~9 aligns a twelve-item reporting checklist directly with these evidentiary needs.
+
+\begin{table}[htbp]
+\singlespacing
+\caption{Mapping BMS functions to requirements in UN GTR 20 (Amendment 1 thermal-propagation provisions), GB 38031-2020/2025, ISO 26262:2018 with ISO/PAS 8800:2024, and ISO 21448 (SOTIF). ``Current subset status'' reports adjudicated Tier-2a primary-paper counts (n = 86).}
+\label{tab:TABLE_STD}
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.516in}>{\raggedright\arraybackslash}p{2.191in}>{\raggedright\arraybackslash}p{2.191in}}
+\toprule
+\textbf{BMS function} & \textbf{What the standard demands of a deployed function} & \textbf{Current subset status (adjudicated Tier 2a)} \\
+\midrule
+SOC estimation & ISO 26262:2018 treats overcharge/overdischarge-enabling estimation error as an E/E hazard; ISO/PAS 8800:2024 extends assurance arguments to data, models, and known insufficiencies; UN GTR 20 / GB 38031-2025 enforce overcharge protection & 3 of 11 SOC primary papers use a strong isolation protocol; none validate on real-vehicle data; 10 rest on private laboratory-scale data (9 own-cell, 1 EIS-lab) and 1 on simulation \\
+SOH / RUL prognosis & Capacity and power fade margins underpin thermal-propagation warning and end-of-service decisions; assumptions must hold across chemistry, duty, and environment (ISO 26262; ISO 21448) & 22 of 33 SOH/RUL primary papers use a strong protocol (15/20 SOH, 7/13 RUL); 4 use real-vehicle data; 17 of 33 rest on three public benchmarks and 10 on private laboratory cells (23 benchmark primaries across Tier 2a) \\
+Fault detection & GB 38031-2025 mandates no-fire/no-explosion over a two-hour post-runaway window with thermal-event alarm and occupant smoke protection; GTR 20 Amendment 1 requires $\ge$5-min advance warning; ISO/PAS 8800 requires coverage arguments & 2 of 7 fault/safety primary papers validate online on fleet data (4 of 7 strong overall); detection-latency and false-alarm distributions are rarely reported \\
+Charging control & Overcharge, over-temperature, and plating/cycling limits are hard constraints under GB 38031-2020/2025; adaptive policies must sit inside verified protection envelopes & 0 of 8 charging primary papers use a strong protocol; 4 demonstrate on laboratory hardware, 1 sim+hardware spot-check, 3 simulation-only, none online \\
+Thermal management & Temperature-gradient control and containment after fast charge or abuse (GB 38031-2025 thermal diffusion, bottom-impact, fast-charge tests); cooling must be hardware-verified & 0 of 7 thermal primary papers use a strong protocol; 2 exercise laboratory hardware, 3 k-fold CV, 1 sim+spotcheck, 1 simulation; no closed-loop ML thermal controller verified on hardware \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Position relative to prior reviews}
+
+The closest recent survey, Prasanna et al. \cite{r27}, aggregates performance metrics (RMSE, $R^2$) across 240 EV-powertrain publications. This review differs in scope, unit of analysis, and multi-database empirical grounding (Table~8): rather than pooling self-reported accuracies that may inherit undisclosed within-cell leakage or benchmark overfitting (16 of 86 Tier-2a primaries and 20.8\% of determinable Tier-2b primaries), we map 9,609 journal articles across four databases, measure split-isolation architectures in 103 adjudicated Tier-2a studies, replicate those distributions in a 100-study stratified Tier-2b cohort, and release all logs, codebooks, and scripts.
+
+\begin{table}[htbp]
+\singlespacing
+\caption{Position relative to prior cross-functional reviews. Comparison is per methodological axis across this multi-database three-tier review and prior EV/BMS surveys \cite{r27}.}
+\label{tab:TABLE_POSITION}
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.15in}>{\raggedright\arraybackslash}p{2.30in}>{\raggedright\arraybackslash}p{2.10in}}
+\toprule
+\textbf{Axis} & \textbf{This review} & \textbf{Prior cross-functional / powertrain reviews} \\
+\midrule
+Corpus & Three-tier multi-database: 9,609 eligible studies (OpenAlex, Crossref, DOAJ, Europe PMC) + 103 adjudicated Tier 2a + 100 stratified Tier-2b replication sample & Fixed or single-database study lists; limited record-level selection provenance \\
+Validation analysis & Split-isolation protocols defined, per-paper Tier-2a/2b assignments released, physics-informed contrast tested with CIs, power, and label-noise bounds & Narrative notes on data scarcity; split-isolation rates not quantified \\
+Standards linkage & Function-to-requirement mapping vs. UN GTR 20, GB 38031-2020/2025, ISO 26262:2018, ISO/PAS 8800:2024 & Not addressed or addressed qualitatively \\
+Recommendations & Twelve-item reporting checklist (BMS-ML-RC) + seven research directions & General future-work statements \\
+Reproducibility & Complete S1--S4 package released (26,334-row screening log, 9,609 corpus, S3 Data sheets, codebook, statistics and figure scripts) & No released record-level screening or audit log located \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Outlook: what the next research cycle should produce}
+
+Tied directly to the gaps above, seven directions define the highest-leverage next steps: (a) \textit{duty-cycle-aware validation} pairing cross-cell holdouts with recorded EV drive profiles; (b) \textit{federated fleet evidence} expanding real-vehicle telemetry beyond today's 1.7\% fleet-title / 5.2\% cloud-fleet Tier-1 share and 11.6\% Tier-2a / 7.5\% Tier-2b share; (c) \textit{benchmark diversification} via multi-institution, DOI-backed campaigns orders of magnitude larger than MATR/NASA/CALCE; (d) \textit{pack- and vehicle-level ML} aligned with UN GTR 20 and GB 38031 integration levels; (e) \textit{functionally safe learning} under ISO 26262 and ISO/PAS 8800 with ISO 21448 capability arguments; (f) \textit{grounded foundation-model integration} separating cloud reasoning from calibrated numeric estimation \cite{r15}; and (g) \textit{machine-readable split and protocol metadata standards} embedded in journal submissions to close the 38\% paywall title-only opacity and 40.0\% primary split non-reporting quantified in Tier 2b. Table~9 provides a concrete submission checklist to implement these norms immediately.
+
+\subsection{A reporting checklist for machine-learning BMS studies}
+
+Modeled on CONSORT and PRISMA reporting guidelines, Table~9 proposes a twelve-item BMS-ML reporting checklist (BMS-ML-RC) operationalizing the evidentiary metadata required for cross-study reproducibility, pooling, and standards discussion (Section 9.1). Items 4, 5, and 11 correspond directly to our protocol and environment taxonomy; items 1--3 and 6--10 address empirical omissions documented in Sections 3--8 (including low classical-baseline reporting: 10.5\% in screenable Tier-2a abstracts and 27.5\% in Tier 2b); item 12 codifies open-artifact deposition. Consistent with PRISMA-ScR reporting (Fig~1), this checklist is proposed as an evidence-grounded author/reviewer template rather than a Delphi-validated instrument.
+
+\begin{table}[!t]
+\singlespacing
+\caption{Proposed BMS-ML reporting checklist (BMS-ML-RC), modeled on CONSORT/PRISMA standards. Items 4, 5, and 11 derive from the protocol classes of Section 2.3; item 12 mirrors open-artifact practice. Proposed framework based on gaps quantified in Tier 2a and Tier 2b.}
+\label{tab:TABLE_CHECKLIST}
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.350in}>{\raggedright\arraybackslash}p{2.810in}}
+\toprule
+\textbf{\#} & \textbf{Reporting item --- what must be reported} \\
+\midrule
+1 & Dataset identity --- exact name and version of every dataset (e.g., Severson-MATR, NASA, CALCE); download source \\
+2 & Cell population --- number of cells, chemistry, manufacturer, format, and batch for every training and test set \\
+3 & Sensor and sampling context --- measured channels, sampling rate, sensor class, temperature conditions \\
+4 & Split protocol --- split type (within-cell / cross-cell / cross-chemistry / cross-domain) and isolation argument \\
+5 & Out-of-distribution evaluation --- at least one protocol where test conditions differ from training \\
+6 & Baselines --- at least one classical baseline alongside the proposed architecture, on identical data \\
+7 & Randomness control --- seeds or repeated-run statistics for every stochastic result \\
+8 & Uncertainty --- calibrated intervals or error bars for headline claims, not point estimates alone \\
+9 & Compute budget --- training compute and inference latency/memory on the target platform \\
+10 & Failure analysis --- at least one documented failure mode and its distribution \\
+11 & Validation environment --- simulation, laboratory cycling, hardware prototype, or online/fleet \\
+12 & Artifact availability --- data and code deposit (DOI-backed) or an explicit stated exemption \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusions}
+
+This scoping review evaluates machine learning in battery management across three coupled tiers: an uncapped four-database Tier-1 corpus of 9,609 journal articles (OpenAlex, Crossref, DOAJ, Europe PMC; 2019--2026; benchmark recall 80.0\%, capturing all 103 Tier-2a seeds organically with zero 2024 retrieval hole), an adjudicated Tier-2a analytical core of 103 studies (86 primary-application papers + 17 reviews; two-round reliability $\kappa$ = 0.92--1.00 and label-noise sensitivity bounds), and a probability-stratified Tier-2b multi-database replication audit of 100 studies. Three principal conclusions emerge. First, headline accuracy growth outpaces validation rigor: in adjudicated Tier 2a, only 8 of 86 primary papers (9.3\%) validate online or on fleets, 16 (18.6\%) rely on trajectory-leaking within-cell or k-fold splits, 38 (44.2\%) use unshared private laboratory data, and 23 (26.7\%) cluster on three public benchmarks; stratified Tier-2b replication confirms 75.8\% mechanical screening precision (47/62 evidence-bearing studies) and reproduces the validation deficits among determinable primaries (41.7\% strong, p = 0.645; 20.8\% weak, p = 0.775; 5.0\% online, p = 0.501) while revealing widespread paywall and abstract opacity (38\% title-only; 40.0\% of in-scope primaries omitting split definitions). Physics-informed/hybrid schemes show no statistically detectable advantage over other method families (36.4\% vs 53.1\% strong protocols, p = 0.22; hardware/online 54.5\% vs 75.0\%, p = 0.105), with statistical power restricted to large effects ($\ge$33 percentage points at 80\% power). Second, multi-database research concentrates overwhelmingly on cell-level estimation --- the SOC--SOH--RUL union spans 5,611 of 9,609 Tier-1 papers (58.4\%) --- whereas fleet-scale (1.7\% of Tier-1 titles) and pack-scale (2.4\%) studies required by UN GTR 20, GB 38031-2025, ISO 26262, and ISO/PAS 8800 remain scarce. Third, within Tier 2a, methods shifted chronologically from classical feature-based learners toward deep sequence networks, physics-informed hybrids (2024--2026 leader), and 2026 LLM workflows (with 2025 journal LLM prior art captured in Tier 1). Closing the deployment gap requires mandatory split-isolation disclosure (Table~9), diversified fleet datasets, and strict separation between grounded reasoning agents, calibrated estimators, and physics-enforced protection envelopes.
+
+\section*{Acknowledgments}
+\singlespacing
+The authors thank the two co-author coders who executed the blind re-coding round of the reliability study before any verification work began; their contributions are documented in the released reliability files. No other individuals provided assistance that requires acknowledgement.
+
+\singlespacing
+\begin{thebibliography}{111}
+\bibitem{r1} J. Yao, J. Kowal, Towards a smarter battery management system: A critical review on deep learning-based state of charge estimation of lithium-ion batteries, \emph{Energy AI} 21 (2025) 100585. \url{https://doi.org/10.1016/j.egyai.2025.100585}
+\bibitem{r2} X. Hu, L. Xu, X. Lin, et al., Battery Lifetime Prognostics, \emph{Joule} 4 (2) (2020) 310-346. \url{https://doi.org/10.1016/j.joule.2019.11.018}
+\bibitem{r3} K.A. Severson, P.M. Attia, N. Jin, et al., Data-driven prediction of battery cycle life before capacity degradation, \emph{Nat. Energy} 4 (5) (2019) 383-391. \url{https://doi.org/10.1038/s41560-019-0356-8}
+\bibitem{r4} P.M. Attia, A. Grover, N. Jin, et al., Closed-loop optimization of fast-charging protocols for batteries with machine learning, \emph{Nature} 578 (7795) (2020) 397-402. \url{https://doi.org/10.1038/s41586-020-1994-5}
+\bibitem{r5} F. Yang, S. Zhang, W. Li, et al., State-of-charge estimation of lithium-ion batteries using LSTM and UKF, \emph{Energy} 201 (2020) 117664. \url{https://doi.org/10.1016/j.energy.2020.117664}
+\bibitem{r6} J. Tian, X. Liu, S. Li, et al., Lithium-ion battery health estimation with real-world data for electric vehicles, \emph{Energy} 270 (2023) 126855. \url{https://doi.org/10.1016/j.energy.2023.126855}
+\bibitem{r7} Y. Wei, D. Wu, Prediction of state of health and remaining useful life of lithium-ion battery using graph convolutional network with dual attention mechanisms, \emph{Reliab. Eng. Syst. Saf.} 230 (2023) 108947. \url{https://doi.org/10.1016/j.ress.2022.108947}
+\bibitem{r8} Z. Li, X. Zhang, W. Gao, State of health estimation of lithium-ion battery during fast charging process based on BiLSTM-Transformer, \emph{Energy} 311 (2024) 133418. \url{https://doi.org/10.1016/j.energy.2024.133418}
+\bibitem{r9} H. Pang, L. Wu, J. Liu, et al., Physics-informed neural network approach for heat generation rate estimation of lithium-ion battery under various driving conditions, \emph{J. Energy Chem.} 78 (2023) 1-12. \url{https://doi.org/10.1016/j.jechem.2022.11.036}
+\bibitem{r10} Y. Wang, X. Han, D. Guo, et al., Physics-Informed Recurrent Neural Network With Fractional-Order Gradients for State-of-Charge Estimation of Lithium-Ion Battery, \emph{IEEE J. Radio Freq. Identif.} 6 (2022) 968-971. \url{https://doi.org/10.1109/jrfid.2022.3211841}
+\bibitem{r11} Z. Ye, J. Yu, State-of-Health Estimation for Lithium-Ion Batteries Using Domain Adversarial Transfer Learning, \emph{IEEE Trans. Power Electron.} 37 (3) (2022) 3528-3543. \url{https://doi.org/10.1109/tpel.2021.3117788}
+\bibitem{r12} J. Yao, T. Han, Data-driven lithium-ion batteries capacity estimation based on deep transfer learning using partial segment of charging/discharging data, \emph{Energy} 271 (2023) 127033. \url{https://doi.org/10.1016/j.energy.2023.127033}
+\bibitem{r13} M. Du, Y. Zhang, Q. Miao, Remaining useful life prediction of lithium battery based on deep reinforcement learning fusion network, \emph{Reliab. Eng. Syst. Saf.} 264 (2025) 111392. \url{https://doi.org/10.1016/j.ress.2025.111392}
+\bibitem{r14} J. Liang, H. Meng, Y. Mu, Domain-specific large language model-driven risk analysis of battery energy storage systems, \emph{Reliab. Eng. Syst. Saf.} 274 (2026) 112416. \url{https://doi.org/10.1016/j.ress.2026.112416}
+\bibitem{r15} S. Cai, J. Chen, J. Hu, et al., HA-LLM: A domain knowledge-enhanced large language model for vehicle-cloud collaborative battery health awareness, \emph{Energy Storage Mater.} 86 (2026) 104983. \url{https://doi.org/10.1016/j.ensm.2026.104983}
+\bibitem{r16} M.F. Ng, J. Zhao, Q. Yan, et al., Predicting the state of charge and health of batteries using data-driven machine learning, \emph{Nat. Mach. Intell.} 2 (3) (2020) 161-170. \url{https://doi.org/10.1038/s42256-020-0156-7}
+\bibitem{r17} Y. Liu, Y. He, H. Bian, et al., A review of lithium-ion battery state of charge estimation based on deep learning: Directions for improvement and future trends, \emph{J. Energy Storage} 52 (2022) 104664. \url{https://doi.org/10.1016/j.est.2022.104664}
+\bibitem{r18} Y. Wu, D. Bai, K. Zhang, et al., Advancements in the estimation of the state of charge of lithium-ion battery: a comprehensive review of traditional and deep learning approaches, \emph{J. Mater. Inform.} 5 (2) (2025). \url{https://doi.org/10.20517/jmi.2024.84}
+\bibitem{r19} X. Sui, S. He, S.B. Vilsen, et al., A review of non-probabilistic machine learning-based state of health estimation techniques for Lithium-ion battery, \emph{Appl. Energy} 300 (2021) 117346. \url{https://doi.org/10.1016/j.apenergy.2021.117346}
+\bibitem{r20} X. Li, D. Yu, S.B. Vilsen, et al., The development of machine learning-based remaining useful life prediction for lithium-ion batteries, \emph{J. Energy Chem.} 82 (2023) 103-121. \url{https://doi.org/10.1016/j.jechem.2023.03.026}
+\bibitem{r21} Y.H. Lin, S.J. Ruan, Y.X. Chen, et al., Physics-informed deep learning for lithium-ion battery diagnostics using electrochemical impedance spectroscopy, \emph{Renew. Sustain. Energy Rev.} 188 (2023) 113807. \url{https://doi.org/10.1016/j.rser.2023.113807}
+\bibitem{r22} T. Wang, K. Liu, H. Peng, et al., Interpretable Machine Learning for Battery Prognosis: Retrospect and Prospect, \emph{Adv. Energy Mater.} 15 (48) (2025) e03067. \url{https://doi.org/10.1002/aenm.202503067}
+\bibitem{r23} A. Samanta, S. Chowdhuri, S.S. Williamson, Machine Learning-Based Data-Driven Fault Detection/Diagnosis of Lithium-Ion Battery: A Critical Review, \emph{Electronics} 10 (11) (2021) 1309. \url{https://doi.org/10.3390/electronics10111309}
+\bibitem{r24} Q. Yu, C. Wang, J. Li, et al., Challenges and outlook for lithium-ion battery fault diagnosis methods from the laboratory to real world applications, \emph{eTransportation} 17 (2023) 100254. \url{https://doi.org/10.1016/j.etran.2023.100254}
+\bibitem{r25} A. Li, J. Weng, A.C.Y. Yuen, et al., Machine learning assisted advanced battery thermal management system: A state-of-the-art review, \emph{J. Energy Storage} 60 (2023) 106688. \url{https://doi.org/10.1016/j.est.2023.106688}
+\bibitem{r26} T. Rahman, T. Alharbi, Exploring Lithium-Ion Battery Degradation: A Concise Review of Critical Factors, Impacts, Data-Driven Degradation Estimation Techniques, and Sustainable Directions for Energy Storage Systems, \emph{Batteries} 10 (7) (2024) 220. \url{https://doi.org/10.3390/batteries10070220}
+\bibitem{r27} R. Prasanna, R.S. Kumar, N.S. Bhuvaneswari, et al., Performance centric review of machine learning techniques for electric vehicle powertrain with battery management and charging systems, \emph{Discov. Artif. Intell.} 6 (1) (2026) 141. \url{https://doi.org/10.1007/s44163-025-00721-y}
+\bibitem{r28} N.M. Salem, A. Mohamed, Physics-informed hybrid reinforcement learning for estimating lithium-ion battery state of health, \emph{Sci. Rep.} 15 (1) (2025) 43819. \url{https://doi.org/10.1038/s41598-025-30602-4}
+\bibitem{r29} W.Q.T. Poh, Y. Xu, R.T.P. Tan, Data-Driven Estimation of Li-Ion Battery Health: Integrating GPT-4 With Distilled Lifelong Learning, \emph{IEEE Trans. Energy Convers.} 40 (2) (2025) 1682-1685. \url{https://doi.org/10.1109/tec.2025.3548400}
+\bibitem{r93} J. Tao, S. Wang, W. Cao, et al., A Comprehensive Review of Multiple Physical and Data-Driven Model Fusion Methods for Accurate Lithium-Ion Battery Inner State Factor Estimation, \emph{Batteries} 10 (12) (2024) 442. \url{https://doi.org/10.3390/batteries10120442}
+\bibitem{r104} S. Haghi, M.F.V. Hidalgo, M.F. Niri, et al., Machine Learning in Lithium-Ion Battery Cell Production: A Comprehensive Mapping Study, \emph{Batteries Supercaps} 6 (7) (2023) e202300046. \url{https://doi.org/10.1002/batt.202300046}
+\bibitem{r30} J. Hardy, J. Steggall, P. Hardy, Rethinking lithium-ion battery management: Eliminating routine cell balancing enhances hazardous fault detection, \emph{J. Energy Storage} 63 (2023) 106931. \url{https://doi.org/10.1016/j.est.2023.106931}
+\bibitem{r32} Z. Deng, X. Hu, X. Lin, et al., Data-driven state of charge estimation for lithium-ion battery packs based on Gaussian process regression, \emph{Energy} 205 (2020) 118000. \url{https://doi.org/10.1016/j.energy.2020.118000}
+\bibitem{r33} X. Ren, S. Liu, X. Yu, et al., A method for state-of-charge estimation of lithium-ion batteries based on PSO-LSTM, \emph{Energy} 234 (2021) 121236. \url{https://doi.org/10.1016/j.energy.2021.121236}
+\bibitem{r34} M.K. Khan, M.A. Houran, K. Kauhaniemi, et al., Efficient state of charge estimation of lithium-ion batteries in electric vehicles using evolutionary intelligence-assisted GLA--CNN--Bi-LSTM deep learning model, \emph{Heliyon} 10 (15) (2024) e35183. \url{https://doi.org/10.1016/j.heliyon.2024.e35183}
+\bibitem{r35} M. Ragone, V. Yurkiv, A. Ramasubramanian, et al., Data driven estimation of electric vehicle battery state-of-charge informed by automotive simulations and multi-physics modeling, \emph{J. Power Sources} 483 (2021) 229108. \url{https://doi.org/10.1016/j.jpowsour.2020.229108}
+\bibitem{r36} V. Chandran, C.K. Patil, A. Karthick, et al., State of Charge Estimation of Lithium-Ion Battery for Electric Vehicles Using Machine Learning Algorithms, \emph{World Electr. Veh. J.} 12 (1) (2021) 38. \url{https://doi.org/10.3390/wevj12010038}
+\bibitem{r37} M. Naguib, P. Kollmeyer, A. Emadi, Lithium-Ion Battery Pack Robust State of Charge Estimation, Cell Inconsistency, and Balancing: Review, \emph{IEEE Access} 9 (2021) 50570-50582. \url{https://doi.org/10.1109/access.2021.3068776}
+\bibitem{r38} J. Tian, R. Xiong, W. Shen, et al., Flexible battery state of health and state of charge estimation using partial charging data and deep learning, \emph{Energy Storage Mater.} 51 (2022) 372-381. \url{https://doi.org/10.1016/j.ensm.2022.06.053}
+\bibitem{r39} M. Zou, J. Wang, D. Yan, et al., Novel state of charge estimation method of containerized Lithium--Ion battery energy storage system based on deep learning, \emph{J. Power Sources} 624 (2024) 235609. \url{https://doi.org/10.1016/j.jpowsour.2024.235609}
+\bibitem{r40} S. Arandhakar, J. Nakka, State of charge estimation of lithium ion battery for electric vehicle using cutting edge machine learning algorithms: A review, \emph{J. Energy Storage} 103 (2024) 114281. \url{https://doi.org/10.1016/j.est.2024.114281}
+\bibitem{r41} U. Khan, S. Kirmani, Y. Rafat, et al., Improved deep learning based state of charge estimation of lithium ion battery for electrified transportation, \emph{J. Energy Storage} 91 (2024) 111877. \url{https://doi.org/10.1016/j.est.2024.111877}
+\bibitem{r42} J. Wang, Z. Zuo, Y. Wei, et al., State of charge estimation of lithium-ion battery based on GA-LSTM and improved IAKF, \emph{Appl. Energy} 368 (2024) 123508. \url{https://doi.org/10.1016/j.apenergy.2024.123508}
+\bibitem{r43} E. Buchicchio, A. De Angelis, F. Santoni, et al., Battery SOC estimation from EIS data based on machine learning and equivalent circuit model, \emph{Energy} 283 (2023) 128461. \url{https://doi.org/10.1016/j.energy.2023.128461}
+\bibitem{r44} X. Li, C. Yuan, X. Li, et al., State of health estimation for Li-Ion battery using incremental capacity analysis and Gaussian process regression, \emph{Energy} 190 (2020) 116467. \url{https://doi.org/10.1016/j.energy.2019.116467}
+\bibitem{r45} Z. Wang, C. Yuan, X. Li, Lithium Battery State-of-Health Estimation via Differential Thermal Voltammetry With Gaussian Process Regression, \emph{IEEE Trans. Transp. Electr.} 7 (1) (2021) 16-25. \url{https://doi.org/10.1109/tte.2020.3028784}
+\bibitem{r46} Y. Zhang, Q. Tang, Y. Zhang, et al., Identifying degradation patterns of lithium ion batteries from impedance spectroscopy using machine learning, \emph{Nat. Commun.} 11 (1) (2020) 1706. \url{https://doi.org/10.1038/s41467-020-15235-7}
+\bibitem{r47} P. Tagade, K.S. Hariharan, S. Ramachandran, et al., Deep Gaussian process regression for lithium-ion battery health prognosis and degradation mode diagnosis, \emph{J. Power Sources} 445 (2020) 227281. \url{https://doi.org/10.1016/j.jpowsour.2019.227281}
+\bibitem{r48} Z. Deng, X. Hu, P. Li, et al., Data-Driven Battery State of Health Estimation Based on Random Partial Charging Data, \emph{IEEE Trans. Power Electron.} 37 (5) (2022) 5021-5031. \url{https://doi.org/10.1109/tpel.2021.3134701}
+\bibitem{r49} K. Zheng, J. Meng, Z. Yang, et al., Refined lithium-ion battery state of health estimation with charging segment adjustment, \emph{Appl. Energy} 375 (2024) 124077. \url{https://doi.org/10.1016/j.apenergy.2024.124077}
+\bibitem{r50} D. Roman, S. Saxena, V. Robu, et al., Machine learning pipeline for battery state-of-health estimation, \emph{Nat. Mach. Intell.} 3 (5) (2021) 447-456. \url{https://doi.org/10.1038/s42256-021-00312-3}
+\bibitem{r31} K.Q. Zhou, Y. Qin, C. Yuen, Graph neural network-based lithium-ion battery state of health estimation using partial discharging curve, \emph{J. Energy Storage} 100 (2024) 113502. \url{https://doi.org/10.1016/j.est.2024.113502}
+\bibitem{r51} J. Zhao, X. Qu, Y. Li, et al., Real-time prediction of battery remaining useful life using hybrid-fusion deep neural networks, \emph{Energy} 328 (2025) 136618. \url{https://doi.org/10.1016/j.energy.2025.136618}
+\bibitem{r52} B. Zhao, W. Zhang, Y. Zhang, et al., Lithium-ion battery remaining useful life prediction based on interpretable deep learning and network parameter optimization, \emph{Appl. Energy} 379 (2025) 124713. \url{https://doi.org/10.1016/j.apenergy.2024.124713}
+\bibitem{r94} F. Wang, Z. Zhao, Z. Zhai, et al., Explainability-driven model improvement for SOH estimation of lithium-ion battery, \emph{Reliab. Eng. Syst. Saf.} 232 (2023) 109046. \url{https://doi.org/10.1016/j.ress.2022.109046}
+\bibitem{r53} X. Qiang, W. Liu, Z. Lyu, et al., A data-fusion-model method for state of health estimation of Li-ion battery packs based on partial charging curve, \emph{Green Energy Intell. Transp.} 3 (5) (2024) 100169. \url{https://doi.org/10.1016/j.geits.2024.100169}
+\bibitem{r54} J. Lu, R. Xiong, J. Tian, et al., Deep learning to estimate lithium-ion battery state of health without additional degradation experiments, \emph{Nat. Commun.} 14 (1) (2023) 2760. \url{https://doi.org/10.1038/s41467-023-38458-w}
+\bibitem{r55} Y. Yang, A machine-learning prediction method of lithium-ion battery life based on charge process for different applications, \emph{Appl. Energy} 292 (2021) 116897. \url{https://doi.org/10.1016/j.apenergy.2021.116897}
+\bibitem{r56} Z. Fei, F. Yang, K.L. Tsui, et al., Early prediction of battery lifetime via a machine learning based framework, \emph{Energy} 225 (2021) 120205. \url{https://doi.org/10.1016/j.energy.2021.120205}
+\bibitem{r57} Z. Tong, J. Miao, S. Tong, et al., Early prediction of remaining useful life for Lithium-ion batteries based on a hybrid machine learning method, \emph{J. Clean. Prod.} 317 (2021) 128265. \url{https://doi.org/10.1016/j.jclepro.2021.128265}
+\bibitem{r58} Q. Si, S. Matsuda, Y. Yamaji, et al., Data-Driven Cycle Life Prediction of Lithium Metal-Based Rechargeable Battery Based on Discharge/Charge Capacity and Relaxation Features, \emph{Adv. Sci.} 11 (33) (2024) 2402608. \url{https://doi.org/10.1002/advs.202402608}
+\bibitem{r59} S. Zhao, C. Zhang, Y. Wang, Lithium-ion battery capacity and remaining useful life prediction using board learning system and long short-term memory neural network, \emph{J. Energy Storage} 52 (2022) 104901. \url{https://doi.org/10.1016/j.est.2022.104901}
+\bibitem{r60} J. Shi, A. Rivera, D. Wu, Battery health management using physics-informed machine learning: Online degradation modeling and remaining useful life prediction, \emph{Mech. Syst. Signal Process.} 179 (2022) 109347. \url{https://doi.org/10.1016/j.ymssp.2022.109347}
+\bibitem{r61} S. Wang, R. Zhou, Y. Ren, et al., A generalizable physics-informed neural network for lithium-ion battery SOH estimation utilizing partial charging segments, \emph{J. Energy Chem.} 112 (2026) 977-986. \url{https://doi.org/10.1016/j.jechem.2025.08.093}
+\bibitem{r62} K. Gao, Q. Li, L. Hu, et al., Physical informed neural network for SOH estimation of lithium-ion battery with electrochemical mechanism, \emph{Energy} 342 (2026) 139753. \url{https://doi.org/10.1016/j.energy.2025.139753}
+\bibitem{r63} W. Deng, H. Le, K.T. Nguyen, et al., A generic physics-informed machine learning framework for battery remaining useful life prediction using small early-stage lifecycle data, \emph{Appl. Energy} 384 (2025) 125314. \url{https://doi.org/10.1016/j.apenergy.2025.125314}
+\bibitem{r64} Y. Qi, J. Wang, H. Lu, et al., Remaining useful life prediction for lithium-ion battery based on hybrid machine learning with Wiener process, \emph{J. Energy Storage} 136 (2025) 118415. \url{https://doi.org/10.1016/j.est.2025.118415}
+\bibitem{r65} J. Lu, R. Xiong, J. Tian, et al., Battery degradation prediction against uncertain future conditions with recurrent neural network enabled deep learning, \emph{Energy Storage Mater.} 50 (2022) 139-151. \url{https://doi.org/10.1016/j.ensm.2022.05.007}
+\bibitem{r66} Y. Fan, Z. Lin, F. Wang, et al., A hybrid approach for lithium-ion battery remaining useful life prediction using signal decomposition and machine learning, \emph{Sci. Rep.} 15 (1) (2025) 8161. \url{https://doi.org/10.1038/s41598-025-92262-8}
+\bibitem{r67} J. Zhao, D. Li, Y. Li, et al., Battery state of health estimation under fast charging via deep transfer learning, \emph{iScience} 28 (5) (2025) 112235. \url{https://doi.org/10.1016/j.isci.2025.112235}
+\bibitem{r68} M. Lin, D. Hu, J. Meng, et al., Transfer Learning-Based Lithium-Ion Battery State of Health Estimation With Electrochemical Impedance Spectroscopy, \emph{IEEE Trans. Transp. Electr.} 11 (3) (2025) 7910-7920. \url{https://doi.org/10.1109/tte.2025.3533540}
+\bibitem{r69} Z. Cao, W. Gao, Y. Fu, et al., A general framework for lithium-ion battery state of health estimation: From laboratory tests to machine learning with transferability across domains, \emph{Appl. Energy} 381 (2025) 125086. \url{https://doi.org/10.1016/j.apenergy.2024.125086}
+\bibitem{r70} Z. Wei, X. Yang, Y. Li, et al., Machine learning-based fast charging of lithium-ion battery by perceiving and regulating internal microscopic states, \emph{Energy Storage Mater.} 56 (2023) 62-75. \url{https://doi.org/10.1016/j.ensm.2022.12.034}
+\bibitem{r71} F. Cheng, H. Liu, Charging strategies optimization for lithium-ion battery: Heterogeneous ensemble surrogate model-assisted advanced multi-objective optimization algorithm, \emph{Energy Convers. Manag.} 342 (2025) 120170. \url{https://doi.org/10.1016/j.enconman.2025.120170}
+\bibitem{r72} Y. Wang, X. Chen, C. Li, et al., Temperature prediction of lithium-ion battery based on artificial neural network model, \emph{Appl. Therm. Eng.} 228 (2023) 120482. \url{https://doi.org/10.1016/j.applthermaleng.2023.120482}
+\bibitem{r73} X. Zhou, W. Guo, X. Shi, et al., Machine learning assisted multi-objective design optimization for battery thermal management system, \emph{Appl. Therm. Eng.} 253 (2024) 123826. \url{https://doi.org/10.1016/j.applthermaleng.2024.123826}
+\bibitem{r74} L. Yao, Z. Fang, Y. Xiao, et al., An Intelligent Fault Diagnosis Method for Lithium Battery Systems Based on Grid Search Support Vector Machine, \emph{Energy} 214 (2021) 118866. \url{https://doi.org/10.1016/j.energy.2020.118866}
+\bibitem{r75} B.R. Das Goswami, Y. Abdisobbouhi, H. Du, et al., Advancing battery safety: Integrating multiphysics and machine learning for thermal runaway prediction in lithium-ion battery module, \emph{J. Power Sources} 614 (2024) 235015. \url{https://doi.org/10.1016/j.jpowsour.2024.235015}
+\bibitem{r76} C. Dong, D. Sun, Multi-source domain transfer learning with small sample learning for thermal runaway diagnosis of lithium-ion battery, \emph{Appl. Energy} 365 (2024) 123248. \url{https://doi.org/10.1016/j.apenergy.2024.123248}
+\bibitem{r77} L.H. Rieger, E. Flores, K.F. Nielsen, et al., Uncertainty-aware and explainable machine learning for early prediction of battery degradation trajectory, \emph{Digit. Discov.} 2 (1) (2023) 112-122. \url{https://doi.org/10.1039/d2dd00067a}
+\bibitem{r78} G. Dong, Y. Feng, Y. Lou, et al., Data-Driven Fast Charging Optimization for Lithium-Ion Battery Using Bayesian Optimization With Fast Convergence, \emph{IEEE Trans. Transp. Electr.} 10 (2) (2024) 4173-4183. \url{https://doi.org/10.1109/tte.2023.3311813}
+\bibitem{r79} Y. Li, K. Li, Y. Xie, et al., Optimized charging of lithium-ion battery for electric vehicles: Adaptive multistage constant current--constant voltage charging strategy, \emph{Renew. Energy} 146 (2020) 2688-2699. \url{https://doi.org/10.1016/j.renene.2019.08.077}
+\bibitem{r80} Z. Fan, Y. Fu, H. Liang, et al., A module-level charging optimization method of lithium-ion battery considering temperature gradient effect of liquid cooling and charging time, \emph{Energy} 265 (2023) 126331. \url{https://doi.org/10.1016/j.energy.2022.126331}
+\bibitem{r81} A. Heydarian Ardakani, F. Abdollahi, A fast balance optimization approach for charging enhancement of lithium-ion battery packs through deep reinforcement learning, \emph{J. Energy Storage} 89 (2024) 111755. \url{https://doi.org/10.1016/j.est.2024.111755}
+\bibitem{r82} S. Duan, K. Xia, J. Li, et al., Optimization charging method of lithium-ion battery based on multi-objective BBO algorithm, \emph{J. Energy Storage} 91 (2024) 112046. \url{https://doi.org/10.1016/j.est.2024.112046}
+\bibitem{r83} Y. Si, X. Zhou, Y. Wang, et al., Internal temperature sensing for lithium-ion battery under ultrahigh-rate discharge conditions using physics-informed neural network, \emph{Appl. Energy} 408 (2026) 127394. \url{https://doi.org/10.1016/j.apenergy.2026.127394}
+\bibitem{r84} X. Tang, Q. Guo, M. Li, et al., Performance analysis on liquid-cooled battery thermal management for electric vehicles based on machine learning, \emph{J. Power Sources} 494 (2021) 229727. \url{https://doi.org/10.1016/j.jpowsour.2021.229727}
+\bibitem{r85} S. Chen, G. Zhang, J. Zhu, et al., Multi-objective optimization design and experimental investigation for a parallel liquid cooling-based Lithium-ion battery module under fast charging, \emph{Appl. Therm. Eng.} 211 (2022) 118503. \url{https://doi.org/10.1016/j.applthermaleng.2022.118503}
+\bibitem{r86} K. Nam, C. Ahn, Energy-Efficient Battery Thermal Management in Electric Vehicles Using Artificial-Neural-Network-Based Model Predictive Control, \emph{World Electr. Veh. J.} 16 (5) (2025) 279. \url{https://doi.org/10.3390/wevj16050279}
+\bibitem{r87} C. Zhang, S. Zhao, Z. Yang, et al., A multi-fault diagnosis method for lithium-ion battery pack using curvilinear Manhattan distance evaluation and voltage difference analysis, \emph{J. Energy Storage} 67 (2023) 107575. \url{https://doi.org/10.1016/j.est.2023.107575}
+\bibitem{r88} Z. Jia, Z. Wang, Z. Sun, et al., A multi-scenario data-driven approach for anomaly detection in electric vehicle battery systems, \emph{eTransportation} 24 (2025) 100418. \url{https://doi.org/10.1016/j.etran.2025.100418}
+\bibitem{r89} Y. Huang, H. Cai, X. Lai, et al., Deep learning-driven detection of lithium-plating-type defects for battery manufacturing via formation and capacity grading data, \emph{J. Energy Chem.} 108 (2025) 536-549. \url{https://doi.org/10.1016/j.jechem.2025.04.025}
+\bibitem{r90} J. Jeong, E. Kwak, J.h. Kim, et al., Prediction of thermal runaway for a lithium-ion battery through multiphysics-informed DeepONet with virtual data, \emph{eTransportation} 21 (2024) 100337. \url{https://doi.org/10.1016/j.etran.2024.100337}
+\bibitem{r91} L. He, A. Tian, T. Ding, et al., Lithium-ion battery state estimation based on adaptive physics-informed neural network of electrochemical model, \emph{Measurement} 257 (2026) 118985. \url{https://doi.org/10.1016/j.measurement.2025.118985}
+\bibitem{r92} Z. Xu, Y. Guo, J.H. Saleh, A physics-informed dynamic deep autoencoder for accurate state-of-health prediction of lithium-ion battery, \emph{Neural Comput. Appl.} 34 (18) (2022) 15997-16017. \url{https://doi.org/10.1007/s00521-022-07291-5}
+\bibitem{r95} K. Liu, M.F. Niri, G. Apachitei, et al., Interpretable machine learning for battery capacities prediction and coating parameters analysis, \emph{Control Eng. Pract.} 124 (2022) 105202. \url{https://doi.org/10.1016/j.conengprac.2022.105202}
+\bibitem{r96} X. Liu, H. Peng, B. Li, et al., Untangling Degradation Chemistries of Lithium-Sulfur Batteries Through Interpretable Hybrid Machine Learning, \emph{Angew. Chem. Int. Ed.} 61 (48) (2022) e202214037. \url{https://doi.org/10.1002/anie.202214037}
+\bibitem{r97} N.D.K.M. Eaty, P. Bagade, Digital twin for electric vehicle battery management with incremental learning, \emph{Expert Syst. Appl.} 229 (2023) 120444. \url{https://doi.org/10.1016/j.eswa.2023.120444}
+\bibitem{r98} Y. Yi, C. Xia, C. Feng, et al., Digital twin-long short-term memory (LSTM) neural network based real-time temperature prediction and degradation model analysis for lithium-ion battery, \emph{J. Energy Storage} 64 (2023) 107203. \url{https://doi.org/10.1016/j.est.2023.107203}
+\bibitem{r99} Y. Zhang, M. Zhao, Cloud-based in-situ battery life prediction and classification using machine learning, \emph{Energy Storage Mater.} 57 (2023) 346-359. \url{https://doi.org/10.1016/j.ensm.2023.02.035}
+\bibitem{r100} M. Faraji-Niri, M. Rashid, J. Sansom, et al., Accelerated state of health estimation of second life lithium-ion batteries via electrochemical impedance spectroscopy tests and machine learning techniques, \emph{J. Energy Storage} 58 (2023) 106295. \url{https://doi.org/10.1016/j.est.2022.106295}
+\bibitem{r101} J. Chen, Q. Yao, P. Kollmeyer, et al., Battery state-of-power estimation: A machine learning battery model with numerical searching approach, \emph{J. Energy Storage} 175 (2026) 123023. \url{https://doi.org/10.1016/j.est.2026.123023}
+\bibitem{r102} E. Galiounas, T.G. Tranter, R.E. Owen, et al., Battery state-of-charge estimation using machine learning analysis of ultrasonic signatures, \emph{Energy AI} 10 (2022) 100188. \url{https://doi.org/10.1016/j.egyai.2022.100188}
+\bibitem{r103} N. Nicodemo, R. Di Rienzo, M. Lagnoni, et al., Estimation of lithium-ion battery electrochemical properties from equivalent circuit model parameters using machine learning, \emph{J. Energy Storage} 99 (2024) 113257. \url{https://doi.org/10.1016/j.est.2024.113257}
+\bibitem{r105} R. Sun, J. Chen, C. Piao, Battery health features extraction and state of health estimation based on real-time online vehicle driving data, \emph{J. Power Sources} 645 (2025) 236784. \url{https://doi.org/10.1016/j.jpowsour.2025.236784}
+\bibitem{r106} United Nations Economic Commission for Europe, Global technical regulation No. 20: Electric vehicle safety (EVS), UN Global Registry, ECE/TRANS/180/Add.20, 2018. Established in the Global Registry on 13 June 2018. \url{https://unece.org/transport/standards/transport/vehicle-regulations-wp29/global-technical-regulations-gtrs} (accessed 24 November 2026).
+\bibitem{r107} European Commission (on behalf of the UNECE Informal Working Group on Electric Vehicle Safety), Proposal for Amendment 1 to UN Global Technical Regulation No. 20 (Electric vehicle safety): thermal-propagation requirements with two compliance options, UN ECE working document ECE/TRANS/WP.29/GRSP/2026/4, 2026. Considered at the 79th GRSP session (June 2026); working group status report in ECE/TRANS/WP.29/GRSP/2026/3; pending before WP.29 as of 18 October 2026, with adoption listed for the 17--20 November 2026 session. \url{https://unece.org/transport/events/wp29grsp-working-party-passive-safety-79th-session} (accessed 24 November 2026).
+\bibitem{r108} State Administration for Market Regulation, Standardization Administration of China, Safety requirements for power batteries for electric vehicles, GB 38031-2025, 2025. Published 28 March 2025; effective 1 July 2026 for new type approvals and 1 July 2027 for existing models; supersedes GB 38031-2020.
+\bibitem{r109} International Organization for Standardization, Road vehicles -- Functional safety, ISO 26262:2018, 2018.
+\bibitem{r110} International Organization for Standardization, Road vehicles -- Safety and artificial intelligence, ISO/PAS 8800:2024, 2024. \url{https://www.iso.org/standard/83303.html} (accessed 24 November 2026).
+\bibitem{r111} International Organization for Standardization, Road vehicles -- Safety of the intended functionality, ISO 21448:2022, 2022.
+\end{thebibliography}
+
+\section*{Supporting information}
+\begin{itemize}
+\singlespacing
+\item \textbf{S1 Checklist.} Completed PRISMA Extension for Scoping Reviews (PRISMA-ScR) checklist, mapping each of the 20 essential and 2 optional items to its location in this revised manuscript.
+\item \textbf{S2 Appendix.} Robustness, search-strategy, and replication material supporting the main text: interpretation rules for every quantitative claim (section S1), label-noise sensitivity envelope over the adjudicated 86 primaries (section S2), exact minimum-detectable-effect power analysis (section S3), multi-database reference-set recall audit (section S4), abstract-level baseline and validation probes (section S5), conference-venue descriptive probe (section S6), per-paper Tier-2a validation evidence and 8-record Round-2 adjudication log (section S7), verbatim four-database search queries and screening rules (section S8), and the Tier-2b 100-study probability-stratified multi-database replication audit (section S9).
+\item \textbf{S3 Data.} Structured Excel workbook (\texttt{S3\_Data\_ML-BMS-Corpus.xlsx}) containing the adjudicated 103-study Tier-2a corpus (\texttt{Papers}), Tier-2a statistical summary (\texttt{Summary}), multi-database 9,609-study Tier-1 bibliometrics and recall summary (\texttt{Tier1\_MultiDB\_Summary}), 100-study stratified Tier-2b replication coding sheet (\texttt{Tier2b\_Replication}), 8-record \texttt{Adjudication\_Log}, and 14-paper \texttt{Conference sensitivity} sheet.
+\item \textbf{S4 File.} Complete reproducibility archive (\texttt{S4\_File\_MultiDB\_Pipeline\_and\_Logs.zip}) containing all retrieval scripts, mechanical screening rules (\texttt{tagging\_terms.json}, \texttt{queries.txt}), Codebook v1.1, full 26,334-row deduplicated screening log (\texttt{screening\_log\_multidb.csv}), 9,609-study Tier-1 eligible corpus JSON, adjudicated Tier-2a JSON/logs, Tier-2b replication CSV, and statistical/figure generation scripts.
+\end{itemize}
+
+\section*{Author contributions}
+\singlespacing
+\textbf{Hussain Touhid Siddiquee:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Project administration, Writing -- original draft. \textbf{Syeda Salsabil Islam:} Validation, Data curation, Writing -- review \& editing. \textbf{Jasimul Islam Chowdhury:} Validation, Data curation, Writing -- review \& editing.
+
+\section*{Funding}
+\singlespacing
+The authors received no specific funding for this work.
+
+\section*{Data availability}
+\singlespacing
+{\sloppy All data underlying the findings reported in this manuscript are provided directly without restriction in Supporting Information files S1 Checklist, S2 Appendix, S3 Data (\texttt{S3\_Data\_ML-BMS-Corpus.xlsx}), and S4 File (\texttt{S4\_File\_MultiDB\_Pipeline\_and\_Logs.zip}), including all 38,987 raw record counts, the 26,334-row unique screening log (\texttt{screening\_log\_multidb.csv}), the 9,609-record Tier-1 multi-database corpus, the 103 adjudicated Tier-2a records and 8-row adjudication log, the 100-study Tier-2b probability-stratified replication coding sheet, verbatim database queries, term lists, Codebook v1.1, two-round reliability records, and reproducible Python scripts. A development mirror of the repository is hosted on GitHub (\url{https://github.com/touhidsiddiqueeraj-bit/-structured-scoping-review-and-classification-of-103-peer-reviewed-studies-about-AI-in-BMS}), superseding an earlier preliminary Zenodo record (\texttt{10.5281/zenodo.23436202}, flagged duplicate/withdrawn).\par}
+
+\section*{Competing interests}
+\singlespacing
+The authors have declared that no competing interests exist.
+
+\section*{Abbreviations}
+\singlespacing
+AI, artificial intelligence; BMS, battery management system; BO, Bayesian optimization; CC--CV, constant current--constant voltage; CNN, convolutional neural network; EIS, electrochemical impedance spectroscopy; EV, electric vehicle; GPR, Gaussian process regression; GRU, gated recurrent unit; LLM, large language model; LSTM, long short-term memory; ML, machine learning; PINN, physics-informed neural network; RUL, remaining useful life; SOC, state of charge; SOH, state of health; SVM, support vector machine.
+
+\end{document}

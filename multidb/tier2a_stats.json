@@ -1,0 +1,304 @@
+{
+ "n_total": 103,
+ "n_reviews": 17,
+ "n_method_coded_reviews": 14,
+ "n_syntheses_coded_by_method": 3,
+ "n_primary": 86,
+ "by_year": {
+  "2019": 1,
+  "2020": 9,
+  "2021": 13,
+  "2022": 13,
+  "2023": 22,
+  "2024": 20,
+  "2025": 18,
+  "2026": 7
+ },
+ "by_area_total": {
+  "Cell balancing & ECM": 2,
+  "Charging control": 8,
+  "Cross-cutting": 23,
+  "Fault & safety": 9,
+  "Health estimation (SOH)": 21,
+  "Prognostics (RUL)": 15,
+  "State estimation (SOC)": 17,
+  "Thermal management": 8
+ },
+ "by_area_primary": {
+  "Cell balancing & ECM": 2,
+  "Charging control": 8,
+  "Cross-cutting": 18,
+  "Fault & safety": 7,
+  "Health estimation (SOH)": 20,
+  "Prognostics (RUL)": 13,
+  "State estimation (SOC)": 11,
+  "Thermal management": 7
+ },
+ "by_area_reviews": {
+  "Cross-cutting": 5,
+  "Fault & safety": 2,
+  "Health estimation (SOH)": 1,
+  "Prognostics (RUL)": 2,
+  "State estimation (SOC)": 6,
+  "Thermal management": 1
+ },
+ "by_method_group_primary": {
+  "Classical ML": 25,
+  "Physics-informed / hybrid": 22,
+  "Deep learning": 20,
+  "Optimization-augmented learning": 11,
+  "Transfer / domain adaptation": 5,
+  "Foundation models / LLM": 2,
+  "Reinforcement / control learning": 1
+ },
+ "by_method_group_all": {
+  "Classical ML": 26,
+  "Physics-informed / hybrid": 24,
+  "Deep learning": 20,
+  "Review / perspective": 14,
+  "Optimization-augmented learning": 11,
+  "Transfer / domain adaptation": 5,
+  "Foundation models / LLM": 2,
+  "Reinforcement / control learning": 1
+ },
+ "method_group_by_year": {
+  "2019": {
+   "Classical ML": 1
+  },
+  "2020": {
+   "Physics-informed / hybrid": 1,
+   "Classical ML": 4,
+   "Optimization-augmented learning": 2,
+   "Review / perspective": 2
+  },
+  "2021": {
+   "Classical ML": 7,
+   "Optimization-augmented learning": 1,
+   "Review / perspective": 3,
+   "Physics-informed / hybrid": 1,
+   "Deep learning": 1
+  },
+  "2022": {
+   "Classical ML": 4,
+   "Deep learning": 3,
+   "Physics-informed / hybrid": 3,
+   "Optimization-augmented learning": 1,
+   "Transfer / domain adaptation": 1,
+   "Review / perspective": 1
+  },
+  "2023": {
+   "Review / perspective": 3,
+   "Deep learning": 7,
+   "Transfer / domain adaptation": 1,
+   "Classical ML": 6,
+   "Physics-informed / hybrid": 4,
+   "Optimization-augmented learning": 1
+  },
+  "2024": {
+   "Optimization-augmented learning": 5,
+   "Physics-informed / hybrid": 6,
+   "Deep learning": 4,
+   "Review / perspective": 2,
+   "Classical ML": 2,
+   "Transfer / domain adaptation": 1
+  },
+  "2025": {
+   "Review / perspective": 3,
+   "Transfer / domain adaptation": 2,
+   "Classical ML": 2,
+   "Physics-informed / hybrid": 4,
+   "Deep learning": 5,
+   "Reinforcement / control learning": 1,
+   "Optimization-augmented learning": 1
+  },
+  "2026": {
+   "Physics-informed / hybrid": 5,
+   "Foundation models / LLM": 2
+  }
+ },
+ "area_by_year": {
+  "Cell balancing & ECM": {
+   "2023": 1,
+   "2024": 1
+  },
+  "Charging control": {
+   "2020": 2,
+   "2023": 2,
+   "2024": 3,
+   "2025": 1
+  },
+  "Cross-cutting": {
+   "2020": 1,
+   "2022": 6,
+   "2023": 7,
+   "2024": 3,
+   "2025": 2,
+   "2026": 4
+  },
+  "Fault & safety": {
+   "2021": 2,
+   "2023": 2,
+   "2024": 3,
+   "2025": 2
+  },
+  "Health estimation (SOH)": {
+   "2020": 2,
+   "2021": 3,
+   "2022": 2,
+   "2023": 5,
+   "2024": 3,
+   "2025": 4,
+   "2026": 2
+  },
+  "Prognostics (RUL)": {
+   "2019": 1,
+   "2020": 1,
+   "2021": 3,
+   "2022": 2,
+   "2023": 1,
+   "2024": 1,
+   "2025": 6
+  },
+  "State estimation (SOC)": {
+   "2020": 3,
+   "2021": 4,
+   "2022": 2,
+   "2023": 1,
+   "2024": 5,
+   "2025": 2
+  },
+  "Thermal management": {
+   "2021": 1,
+   "2022": 1,
+   "2023": 3,
+   "2024": 1,
+   "2025": 1,
+   "2026": 1
+  }
+ },
+ "by_data_primary": {
+  "self-lab": 32,
+  "Severson-MATR": 13,
+  "simulation": 13,
+  "real-vehicle": 10,
+  "EIS-lab": 6,
+  "CALCE": 5,
+  "NASA": 5,
+  "mixed": 2
+ },
+ "by_valid_primary": {
+  "cross-cell holdout": 24,
+  "experimental hardware": 18,
+  "within-cell split": 11,
+  "online/real-vehicle": 8,
+  "cross-chemistry holdout": 7,
+  "cross-validation": 5,
+  "simulation": 5,
+  "simulation plus hardware spot-check": 4,
+  "cross-domain holdout": 3,
+  "case study": 1
+ },
+ "by_chem_primary": {
+  "NMC": 48,
+  "LFP": 16,
+  "mixed": 15,
+  "LCO": 2,
+  "various": 2,
+  "Li-metal": 1,
+  "Li-S": 1,
+  "LMO": 1
+ },
+ "strong_count": 42,
+ "strong_pct": 48.8,
+ "weak_count": 16,
+ "weak_pct": 18.6,
+ "online_count": 8,
+ "online_pct": 9.3,
+ "fleet_data_count": 10,
+ "private_lab_count": 38,
+ "three_bench_count": 23,
+ "pi_vs_other_proto": {
+  "pi_strong": 8,
+  "pi_total": 22,
+  "other_strong": 34,
+  "other_total": 64,
+  "or": 0.5,
+  "p": 0.22
+ },
+ "pi_vs_other_hw": {
+  "pi_strong": 12,
+  "pi_total": 22,
+  "other_strong": 48,
+  "other_total": 64,
+  "or": 0.4,
+  "p": 0.105
+ },
+ "sensitivity_symmetric": {
+  "count_95pct": [
+   34,
+   51
+  ],
+  "share_95pct": [
+   39.5,
+   59.3
+  ],
+  "median_count": 43,
+  "median_share_pct": 50.0,
+  "non_sig_pct": 94.9
+ },
+ "sensitivity_strong_to_weak": {
+  "count_95pct": [
+   10,
+   23
+  ],
+  "share_95pct": [
+   11.6,
+   26.7
+  ],
+  "median_count": 16,
+  "median_share_pct": 18.6,
+  "non_sig_pct": 96.9
+ },
+ "top_journals_all": [
+  [
+   "Journal of Energy Storage",
+   15
+  ],
+  [
+   "Energy",
+   13
+  ],
+  [
+   "Applied Energy",
+   9
+  ],
+  [
+   "Journal of Power Sources",
+   6
+  ],
+  [
+   "Energy Storage Materials",
+   5
+  ],
+  [
+   "Journal of Energy Chemistry",
+   4
+  ],
+  [
+   "Reliability Engineering & System Safety",
+   4
+  ],
+  [
+   "IEEE Transactions on Transportation Electrification",
+   3
+  ],
+  [
+   "Applied Thermal Engineering",
+   3
+  ],
+  [
+   "eTransportation",
+   3
+  ]
+ ]
+}

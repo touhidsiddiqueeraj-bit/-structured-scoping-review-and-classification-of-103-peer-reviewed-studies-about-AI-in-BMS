@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.tmp
+*.aux
+*.log
+*.out
+raw/
+.DS_Store
+10.1016/

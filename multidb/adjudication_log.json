@@ -1,0 +1,114 @@
+[
+ {
+  "doi": "10.1109/access.2021.3068776",
+  "before": {
+   "method": "Filter-based hybrid",
+   "chem": "LFP",
+   "data": "self-lab",
+   "valid": "experimental hardware"
+  },
+  "after": {
+   "method": "Review / perspective",
+   "chem": "various",
+   "data": "review",
+   "valid": "review synthesis"
+  },
+  "reason": "method/chem/data/valid: pack-SOC review article verified in full text"
+ },
+ {
+  "doi": "10.1016/j.est.2024.114281",
+  "before": {
+   "method": "Shallow ML",
+   "chem": "NMC",
+   "data": "self-lab",
+   "valid": "experimental hardware"
+  },
+  "after": {
+   "method": "Review / perspective",
+   "chem": "various",
+   "data": "review",
+   "valid": "review synthesis"
+  },
+  "reason": "method/chem/data/valid: SOC review article verified from title and Section 4 citation"
+ },
+ {
+  "doi": "10.1016/j.energy.2021.120205",
+  "before": {
+   "chem": "NMC",
+   "data": "self-lab"
+  },
+  "after": {
+   "chem": "LFP",
+   "data": "Severson-MATR"
+  },
+  "reason": "chem/data: Severson-MATR LFP/A123 cohort verified in Round-2 evidence"
+ },
+ {
+  "doi": "10.1016/j.apenergy.2024.124713",
+  "before": {
+   "chem": "NMC",
+   "data": "NASA",
+   "valid": "within-cell split"
+  },
+  "after": {
+   "chem": "LFP",
+   "data": "Severson-MATR",
+   "valid": "cross-cell holdout"
+  },
+  "reason": "chem/data/valid: Severson-MATR LFP/A123 per-batch train-4/test-1 split verified in Round-2 full text"
+ },
+ {
+  "doi": "10.1038/s41467-020-15235-7",
+  "before": {
+   "chem": "NMC"
+  },
+  "after": {
+   "chem": "LCO"
+  },
+  "reason": "chem: commercial LCO/graphite cells verified in PMC7136228 full text"
+ },
+ {
+  "doi": "10.1016/j.est.2024.113257",
+  "before": {
+   "method": "Shallow ML",
+   "chem": "NMC",
+   "data": "self-lab",
+   "valid": "cross-cell holdout"
+  },
+  "after": {
+   "method": "Hybrid physics+ML",
+   "chem": "LMO",
+   "data": "simulation",
+   "valid": "simulation"
+  },
+  "reason": "method/chem/data/valid: synthetic P2D simulation on graphite/LMO verified in Round-2 full text"
+ },
+ {
+  "doi": "10.1016/j.ress.2022.109046",
+  "before": {
+   "area": "Cross-cutting",
+   "method": "Shallow ML",
+   "chem": "NMC",
+   "data": "CALCE",
+   "valid": "within-cell split"
+  },
+  "after": {
+   "area": "Health estimation (SOH)",
+   "method": "Deep learning",
+   "chem": "mixed",
+   "data": "mixed",
+   "valid": "cross-cell holdout"
+  },
+  "reason": "area/method/chem/data/valid: BIT/CALCE/MIT leave-one-battery-out with CNN/LSTM/Transformer verified in abstract + released code"
+ },
+ {
+  "doi": "10.1016/j.est.2024.113502",
+  "before": {
+   "valid": "cross-cell holdout"
+  },
+  "after": {
+   "valid": "within-cell split"
+  },
+  "reason": "valid: cross-cell -> within-cell (70/30 temporal split verified in accepted PDF)"
+ }
+]

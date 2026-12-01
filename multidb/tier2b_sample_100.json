@@ -1,0 +1,1846 @@
+[
+ {
+  "doi": "10.1016/j.apenergy.2024.125130",
+  "title": "State of power prediction joint fisher optimal segmentation and PO-BP neural network for a parallel battery pack considering cell inconsistency",
+  "journal": "Applied Energy",
+  "year": 2024,
+  "cites": 53,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "State estimation (SOC)",
+   "Cell balancing & ECM"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "http://doi.org/10.2139/ssrn.4883713",
+  "abs": "",
+  "assigned_func": "Cell balancing & ECM"
+ },
+ {
+  "doi": "10.1016/j.measurement.2025.117664",
+  "title": "Internal short circuit fault diagnosis for automotive lithium-ion batteries using an adaptive parameter identification model",
+  "journal": "Measurement",
+  "year": 2025,
+  "cites": 16,
+  "databases": [
+   "Crossref"
+  ],
+  "func_tags": [
+   "Fault & safety",
+   "Cell balancing & ECM"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Cell balancing & ECM"
+ },
+ {
+  "doi": "10.20965/jaciii.2020.p0855",
+  "title": "Estimation of SOC Based on LSTM-RNN and Design of Intelligent Equalization Charging System",
+  "journal": "Journal of Advanced Computational Intelligence and Intelligent Informatics",
+  "year": 2020,
+  "cites": 8,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "State estimation (SOC)",
+   "Cell balancing & ECM"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://doi.org/10.20965/jaciii.2020.p0855",
+  "abs": "Lithium battery packs are the main driving energy source for electric vehicles. A battery pack equalization charging solution using a constant current source for variable rate charging is presented in this paper. The charging system consists of a main constant current source and independent auxiliary constant current sources. Auxiliary constant current sources are controlled by the battery management system (BMS), which can change the current rate of the corresponding single battery, and achieve full charging of each single cell in the series battery pack. At the same time, the state of charge (SOC) is regarded as time series data to establish a long short-term memory recurrent neural network (LSTM-RNN) model, and it is possible to obtain the single battery with lower capacity, so that the charging efficiency and battery pack consistency can be improved. The experimental results show that the open circuit voltage difference between the single cells is less than 50 mV after the charging of 20 strings of lithium battery packs by using this method, which achieve the purpose of equalization charging.",
+  "assigned_func": "Cell balancing & ECM"
+ },
+ {
+  "doi": "10.1016/j.apenergy.2025.126157",
+  "title": "Advancing EV fast charging: Addressing power mismatches through P2P optimization and grid-EV impact analysis using dragonfly algorithm and reinforcement learning",
+  "journal": "Applied Energy",
+  "year": 2025,
+  "cites": 30,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Charging control"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Charging control"
+ },
+ {
+  "doi": "10.16183/j.cnki.jsjtu.2022.347",
+  "title": "Interval Estimation of State of Health for Lithium Batteries Considering Different Charging Strategies",
+  "journal": "Shanghai Jiaotong Daxue xuebao",
+  "year": 2024,
+  "cites": 0,
+  "databases": [
+   "DOAJ"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)",
+   "Charging control"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "",
+  "abs": "State of health (SOH) estimation of lithium-ion (Li-ion) batteries is of great importance for battery use, maintenance, management, and economic evaluation. However, the current SOH estimation methods for Li-ion batteries are mainly targeted at specific charging strategies by using deterministic estimation models, which cannot reflect uncertain information such as randomness and fuzziness in the battery degradation process. To this end, a method for estimating the SOH interval of Li-ion batteries applicable to different charging strategies is proposed, which extracts multiple feature parameters from the cyclic charging and discharging data of batteries with different charging strategies, and automatically selects the optimal combination of feature parameters for a specific charging strategy by using the cross-validation method. In addition, considering the limited number of cycles in the whole life cycle of Li-ion batteries as a small sample, support vector quantile regression (SVQR), which integrates the advantages of support vector regression and quantile regression, is proposed for the estimation of SOH interval of lithium-ion batteries. Li-ion battery charge/discharge cycle data with deep discharge degree is selected as the training set for offline training of the SVQR model, and the trained model is used for online estimation of the SOH of Li-ion batteries of different charging strategies. The proposed method is validated using three datasets with different charging strategies. The experimental results show that the proposed method is applicable to different charging strategies and the estimation results are better than those of quantile regression, quantile regression neural network and Gaussian process regression.",
+  "assigned_func": "Charging control"
+ },
+ {
+  "doi": "10.3390/s24216800",
+  "title": "Data-Driven Clustering Analysis for Representative Electric Vehicle Charging Profile in South Korea",
+  "journal": "Sensors",
+  "year": 2024,
+  "cites": 13,
+  "databases": [
+   "EuropePMC",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Charging control"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://www.mdpi.com/1424-8220/24/21/6800/pdf?version=1729672454",
+  "abs": "As the penetration of electric vehicles (EVs) increases, an understanding of EV operation characteristics becomes crucial in various aspects, e.g., grid stability and battery degradation. This can be achieved through analyzing large amounts of EV operation data; however, the variability in EV data according to the user complicates unified data analysis and identification of representative patterns. In this research, a framework that captures EV charging characteristics in terms of charge-discharge area is proposed using actual field data. In order to illustrate EV operation characteristics in a unified format, an individual EV operation profile is modeled by the probability distribution of the charging start and end states of charge (SoCs).Then, hierarchical clustering analysis is employed to derive representative charging profiles. Using large amounts of real-world, vehicle-specific EV data in South Korea, the analysis results reveal that EV charging characteristics in terms of the battery charge-discharge area can be summarized into seven representative profiles.",
+  "assigned_func": "Charging control"
+ },
+ {
+  "doi": "10.1002/ente.202200679",
+  "title": "Model\u2010Based Optimization of Web Tension Control for the Flexible Cell Stack Assembly of Lithium\u2010Ion Battery Cells",
+  "journal": "Energy Technology",
+  "year": 2022,
+  "cites": 12,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ente.202200679",
+  "abs": "The transformation toward electromobility presents a significant challenge to the battery cell production processes. It is, therefore, necessary to establish efficient and robust operations and machines to meet the forecasted demand for manufactured cell capacity. Currently, the development and ramp\u2010up phases of production machines, especially for cell stack assembly, are characterized by high material scrap rates and large personnel expenses. Aspects such as the web tension of electrodes or separator materials during separation and stack assembly have a significant influence on the subsequent intermediate product properties, and therefore present a key challenge. Herein, the optimal methodology for the web tension control of electrode materials is determined via a model\u2010based approach by the means of a digital twin. The focus is hereby set on a production machine for the flexible cell stack assembly. Appropriate control methods are implemented and validated on the real system, thus reducing material scrap rates and overall costs. The control of the web tension by means of an unwinder and material storage was found to be optimal on the basis of the model and confirmed experimentally.",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1007/s12667-025-00739-2",
+  "title": "Optimizing electric drive: a comprehensive review on ensemble learning techniques for predicting the state of EV battery",
+  "journal": "Energy Systems",
+  "year": 2025,
+  "cites": 4,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [
+   "Reviews"
+  ],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1007/s44291-026-00270-3",
+  "title": "Voltage-stability-aware smartphone battery runtime prediction under electro-thermal coupling",
+  "journal": "Discover Electronics",
+  "year": 2026,
+  "cites": 0,
+  "databases": [
+   "DOAJ",
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://link.springer.com/content/pdf/10.1007/s44291-026-00270-3.pdf",
+  "abs": "Abstract Accurate Time-to-Empty (TTE) prediction is a cornerstone for optimizing system energy efficiency and enhancing user experience in modern mobile computing. This paper presents a continuous-time multi-physics coupled framework that integrates second-order RC battery dynamics, temperature-dependent thermal feedback, and user-driven modular workloads. Unlike conventional Coulomb-counting or static equivalent-circuit approaches, the proposed framework explicitly captures transient polarization dynamics and temperature-induced impedance growth under realistic burst workloads and sub-zero environments. Validated against Panasonic 18650PF datasets (UW-Madison) at -20\u2103, the results demonstrate that the proposed framework achieves a Mean Absolute Percentage Error (MAPE) of 1.42% under dynamic UDDS workloads. This work demonstrates that accurate smartphone runtime prediction is strongly influenced by voltage-stability dynamics, providing a scalable and physically interpretable foundation for next-generation intelligent battery-management systems.",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1016/j.cej.2025.164207",
+  "title": "Diagnosing rapidly degrading lithium ion battery cells using direct current internal resistance",
+  "journal": "Chemical Engineering Journal",
+  "year": 2025,
+  "cites": 9,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://doi.org/10.2139/ssrn.5087130",
+  "abs": "",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1016/j.dib.2022.108698",
+  "title": "Data on Machine Learning regenerated Lithium-ion battery impedance",
+  "journal": "Data in Brief",
+  "year": 2022,
+  "cites": 2,
+  "databases": [
+   "Crossref",
+   "DOAJ",
+   "EuropePMC"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "",
+  "abs": "This paper describes and provides the data on the regenerated-impedance spectra that is computed from experimental results of electrochemical impedance spectroscopy measurements taken from a commercial Li-ion battery. The empirical impedance data of secondary coin type Li-ion batteries were collected in different states of charge ranging from empty to full state of charge configurations. This approach utilizes only a small seed ( ex grano ) experimental data set to first build an ensemble of weighted disparate models selected based on performance and non-correlative criteria (\"co-modelling\") then second to generate what would be the remaining experimental data synthetically. The \"Cooperative Model Framework\" demonstrates the efficacy of this approach by assessing the synthetically generated data.",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1016/j.energy.2024.132402",
+  "title": "Deep reinforcement learning based adaptive energy management for plug-in hybrid electric vehicle with double deep Q-network",
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 80,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1016/j.est.2024.112151",
+  "title": "Leveraging machine learning for efficient EV integration as mobile battery energy storage systems: Exploring strategic frameworks and incentives",
+  "journal": "Journal of Energy Storage",
+  "year": 2024,
+  "cites": 40,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://doi.org/10.1016/j.est.2024.112151",
+  "abs": "The emergence of electric vehicles is reshaping the energy landscape, requiring the development of innovative energy integration mechanisms to engage prosumers. However, current methods face numerous challenges when actively involving communities. Some key challenges include system uncertainties and time issues, optimizing charging strategies, real-time decision-making needs, privacy concerns, and battery degradation. For instance, the unpredictability of driver behavior and traffic conditions introduces complexities in devising efficient energy integration strategies and economic incentive models. The intricate interplay of these factors necessitates advanced computational techniques, making machine learning an invaluable tool. This paper concisely reviews prominent machine learning algorithms, encompassing supervised and unsupervised learning, focusing on their distinctive capabilities in prediction, clustering, dimensionality reduction, and generative modeling. Additionally, it explores reinforcement learning, emphasizing its aptitude for real-time decision-making. The focus of the study lies in the application of advanced algorithms, specifically examining their effectiveness in various strategic operational frameworks. The aim is to integrate electric vehicles into power systems efficiently. These frameworks include bargaining, contracts, auctions, game theory, and economic incentives such as pricing and cost-profit optimization. Each application includes a concise overview of the general methodology and investigates in-depth discussions regarding the suitability and challenges of deploying machine learning techniques. This paper will guide industry professionals in implementing solutions for electric vehicle dispatching problems and provide valuable insights to academics for further research and development.",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1016/j.est.2026.123051",
+  "title": "Multi-hybrid energy storage systems' power allocation strategy for urban rail based on consensus algorithm and deep reinforcement learning",
+  "journal": "Journal of Energy Storage",
+  "year": 2026,
+  "cites": 0,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1016/j.jclepro.2026.147720",
+  "title": "Safe reinforcement learning energy management for hybrid electric vehicles: A supervisory action assessment and correction approach",
+  "journal": "Journal of Cleaner Production",
+  "year": 2026,
+  "cites": 14,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1016/j.jii.2024.100697",
+  "title": "Flotation separation of lithium\u2013ion battery electrodes predicted by a long short-term memory network using data from physicochemical kinetic simulations and experiments",
+  "journal": "Journal of Industrial Information Integration",
+  "year": 2024,
+  "cites": 18,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1016/j.renene.2024.120705",
+  "title": "Optimizing multi-objective design, planning, and operation for sustainable energy sharing districts considering electrochemical battery longevity",
+  "journal": "Renewable Energy",
+  "year": 2024,
+  "cites": 20,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1109/access.2020.3007046",
+  "title": "Li-Ion Batteries Parameter Estimation With Tiny Neural Networks Embedded on Intelligent IoT Microcontrollers",
+  "journal": "IEEE Access",
+  "year": 2020,
+  "cites": 106,
+  "databases": [
+   "DOAJ",
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://ieeexplore.ieee.org/ielx7/6287639/8948470/09133084.pdf",
+  "abs": "Lithium-ion (Li-Ion) batteries are rechargeable batteries which can maximize battery lifespan thanks to their chemical abilities, at the same time increasing power energy density. For these reasons, Li-Ion batteries have earned considerable popularity, and they are widely used both in mobile computing devices (e.g. smartphones and smartwatches) and automotive systems (e.g. hybrid and electric vehicles). A fundamental parameter for battery health monitoring is the State of Health (SoH), which is computed from the maximum releasable capacity, and which represents battery functionality in energy storage and delivery. Among the most used data-driven approaches are Machine Learning (ML) algorithms, such as Support Vector Machines (SVMs), Random Forest (RF) regressions, and Artificial Neural Networks (ANNs). This article presents a comparison of different ML algorithms for estimating maximum releasable capacity of Li-Ion batteries, with a special focus on the implementation of both Forward and Recurrent ANNs (FNNs and RNNs, respectively), using prognostic Li-Ion battery data sets provided by the National Aeronautics and Space Administration (NASA). After an evaluation of models performances in terms of RMSE and MAE, STM32Cube.AI tool was used to convert pre-trained ANNs to optimized ANSI C code for STM32 microcontrollers (MCUs), and to profile their complexity automatically. Finally, in order to decrease models size with minimal accuracy loss, the implemented ANNs were quantized via STM32Cube.AI, converting weights and activations from 32-bit floating-point to 8-bit integer precision. TensorFlow Lite for Microcontrollers (TFLM) was used as benchmark in the analysis and validation of both non-quantized and quantized models, and the performances obtained via STM32Cube.AI and TFLM were compared.",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1109/jstars.2021.3056174",
+  "title": "Operational Optimization of the Lithium-Ion Batteries of TerraSAR-X/TanDEM-X",
+  "journal": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+  "year": 2021,
+  "cites": 9,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://ieeexplore.ieee.org/ielx7/4609443/9314330/09353049.pdf",
+  "abs": "After a decade of successful TanDEM-X mission operations, the degradation of the satellite's battery capacity due to ageing has defined a new challenge for DLRs mission operations team. In response, a novel machine learning strategy has been gradually deployed in the Mission Planning System in order to optimize the battery utilization. The objective of this strategy is twofold: 1) protecting the operational state of the battery while 2) maximizing the executed SAR acquisitions under newly introduced planning restrictions. The limits, resulting in the battery utilization optimization, have been communicated to the customers in a user-friendly way in order to assist their future planning, minimizing the number of not-executed requests due to the new energy and power constraints imposed by the joint TerraSAR-X/TanDEM-X Mission Planning System. In this article, we 1) detail the quantitative approach to model the satellites' battery behavior in comparison to the previously used physical models, 2) outline the process of the new machine learning model as implemented in the Mission Planning System, 3) present the operational results of the model in comparison to satellite telemetry, and 4) discuss the evolution of the machine learning model toward higher accuracy telemetry estimations.",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1109/mie.2026.3655510",
+  "title": "Case Studies and Practical Application of Key Measurement for Electric Vehicle Circuit Inspection: Intelligent, Data-Driven Diagnostic Systems",
+  "journal": "IEEE Industrial Electronics Magazine",
+  "year": 2026,
+  "cites": 2,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "The accelerating adoption of battery electric vehicles (BEVs) has heightened the need for reliable maintenance and diagnostic methods for HV electrical systems. While extensive research has focused on battery management and drive control, practical diagnostic frameworks for power-on and charging faults remain limited. This article develops a structured diagnostic methodology that bridges theoretical circuit analysis with field-oriented inspection practice. The architecture and control logic of key subsystems, including the battery pack, HV interlock loop (HVIL), power distribution unit (PDU), and AC charging circuit, are analyzed to elucidate their functional relationships. Based on these models, quantitative diagnostic procedures are proposed for common BEV malfunctions such as power-on failure, AC charging failure, and insulation faults. Tiered resistance and voltage thresholds, signal path validation, and flow-diagram-based fault isolation enable clear and reproducible inspection processes. The proposed framework not only enhances safety and repair efficiency but also establishes a foundation for intelligent, data-driven diagnostic systems in next-generation electric vehicles (EVs).",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1109/mim.2021.9436092",
+  "title": "An Overview of IoT-Enabled Monitoring and Control Systems for Electric Vehicles",
+  "journal": "IEEE Instrumentation & Measurement Magazine",
+  "year": 2021,
+  "cites": 84,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [
+   "Reviews"
+  ],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "As 5G technology becomes operational and continues to expand, smart cities become a reality that is transforming urban life at a rapid pace. Electric Vehicles (EV) and automated driving, equipped with Battery Energy Storage Systems (BESSs), are expected to dominate public transportation in smart cities. While new technologies can facilitate efficiency and reduce the costs in a city, they can also present challenges. This paper provides an overview of the technical challenges of real-time monitoring and control of Energy Storage Systems (ESSs) for EVs in smart cities. It also covers the Internet-of-the-Things (IoT) technology that can be utilized to address the challenges and improve the efficiency of Battery Management Systems (BMS). Autonomous Wireless Sensor Networks (WSNs) in smart cities provide the infrastructure to support advanced EV features, such as self-parking. IoT sensors can also be used to determine the State-of-Charge (SoC) in EVs by data-driven methods and cloud computing services.",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1109/tte.2023.3270870",
+  "title": "Integration of Hardware and Software for Battery Hardware-in-the-Loop Toward Battery Artificial Intelligence",
+  "journal": "IEEE Transactions on Transportation Electrification",
+  "year": 2023,
+  "cites": 24,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "This article demonstrates a novel, compact-sized hardware-in-the-loop (HIL) system, and its verification using machine learning (ML) and artificial intelligence (AI) features in battery controls. Conventionally, a battery management system (BMS) involves algorithm development for battery modeling, estimation, and control. These tasks are typically validated by running the battery tester open-loop, i.e., the tester equipment executes the predefined experimental protocols line by line. Additional equipment is required to make the testing closed-loop, but the integration is typically not straightforward. To improve flexibility and accessibility for battery management, this work proposes a low-cost highly reliable closed-loop charger and discharger. We first focus on the electronic circuit design for battery testing systems to maximize the applied current accuracy and precision. After functional verification, we further investigate applications for closed-loop BMSs. In particular, we extend the proposed architecture into the learning-based control design, which is a feedback controller. We utilize reinforcement learning (RL) techniques to highlight the benefits of closed-loop controls. As an example, we compare this learning-based control strategy with a conventional battery charging control. The experimental results demonstrate that the proposed experimental design is able to handle the learning-based controller and achieve a more reliable and safer charging protocol driven by AI.",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1109/tte.2025.3615387",
+  "title": "Safe Deep Reinforcement Learning for Energy Management of Electrified Vehicles: Optimal Action Filtering and Battery-in-the-Loop Validation",
+  "journal": "IEEE Transactions on Transportation Electrification",
+  "year": 2025,
+  "cites": 10,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "Despite the promising performance of deep reinforcement learning (DRL)-based energy management systems (EMS) for electrified vehicles, persistent safety concerns regarding control actions hinder their real-world deployment. This paper proposes a safe DRL-based EMS for hybrid electric vehicles (HEVs) that guarantees zero safety violations during both training and deployment. A model-based safety layer is developed with prior knowledge to filter unsafe actions with minimal disruption to agent exploration. This safety metric evaluation is embedded into the reward function via a Lagrangian relaxation method, enabling adaptive penalization of constraint violations and prompting efficient policy learning. A safe soft actor-critic (SSAC) EMS is then trained under stochastic conditions, including random initial battery state-of-charge (SOC) and multi-modal driving cycles. The approach is validated through simulation and battery-in-the-loop (BIL) experiments. The proposed reward formulation accelerates safety-aware policy learning by 38.5% compared to conventional methods. In BIL tests, SSAC-EMS achieves over 95% fuel efficiency relative to the offline dynamic programming (DP) benchmark under unseen driving cycles and initial SOCs, with actions consistently respecting safety constraints. Compared to the adaptive equivalent consumption minimization strategy (AECMS), SSAC-EMS improves fuel economy by 6\u201310% while delivering more stable SOC regulation and smoother engine operation.",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1142/s2737599426300023",
+  "title": "Artificial intelligence and machine learning applications in electric vehicles: A comprehensive review of recent advances and emerging trends",
+  "journal": "Innovation and Emerging Technologies",
+  "year": 2026,
+  "cites": 2,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [
+   "Reviews"
+  ],
+  "is_oa": true,
+  "oa_url": "https://doi.org/10.1142/s2737599426300023",
+  "abs": "Electric vehicles (EVs) are increasingly becoming a more sustainable and environmentally friendly transportation source than conventional gasoline-fueled vehicles. The development of EV technology is progressing at a very fast rate because of the integration of artificial intelligence (AI) and machine learning (ML). AI and ML technologies are essential for enhancing the functionality of EVs, thus improving their efficiency and sustainability. The world market for AI in the automotive sector is predicted to reach $10.73 billion by 2025 and is likely to grow at a compound annual growth rate (CAGR) of 37.6% from 2020 to 2025. According to Mordor Intelligence\u2019s predictions for 2021\u20132030, autonomous vehicle technology will increase at a rate of 22.67% annually during this period. AI and ML play a significant role in making autonomous transportation possible with EVs. AI and ML technologies are being used to enhance every component of EV technology, from battery management to predictive maintenance and autonomous driving. These challenges are attracting research and development in the direction of AI and ML technologies in the automotive sector. This review article presents recent advances and emerging trends of AI and ML in EV transportation fields. It also discusses the challenges\u2014such as energy management, battery management, fleet management, and economical issues\u2014and their solutions based on AI and ML technologies.",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1155/2022/8351412",
+  "title": "Deployment and Operation of Battery Swapping Stations for Electric Two-Wheelers Based on Machine Learning",
+  "journal": "Journal of Advanced Transportation",
+  "year": 2022,
+  "cites": 0,
+  "databases": [
+   "DOAJ"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "",
+  "abs": "Battery swapping stations effectively address the challenges of long charging times, lack of charging stations, and safety hazards for electric two-wheelers. With the rapid development of shared electric bicycles and takeaways, the scale of electric two-wheeler users is expanding while generating a huge demand for battery swapping. The research on the planning and operation of battery swapping stations (BSSs) for electric two-wheelers has yet to be widely discussed. This study developed a data-driven optimization model based on machine learning algorithms using Beijing\u2019s battery swapping stations and point of interest (POI) dataset. First, through the spatial features of BSS analyzed by ArcGIS, we found that the coverage of BSSs was mainly concentrated within the fifth ring road, and the utilization rate was unbalanced. Then, on a 3000 m grid scale, a prediction model of BSS quantity with random forest, support vector regression, and gradient-boosting decision tree algorithm was built. The final stacking model was constructed by strengthening three single models with an accuracy of 86.21%. Compared with the original BSSs layout, the machine-learning algorithm proposed in this study can cover more factors and avoid the subjectivity of site selection. Finally, the queuing model for BSSs based on the Monte Carlo simulation was proposed. Through two scenarios, we found that the key parameters m (the number of charging slots) and \u03bb (the user arrival rate) were influential to the outputs of service capability.",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1155/2023/5513446",
+  "title": "Battery Voltage Prediction Technology Using Machine Learning Model with High Extrapolation Accuracy",
+  "journal": "International Journal of Energy Research",
+  "year": 2023,
+  "cites": 12,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://downloads.hindawi.com/journals/ijer/2023/5513446.pdf",
+  "abs": "Battery performance prediction techniques based on machine learning (ML) models and lithium-ion battery (LIB) data collected in the real world have received much attention recently. However, poor extrapolation accuracy is a major challenge for ML models using real-world data, as the data frequency distribution can be uneven. Here, we have investigated the extrapolation accuracy of the ML models by using artificial data generated with an electrochemical simulation model. Specifically, we set a lower open circuit voltage (OCV) limit for the training data and generated data limited to the higher state of charge (SOC) region to train the voltage prediction model. We have validated the root mean squared error (RMSE) of the voltage for the test data at several lower OCV limit settings and defined the average + 3 standard deviations of them as an evaluation metric. Eight representative ML models were evaluated, and it was found that the multilayer perceptron (MLP) showed an accuracy of 92.7 mV, which was the best extrapolation accuracy. We also evaluated models with published experimental data and found that the MLP had an accuracy of 102.4 mV, reconfirming that it had the best extrapolation accuracy. We also found that MLP was robust to changes in the data of interest since the accuracy degradation when changing from simulation to experimental data was as small as a factor of 1.1. This result shows that MLP can achieve higher voltage prediction accuracy even when collecting data for comprehensive SOC conditions is difficult.",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.3390/app15158164",
+  "title": "A Unified Machine Learning Framework for Li-Ion Battery State Estimation and Prediction",
+  "journal": "Applied Sciences",
+  "year": 2025,
+  "cites": 4,
+  "databases": [
+   "Crossref",
+   "DOAJ",
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://www.mdpi.com/2076-3417/15/15/8164/pdf?version=1753273497",
+  "abs": "The accurate estimation and prediction of internal states in lithium-ion (Li-Ion) batteries, such as State of Charge (SoC) and Remaining Useful Life (RUL), are vital for optimizing battery performance, safety, and longevity in electric vehicles and other applications. This paper presents a unified, modular, and extensible machine learning (ML) framework designed to address the heterogeneity and complexity of battery state prediction tasks. The proposed framework supports flexible configurations across multiple dimensions, including feature engineering, model selection, and training/testing strategies. It integrates standardized data processing pipelines with a diverse set of ML models, such as a long short-term memory neural network (LSTM), a convolutional neural network (CNN), a feedforward neural network (FFNN), automated machine learning (AutoML), and classical regressors, while accommodating heterogeneous datasets. The framework\u2019s applicability is demonstrated through five distinct use cases involving SoC estimation and RUL prediction using real-world and benchmark datasets. Experimental results highlight the framework\u2019s adaptability, methodological transparency, and robust predictive performance across various battery chemistries, usage profiles, and degradation conditions. This work contributes to a standardized approach that facilitates the reproducibility, comparability, and practical deployment of ML-based battery analytics.",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.3390/batteries12070238",
+  "title": "Deep Learning-Based Image Classification of 18650 Lithium-Ion Battery Structural Health Using X-Ray Micro-Computed Tomography",
+  "journal": "Batteries",
+  "year": 2026,
+  "cites": 0,
+  "databases": [
+   "DOAJ",
+   "EuropePMC",
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://doi.org/10.3390/batteries12070238",
+  "abs": "Lithium-ion batteries experience structural degradation during operation and storage, which can negatively impact performance, safety, and service life. Early identification of these degradation-induced structural changes is important for battery health assessment and reliability monitoring. This study proposes a deep learning-based framework for classifying the structural condition of 18650 lithium-ion batteries using X-ray micro-computed tomography (\u00b5CT) images. The proposed approach combines centroid-based core cropping, image normalization, three-slice stacking, and transfer learning using a fine-tuned InceptionResNet-V2 architecture. Three adjacent \u00b5CT slices are stacked into an RGB-like representation to preserve local three-dimensional structural information while maintaining compatibility with a two-dimensional convolutional neural network. The original classification head of InceptionResNet-V2 was replaced with a custom classification block consisting of dropout layers, fully connected layers, and a SoftMax classifier optimized for battery condition recognition. The framework was evaluated using four battery structural conditions: pristine, cycle-aged, calendar-aged, and thermally cycled cells. Experimental results demonstrated an overall classification accuracy of 96.62%, with a precision of 95.62%, sensitivity of 96.94%, specificity of 98.92%, and F1-score of 96.20%. Comparative analysis with previously reported battery imaging studies demonstrated that the proposed framework achieves competitive performance while addressing the challenging task of structural condition classification from \u00b5CT imagery. The results demonstrate the potential of combining advanced X-ray imaging and transfer learning for automated lithium-ion battery structural health assessment and degradation monitoring.",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.3390/en16073002",
+  "title": "Multi-State Online Estimation of Lithium-Ion Batteries Based on Multi-Task Learning",
+  "journal": "Energies",
+  "year": 2023,
+  "cites": 25,
+  "databases": [
+   "DOAJ",
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [
+   "Cloud & fleet"
+  ],
+  "is_oa": true,
+  "oa_url": "https://www.mdpi.com/1996-1073/16/7/3002/pdf?version=1679722705",
+  "abs": "Deep learning-based state estimation of lithium batteries is widely used in battery management system (BMS) design. However, due to the limitation of on-board computing resources, multiple single-state estimation models are more difficult to deploy in practice. Therefore, this paper proposes a multi-task learning network (MTL) combining a multi-layer feature extraction structure with separated expert layers for the joint estimation of the state of charge (SOC) and state of energy (SOE) of Li-ion batteries. MTL uses a multi-layer network to extract features, separating task sharing from task-specific parameters. The underlying LSTM initially extracts time-series features. The separated expert layer, consisting of task-specific and shared experts, extracts features specific to different tasks and shared features for multiple tasks. The information extracted by different experts is fused through a gate structure. Tasks are processed based on specific and shared information. Multiple tasks are trained simultaneously to improve performance by sharing the learned knowledge with each other. SOC and SOE are estimated on the Panasonic dataset, and the model is tested for generalization performance on the LG dataset. The Mean Absolute Error (MAE) values for the two tasks are 1.01% and 0.59%, and the Root Mean Square Error (RMSE) values are 1.29% and 0.77%, respectively. For SOE estimation tasks, the MAE and RMSE values are reduced by 0.096% and 0.087%, respectively, when compared with single-task learning models. The MTL model also achieves reductions of up to 0.818% and 0.938% in MAE and RMSE values, respectively, compared to other multi-task learning models. For SOC estimation tasks, the MAE and RMSE values are reduced by 0.051% and 0.078%, respectively, compared to single-task learning models. The MTL model also outperforms other multi-task learning models, achieving reductions of up to 0.398% and 0.578% in MAE and RMSE values, respectively. In the process of simulating online prediction, the MTL model consumes 4.93 ms, which is less than the combined time of multiple single-task learning models and almost the same as that of other multi-task learning models. The results show the effectiveness and superiority of this method.",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.3390/fire8020066",
+  "title": "Evaluating Segmentation-Based Deep Learning Models for Real-Time Electric Vehicle Fire Detection",
+  "journal": "Fire",
+  "year": 2025,
+  "cites": 19,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://doi.org/10.3390/fire8020066",
+  "abs": "The rapid expansion of the electric vehicle (EV) market has raised significant safety concerns, particularly regarding fires caused by the thermal runaway of lithium-ion batteries. To address this issue, this study investigates the real-time fire detection performance of segmentation-based object detection models for EVs. The evaluated models include YOLOv5-Seg, YOLOv8-Seg, YOLOv11-Seg, Mask R-CNN, and Cascade Mask R-CNN. Performance is analyzed using metrics such as precision, recall, F1-score, mAP50, and FPS. The experimental results reveal that the YOLO-based models outperform Mask R-CNN and Cascade Mask R-CNN across all evaluation metrics. In particular, YOLOv11-Seg demonstrates superior accuracy in delineating fire and smoke boundaries, achieving minimal false positives and high reliability under diverse fire scenarios. Additionally, its real-time processing speed of 136.99 FPS validates its capability for rapid detection and response, even in complex fire environments. Conversely, Mask R-CNN and Cascade Mask R-CNN exhibit suboptimal performance in terms of precision, recall, and FPS, limiting their applicability to real-time fire detection systems. This study establishes YOLO-based segmentation models, particularly the advanced YOLOv11-Seg, as highly effective EV fire detection and response systems.",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.55041/ijsmt.v2i4.243",
+  "title": "Hybrid CNN\u2013LSTM Based Accurate Lithium-ION Battery Parameter Estimation for Electric Vehicle Applications",
+  "journal": "International Journal of Science Strategic Management and Technology",
+  "year": 2026,
+  "cites": 0,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://ijsmt.org/wp-content/uploads/2026/04/Hybrid-CNN\u2013LSTM-Based-Accurate-Lithium-ION-Battery-Parameter-Estimation-for-Electric-Vehicle-Applications.pdf",
+  "abs": "Getting battery numbers right helps electric cars run safer and work better. Still, old-school techniques fall short when batteries act unpredictably or wear out differently. A new approach uses smart algorithms to guess SoC, SoH, and RUL more reliably. Instead of one model alone, it mixes two types - one sees patterns across data points, another tracks changes over time. Now here comes a twist - attention mechanisms team up with Bayesian methods",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.61784/msme3016",
+  "title": "HYBRID MODELING OF ELECTRIC VEHICLE BATTERY DEGRADATION USING PHYSICS-INFORMED MACHINE LEARNING",
+  "journal": "Journal of Manufacturing Science and Mechanical Engineering",
+  "year": 2025,
+  "cites": 2,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [],
+  "theme_tags": [
+   "Physics-informed"
+  ],
+  "is_oa": true,
+  "oa_url": "https://doi.org/10.61784/msme3016",
+  "abs": "Accurate prediction of battery degradation is crucial for ensuring the reliability, safety, and performance of electric vehicles (EVs). While data-driven machine learning (ML) models offer high prediction accuracy, they often lack physical interpretability, limiting their application in critical systems. On the other hand, purely physics-based models provide deeper understanding but struggle to generalize across diverse operating conditions. This paper proposes a hybrid modeling approach that combines physics-informed machine learning (PIML) with empirical battery aging data to achieve both accuracy and interpretability. The model incorporates domain knowledge\u2014such as electrochemical degradation mechanisms, capacity fade laws, and thermal effects\u2014into a learning framework based on recurrent neural networks (RNNs) and gradient boosting. Experimental results on real-world EV battery datasets demonstrate that the hybrid model outperforms standalone physics-based and ML models in both prediction precision and consistency. This approach opens new avenues for predictive maintenance, extended battery lifespan, and optimized battery usage strategies.",
+  "assigned_func": "Cross-cutting"
+ },
+ {
+  "doi": "10.1007/s12206-025-2410-8",
+  "title": "Machine learning \u2013 based on analysis of EV battery thermal runaway simulation",
+  "journal": "Journal of Mechanical Science and Technology",
+  "year": 2025,
+  "cites": 6,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Fault & safety"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Fault & safety"
+ },
+ {
+  "doi": "10.1016/j.est.2022.105470",
+  "title": "Fault diagnosis for lithium-ion battery energy storage systems based on local outlier factor",
+  "journal": "Journal of Energy Storage",
+  "year": 2022,
+  "cites": 59,
+  "databases": [
+   "Crossref"
+  ],
+  "func_tags": [
+   "Fault & safety"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Fault & safety"
+ },
+ {
+  "doi": "10.1016/j.est.2025.119679",
+  "title": "Lithium-ion battery thermal runaway propagation prevention \u2014 predicting critical parameters considering uncertainty",
+  "journal": "Journal of Energy Storage",
+  "year": 2026,
+  "cites": 2,
+  "databases": [
+   "Crossref"
+  ],
+  "func_tags": [
+   "Fault & safety"
+  ],
+  "theme_tags": [
+   "Interpretability"
+  ],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Fault & safety"
+ },
+ {
+  "doi": "10.1016/j.est.2026.123824",
+  "title": "A large language model approach with physics-guided data augmentation for early warning of battery thermal runaway",
+  "journal": "Journal of Energy Storage",
+  "year": 2026,
+  "cites": 0,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Fault & safety"
+  ],
+  "theme_tags": [
+   "Physics-informed",
+   "Foundation models"
+  ],
+  "is_oa": true,
+  "oa_url": "https://doi.org/10.2139/ssrn.6557420",
+  "abs": "",
+  "assigned_func": "Fault & safety"
+ },
+ {
+  "doi": "10.1016/j.sna.2026.118395",
+  "title": "Advanced sensing strategies for thermal runaway monitoring and early warning in lithium-ion batteries: A comprehensive review",
+  "journal": "Sensors and Actuators A Physical",
+  "year": 2026,
+  "cites": 2,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Fault & safety"
+  ],
+  "theme_tags": [
+   "Reviews"
+  ],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Fault & safety"
+ },
+ {
+  "doi": "10.1109/tie.2021.3068553",
+  "title": "Fault Identification and Quantitative Diagnosis Method for Series-Connected Lithium-Ion Battery Packs Based on Capacity Estimation",
+  "journal": "IEEE Transactions on Industrial Electronics",
+  "year": 2022,
+  "cites": 80,
+  "databases": [
+   "Crossref"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)",
+   "Fault & safety"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Fault & safety"
+ },
+ {
+  "doi": "10.3390/en18236241",
+  "title": "Prognostic Modeling of Thermal Runaway Risk in Lithium-Ion Power Batteries Based on Multivariate Degradation Data",
+  "journal": "Energies",
+  "year": 2025,
+  "cites": 2,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Prognostics (RUL)",
+   "Fault & safety"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://www.mdpi.com/1996-1073/18/23/6241/pdf?version=1764321596",
+  "abs": "Lithium-ion batteries serve as critical energy storage units for electric vehicles, unmanned aerial vehicles, and other emerging transportation systems. Numerous real-world incidents have demonstrated that thermal runaway (TR) remains a predominant cause of spontaneous combustion in these applications. Concerns over TR risks have significantly hindered broader adoption of lithium-ion batteries. While existing research predominantly focuses on battery heat generation mechanisms, TR initiation processes, and advanced materials with enhanced safety, limited attention has been paid to TR risk evolution induced by cycle-induced performance degradation. To address this gap, this study proposes a data-driven prognostic framework for quantifying TR risks under battery aging scenarios. Leveraging the Open Access XJTU Battery Dataset, we first identify eight degradation-sensitive parameters (including mean current, current standard deviation, and charging time, etc.) by analyzing temporal degradation patterns within characteristic segments of charging curves. These parameters are then fused into a composite degradation index through Physics-Informed Neural Networks (PINNs). Recognizing the stochastic nature of both degradation trajectories and TR-triggering stresses, a Wiener process-based random failure threshold model is developed to probabilistically predict TR risks under time-varying operational conditions. The proposed methodology enables quantitative risk assessment throughout battery service life, offering a novel perspective for aging-aware battery safety management.",
+  "assigned_func": "Fault & safety"
+ },
+ {
+  "doi": "10.3390/wevj12010014",
+  "title": "Electric Vehicle Charging Fault Monitoring and Warning Method Based on Battery Model",
+  "journal": "World Electric Vehicle Journal",
+  "year": 2021,
+  "cites": 19,
+  "databases": [
+   "Crossref"
+  ],
+  "func_tags": [
+   "Fault & safety"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "With the development of electric vehicles in China, the fault monitoring and warning systems for the charging process of electric vehicles have received the industry\u2019s attention. A method for the monitoring and warning of electric vehicle charging faults based on a battery model is proposed in this paper. Through online estimation of the state of charge of the power battery model and battery electromotive force, parameters such as battery state of charge, voltage, and temperature can be adjusted in real time to simulate the charging response of the power battery, which can simulate power batteries of different types, specifications, and parameters. During the charging process, CAN (Controller Area Network) bus monitoring technology is used to receive and analyze the charging information of the charger, as well as the battery charging information and battery charging demand information. The charging response information simulated by the battery model is compared with the battery charging state information, and the charging state information of the charger is compared with the battery charging demand information to determine whether the charging process is normal. When it is judged that a charging fault occurs, a fault warning signal is sent. This method can identify more than 10 types of faults, including the failure of the BMS (Battery Management System) function. The comparison and analysis of actual charging accident data and power battery model data verifies the feasibility of the charging fault monitoring method proposed in this paper.",
+  "assigned_func": "Fault & safety"
+ },
+ {
+  "doi": "10.1002/er.4784",
+  "title": "A model\u2010based and data\u2010driven joint method for state\u2010of\u2010health estimation of lithium\u2010ion battery in electric vehicles",
+  "journal": "International Journal of Energy Research",
+  "year": 2019,
+  "cites": 38,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/er.4784",
+  "abs": "Lithium-ion battery state-of-health estimation is one of the vital issues for electric vehicle safety. In this work, a joint model-based and data-driven estimator is developed to achieve accurate and reliable state-of-health estimation. In the estimator, an increase in ohmic resistance extracted from the Thevenin model is defined as the health indicator to quantify the capacity degradation. Then, a linear state-space representation is constructed based on the data-driven linear regression. Furthermore, the Kalman filter is introduced to trace capacity degradation based on the novel state space representation. A series of battery aging datasets with different dynamic loading profiles and temperatures are obtained to demonstrate the accuracy and robustness of the proposed method. Results show that the maximum error of the Kalman filter is 2.12% at different temperatures, which proves the effectiveness of the proposed method.",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1016/j.ast.2026.112154",
+  "title": "Lightweight on-orbit state-of-health estimation for satellite batteries via hardware constraint-driven knowledge distillation",
+  "journal": "Aerospace Science and Technology",
+  "year": 2026,
+  "cites": 0,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1016/j.egyr.2022.10.242",
+  "title": "Acoustic non-invasive estimation of lead\u2013acid battery state of health: Applications for cell-level charge balancing",
+  "journal": "Energy Reports",
+  "year": 2022,
+  "cites": 6,
+  "databases": [
+   "DOAJ",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://www.sciencedirect.com/science/article/pii/S2352484722021801/pdf",
+  "abs": "The lead\u2013acid battery is still widely used today and will continue to be one of the benchmarks for diverse scenarios and applications. Although their energy densities are lower than more modern chemistries, the economic advantages of lead\u2013acid batteries outweigh the disadvantages for numerous applications in transportation and stationary markets, uninterruptible power supply, and energy storage for wind or solar-based renewable systems. Nevertheless, optimizing their utility requires the continuous assessment of the state of health (SoH). The existing SoH estimation techniques use extrinsic quantities such as current, voltage, impedance, and temperature obtained through invasive (i.e., probing) methods. However, probing methods do not facilitate seamless cell-level charging to balance the SoH of the entire battery. Our study explored the non-invasive estimation of the battery SoH using acoustic energy. This method used sound both as an emitted and received signal propagating across the internal structure of a battery cell element unit (CEU) during its operation. Information from the received signals is analyzed relative to the aging degree of the lead\u2013acid battery. The patterns of the received sound contain information on the CEU structure, which a data-driven algorithm subsequently encoded into a binary classifier of SoH levels: above 80% and below 80%. Results show that the binary classifier can distinguish between the two classes. A non-invasive SoH estimation technique can support the seamless operation of cell-level charging for lead\u2013acid batteries. Balancing the SoH among all cells is needed to sustain the use life of the entire battery.",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1016/j.energy.2022.125514",
+  "title": "State of health estimation for lithium-ion batteries using geometric impedance spectrum features and recurrent Gaussian process regression",
+  "journal": "Energy",
+  "year": 2022,
+  "cites": 97,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1016/j.energy.2023.126706",
+  "title": "State of health estimation with attentional long short-term memory network for lithium-ion batteries",
+  "journal": "Energy",
+  "year": 2023,
+  "cites": 120,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1016/j.energy.2024.130495",
+  "title": "End-to-end deep learning powered battery state of health estimation considering multi-neighboring incomplete charging data",
+  "journal": "Energy",
+  "year": 2024,
+  "cites": 72,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1016/j.energy.2025.139417",
+  "title": "LLM-MSIformer: A method for lithium-ion battery state of health estimation based on a large language model and multi-time scale interval transformer",
+  "journal": "Energy",
+  "year": 2025,
+  "cites": 11,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [
+   "Foundation models"
+  ],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1016/j.est.2025.119422",
+  "title": "State of health prediction for lithium battery based on feature optimization",
+  "journal": "Journal of Energy Storage",
+  "year": 2025,
+  "cites": 1,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1016/j.est.2026.120930",
+  "title": "Cell-to-pack transfer learning for battery health estimation using domain-adversarial parallel networks",
+  "journal": "Journal of Energy Storage",
+  "year": 2026,
+  "cites": 6,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [
+   "Transfer learning"
+  ],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1016/j.est.2026.124117",
+  "title": "Fast state of health estimation for lithium-ion batteries using short-term initial charging data based on Gaussian mixture regression",
+  "journal": "Journal of Energy Storage",
+  "year": 2026,
+  "cites": 0,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1016/j.est.2026.125329",
+  "title": "A physics-embedded recurrent spiking neural network integrating polarization dynamics for battery state-of-health estimation",
+  "journal": "Journal of Energy Storage",
+  "year": 2026,
+  "cites": 0,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1016/j.est.2026.125594",
+  "title": "Frequency- and geometry-guided feature compression of electrochemical impedance spectroscopy for lithium-ion battery state-of-health estimation",
+  "journal": "Journal of Energy Storage",
+  "year": 2026,
+  "cites": 0,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://doi.org/10.1016/j.est.2026.125594",
+  "abs": "Electrochemical impedance spectroscopy (EIS) encodes rich physicochemical information about lithium-ion battery degradation, yet its high-dimensional spectral nature hinders practical health diagnostics and obscures mechanistic interpretation. Existing approaches often rely on full-spectrum fitting or data-driven models, which are computationally intensive and lack physical transparency. Here we introduce a geometry-based spectral compression framework that transforms frequency-resolved impedance spectra into low-dimensional geometric invariants for battery state-of-health (SOH) quantification. By systematically quantifying frequency-dependent correlations between impedance responses and SOH, we identify aging-sensitive spectral regions and reveal pronounced information overlap within conventional feature sets. Guided by the characteristic frequency-dependent EIS responses commonly associated with battery aging, we construct compact health indicators that retain aging-sensitive impedance information while reducing redundant spectral information. Additional cell-independent evaluations on different EIS datasets further indicate that the proposed compression framework can substantially reduce model-input dimensionality, although the balance between compactness and prediction accuracy is dataset dependent. These results demonstrate the potential of physically interpretable and information-efficient EIS representations for battery health estimation.",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1016/j.etran.2023.100294",
+  "title": "Collaborative training of deep neural networks for the lithium-ion battery aging prediction with federated learning",
+  "journal": "eTransportation",
+  "year": 2023,
+  "cites": 51,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1016/j.jpowsour.2022.231027",
+  "title": "Battery health estimation with degradation pattern recognition and transfer learning",
+  "journal": "Journal of Power Sources",
+  "year": 2022,
+  "cites": 318,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [
+   "Transfer learning"
+  ],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1016/j.jpowsour.2025.237818",
+  "title": "Enhanced robust estimation method for state of health of graphene battery based on CNN-ATTLSTM-Transformer model using causal algorithm",
+  "journal": "Journal of Power Sources",
+  "year": 2025,
+  "cites": 11,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://doi.org/10.2139/ssrn.5139282",
+  "abs": "",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1021/acs.energyfuels.6c02632",
+  "title": "Battery State-of-Health Estimation Using the Hybrid Machine Learning Method Optimized by a Triangulation Topology Aggregation Optimizer with Partial Constant-Current Charging Data",
+  "journal": "Energy & Fuels",
+  "year": 2026,
+  "cites": 0,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "Abstract Lithium-ion batteries have found extensive application in electric vehicles as well as large-scale energy storage systems, among which the accurate estimation of battery state-of-health (SOH) plays a critical role in tracking capacity degradation, reflecting aging characteristics, and guaranteeing the operational safety of battery systems. However, most of the existing estimation methods tend to depend on sophisticated algorithm frameworks as well as full-range charging data under standard operating conditions, hindering their deployment in an embedded battery management system. In this paper, a new SOH hybrid machine learning method is proposed using a multiple support vector regression-bidirectional long short-term memory (MSVR-BiLSTM) network, further optimized by adopting the triangulation topology aggregation optimizer (TTAO) with partial constant-current charging data. Only two charging health features are selected from the partial-constant-current charging stage. A multiple support vector regression (MSVR) framework with linear, polynomial, and Gaussian kernels is constructed for preliminary SOH estimation, and its hyperparameters are optimized by TTAO for better adaptability and stability. The outputs of these SVR models are then fed into a BiLSTM network to further improve estimation accuracy. The feasibility and superiority of the proposed method are verified based on the public NASA, CALCE, and Oxford data sets. The test results show that MSVR-BiLSTM has the highest accuracy, with a minimum MAE of 0.09%, an MAPE of 0.10%, an RMSE of 0.11%, and a maximum R2 of 0.9997, verifying its effectiveness and advantages.",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1109/tia.2019.2955396",
+  "title": "Lithium-Ion Battery State-of-Health Estimation Using the Incremental Capacity Analysis Technique",
+  "journal": "IEEE Transactions on Industry Applications",
+  "year": 2020,
+  "cites": 210,
+  "databases": [
+   "Crossref"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1109/tii.2026.3740291",
+  "title": "Dual-Path Physics-Informed Fusion Network for Lithium-Ion Battery State-of-Health Estimation",
+  "journal": "IEEE Transactions on Industrial Informatics",
+  "year": 2026,
+  "cites": 0,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [
+   "Physics-informed"
+  ],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "Accurate state-of-health (SOH) estimation for lithium-ion batteries (LIBs) is critical for the safety and reliability of industrial battery management systems (BMSs) in electric vehicles and smart grid energy storage. This task remains particularly challenging under fast-charging conditions, where the asymmetry in aging mechanisms between charging and discharging processes becomes increasingly pronounced. Existing methods, including physics-informed neural networks, typically assume symmetric aging, limiting generalization and interpretability for industrial deployment. To address this gap, this study proposes a dual-path physics-informed fusion network (DPIFN) for LIB SOH estimation that explicitly accounts for asymmetric aging. An asymmetric degradation model is first constructed based on Arrhenius kinetics to quantify differential aging kinetics, and a dual-path architecture is then developed to independently model charge\u2013discharge asymmetry. Physical consistency and aging asymmetry constraints are embedded into the loss function to achieve deep mechanism-data integration. Experimental results under both standard and multistage fast-charging conditions demonstrate that DPIFN achieves a root mean square error not exceeding 2.24% and a mean absolute percentage error not exceeding 1.53%, indicating its suitability for cycle-level online estimation for BMS integration.",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1109/tim.2025.3614887",
+  "title": "A BiLSTM-FM-Res and Power Curve-Based State-of-Health Estimation Method for Lithium-Ion Batteries Using Partial Charging Segments",
+  "journal": "IEEE Transactions on Instrumentation and Measurement",
+  "year": 2025,
+  "cites": 7,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "The state of charge (SOC) intervals during electric vehicle (EV) charging and discharging lack completeness, and variations in lithium-ion battery performance under different operating conditions increase the complexity of estimating battery state of health (SOH). Traditional battery health factor extraction methods, which rely on changes in charging voltage, often neglect information from the constant voltage (CV) charging phase, limiting their accuracy under random partial charging scenarios. To address this, this study integrates battery voltage and current signals during charging to derive charging power signals. Then, the area of the charging power curve is extracted through integral operations as a novel health indicator. Furthermore, this study proposes a bidirectional long short-term memory - feature mapping - residual connection (BiLSTM-FM-Res) framework based on a stacked deep learning architecture. This model first employs bidirectional long short-term memory (BiLSTM) to extract temporal features from sequential data. Feature mapping is subsequently applied to enable deep mining of critical patterns while suppressing noise interference in SOH estimation. Finally, residual connections and information fusion techniques are implemented to achieve multi-source feature integration, ensuring maximal utilization of operational data. Experimental validation across three real-world battery datasets demonstrates the proposed SOH estimation framework. The Pearson coefficient between the power curve area and battery SOH degradation trends exceeds 0.998 across varying charging conditions, confirming the effectiveness of this health indicator. Evaluation metrics show root mean square error (RMSE) values below 1%, mean absolute error (MAE) below 0.8%, and coefficient of determination (R\u00b2) exceeding 0.979 between estimated and true SOH values. These results validate the robustness, flexibility, and practicality of the proposed battery SOH estimation framework for real-world applications.",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1109/tmech.2023.3348519",
+  "title": "Physics-Informed Neural Network for Spacecraft Lithium-Ion Battery Modeling and Health Diagnosis",
+  "journal": "IEEE/ASME Transactions on Mechatronics",
+  "year": 2024,
+  "cites": 71,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [
+   "Physics-informed"
+  ],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "The modeling of lithium-ion batteries is essential for the battery management. In space operating conditions, no additional tests can be performed, and the battery is usually not discharged to empty, resulting in less data available for analysis. Furthermore, the battery characteristics are influenced by factors, such as service time and temperature, so the model should be able to be updated with limited data. This article investigates a novel physics-informed neural network (PINN) model, which integrates the equivalent-circuit model (ECM) into the recurrent neural network (RNN) framework to reconstruct RNN structure. The integration of ECM adds physical constraints to the training of RNN, so that the model conforms to both the physical knowledge and data distribution, which reflects the impact of environment and aging. The approach is validated through simulation and experiments based on a real spacecraft lithium-ion battery cell. Results indicate that the proposed model outperforms a white-box model and an enhanced ECM on real-time modeling and discharge profiles prediction. Moreover, the battery state of health is estimated based on the parameters identified by this method, with an error of less than 2%.",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1109/tte.2025.3559538",
+  "title": "Wavelet Transformer-Based Multichannel and Multiresolution Information Perceptron for Lithium-Ion Battery State of Health Estimation",
+  "journal": "IEEE Transactions on Transportation Electrification",
+  "year": 2025,
+  "cites": 14,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "In the application of lithium-ion (Li-ion) battery, indicators like state of health (SOH) are widely adopted in the battery monitoring system. However, it is hard for SOH estimation to be directly obtained from measurement, and it can be interrupted by frequent disturbances and unknown noises. Therefore, in order to accurately predict SOH values, this article proposes a wavelet convolutional encoded deformable transformer (WCED-Trans). WCED-Trans aims to extract frequency battery features in expanded scales and guide the study of model for key information with high relevance, thus increasing the estimation accuracy and alleviating the impact of noises. This model first processes battery signals with multiple discrete wavelet transforms (DWTs) and 1-demensional convolutional neural networks (CNNs), where the frequency features are encoded and transmitted in a multichannel and multiresolution pattern. Then, the encoded data representations are perceived by a deformable self-attention (DSA)-based Transformer encoder. Unlike the traditional Transformer, this encoder introduces a set of offset networks to the self-attention module. The offset groups can refine the study of model by changing the shape of the receptive field with deformed points. The model was experimented on NASA and CALCE dataset, from which the effectiveness and efficiency of this model were proved.",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.3390/batteries11050180",
+  "title": "A Multi-Encoder BHTP Autoencoder for Robust Lithium Battery SOH Prediction Under Small-Sample Scenarios",
+  "journal": "Batteries",
+  "year": 2025,
+  "cites": 2,
+  "databases": [
+   "DOAJ",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://www.mdpi.com/2313-0105/11/5/180/pdf?version=1746166625",
+  "abs": "Accurate prediction of the state of health (SOH) in lithium batteries (LiBs) is essential for ensuring operational safety, extending battery lifespan, and enabling effective second-life applications. However, achieving precise SOH prediction under small-sample conditions remains a significant challenge due to inherent variability among battery cells and capacity recovery phenomena, which result in irregular degradation patterns and hinder effective feature extraction. To overcome these challenges, this study introduces an advanced autoencoder-based method specifically designed for SOH prediction in small-sample scenarios. This method employs a multi-encoder structure\u2014comprising token, positional, and temporal encoders\u2014to comprehensively capture the multi-dimensional characteristics of SOH sequences. Furthermore, a BHTP module is integrated to facilitate feature fusion and enhance the model\u2019s stability and interpretability. By utilizing a pre-training and fine-tuning strategy, the proposed method effectively reduces computational complexity and the number of model parameters while maintaining high prediction accuracy. The validation of the NASA 18650 lithium cobalt oxide battery dataset under various discharge strategies shows that the proposed method achieves fast convergence and outperforms traditional prediction methods. Compared with other models, our method reduces the RMSE by 0.004 and the MAE by 0.003 on average. In addition, ablation experiments show that the addition of the multi-encoder structure and the BHTP module improves the RMSE and MAE by 0.008 and 0.007 on average, respectively. These results highlight the robustness and utility of the proposed method in real battery management systems, especially under data-scarce conditions.",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.3390/en16073244",
+  "title": "Second-Life Battery Capacity Estimation and Method Comparison",
+  "journal": "Energies",
+  "year": 2023,
+  "cites": 13,
+  "databases": [
+   "Crossref",
+   "DOAJ"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [
+   "Second life"
+  ],
+  "is_oa": true,
+  "oa_url": "",
+  "abs": "There is increased talk about using second-life batteries in applications. In first-life applications, the batteries start from new, and a range of life cycle estimation techniques are applied. However, it is not clear how second-life batteries should be monitored compared to first life batteries. This paper investigated different algorithms from first-life applications for estimating and forecasting battery cell state of health in conjunction with capacity calculations using second life cells under long term durability testing. The paper looks at how close these models predict capacity fade based on a set of second-life batteries that have been undertaking sweat testing over six different applications. The paper concludes that there are two methods that could be suitable candidates for predicting lifespan. One of these needed to be modified from the original.",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.4271/14-15-02-0009",
+  "title": "A Review of Data-Driven Approaches and Datasets for Battery State of Health Estimation",
+  "journal": "SAE International Journal of Electrified Vehicles",
+  "year": 2026,
+  "cites": 5,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)"
+  ],
+  "theme_tags": [
+   "Reviews"
+  ],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "This article surveys the most recent data-driven methods of lithium-ion (Li-ion) battery state of health (SOH) estimation methods and dataset resources utilized in electrified vehicles (EV) and their potential adoption for automotive battery management systems. These include regression-based models, ensemble learners, deep neural networks, and physics-informed hybrid methods. The review describes estimation methods found in articles published between 2023 and 2025, and investigates their differences in terms of estimation accuracy, data requirement, interpretability, and real-time deployment ability. The article traverses the dataset space, focusing on laboratory aging datasets, vehicle field\u2013based datasets, telematics-derived records, and synthetic or augmented datasets, to underline that model performance in the estimation of SOH cannot be disentangled from the quality of the data, the operating coverage, and the transfer conditions. Apart from the model design, this work reviews the large-scale estimation pipeline, which involves preprocessing under sensor noise and irregular timestamps, feature extraction from incremental capacity, differential voltage, relaxation response and impedance-related indicators, and uncertainty handling for diagnostics and safety-based decision support. Practical constraints to the deployment of embedded BMS are covered. Such as ECU memory and computing limits, communication overhead, calibration effort, update approach, and functional-safety requirements. The review determines that the distance between laboratory validation and field robustness is large raising a need for more work in this area and also, that domain adaptation, federated learning, and improving benchmarking practice turn out to be promising directions for improving generalization and reproducibility. The article concludes that future advances in automotive SOH estimation will not only rely on better learning algorithms but also on improvement in the availability of realistic and field representative data, the application of robust evaluation mechanisms, and methods that are developed under real BMS constraints.",
+  "assigned_func": "Health estimation (SOH)"
+ },
+ {
+  "doi": "10.1002/ente.202301033",
+  "title": "Remaining Useful Life Prediction of Lithium\u2010Ion Batteries Based on a Combination of Ensemble Empirical Mode Decomposition and Deep Belief Network\u2013Long Short\u2010Term Memory",
+  "journal": "Energy Technology",
+  "year": 2024,
+  "cites": 8,
+  "databases": [
+   "Crossref"
+  ],
+  "func_tags": [
+   "Prognostics (RUL)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "The prediction of remaining useful life (RUL) for lithium\u2010ion batteries is a critical component of electric vehicle battery management systems. However, during the aging process, batteries exhibit an overall declining trend in capacity curves, coupled with capacity regeneration and localized fluctuations. Directly modeling this degradation trend based on the original capacity curve proves challenging, leading to reduced accuracy in RUL prediction. This article introduces a hybrid method to enhance the precision of battery RUL prediction. Utilizing the ensemble empirical mode decomposition technique, the battery's capacity degradation sequence is decomposed into intrinsic mode functions (IMFs) with varying degrees of fluctuations, along with a residue that characterizes the battery's overall declining trend. Subsequently, deep belief networks and long short\u2010term memory networks are established to predict the residue and IMFs separately. The combined results from these models yield the final battery RUL prediction. Finally, the effectiveness of this approach is validated on the NASA battery dataset, with diverse training periods and prediction time steps. Experimental results demonstrate that the root mean square error of predictions for all four batteries remains below 2%.",
+  "assigned_func": "Prognostics (RUL)"
+ },
+ {
+  "doi": "10.1007/s13198-025-02706-7",
+  "title": "Prognostic modeling of Li-ion battery using convolutional long short term memory (Convo-LSTM)",
+  "journal": "International Journal of Systems Assurance Engineering and Management",
+  "year": 2025,
+  "cites": 5,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Prognostics (RUL)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Prognostics (RUL)"
+ },
+ {
+  "doi": "10.1016/j.electacta.2025.148001",
+  "title": "Deep learning ensemble for dynamic burn-in optimization with precise Remaining Useful Life prediction for lithium-ion batteries",
+  "journal": "Electrochimica Acta",
+  "year": 2025,
+  "cites": 39,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Prognostics (RUL)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Prognostics (RUL)"
+ },
+ {
+  "doi": "10.1016/j.est.2024.113176",
+  "title": "Early prediction of battery remaining useful life using CNN-XGBoost model and Coati optimization algorithm",
+  "journal": "Journal of Energy Storage",
+  "year": 2024,
+  "cites": 101,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Prognostics (RUL)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://doi.org/10.1016/j.est.2024.113176",
+  "abs": "Lithium-ion (Li-ion) batteries are essential for modern power systems but suffer from performance degradation over time. Accurate prediction of the remaining useful life (RUL) of these batteries is critical for ensuring the reliability and efficient operation of the power grid. On this basis, this paper presents a novel Coati-integrated Convolutional Neural Network (CNN)-XGBoost approach for the early RUL prediction of Li-ion batteries. This method incorporates CNN architecture to automatically extract features from the discharge capacity data of the battery via image processing techniques. The extracted features from the CNN model are concatenated with another set of features extracted from the first 100 cycles of measured battery data based on the charging policy information of the battery. This combined set of features is then fed into an XGBoost model to make the early RUL prediction. Additionally, the Coati Optimization Method (COM) is utilized for CNN hyperparameter tuning, to improve the performance of the proposed RUL prediction method. Numerical results reveal the effectiveness of the proposed approach in predicting the RUL of Li-ion batteries, where values of 106 cycles and 7.5% have been obtained for the RMSE and MAPE, respectively.",
+  "assigned_func": "Prognostics (RUL)"
+ },
+ {
+  "doi": "10.1016/j.geits.2025.100267",
+  "title": "Lithium-ion battery remaining useful life prediction based on data-driven and particle filter fusion model",
+  "journal": "Green Energy and Intelligent Transportation",
+  "year": 2025,
+  "cites": 38,
+  "databases": [
+   "Crossref",
+   "DOAJ",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Prognostics (RUL)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://doi.org/10.1016/j.geits.2025.100267",
+  "abs": "To improve the accuracy and stability of battery remaining useful life (RUL) prediction for lithium-ion batteries, this paper proposes a new convolutional neural network-gated recurrent unit-particle filter (CNN-GRU-PF) fusion prediction model. First, the battery capacity series is decomposed and reconstructed by complete ensemble empirical mode decomposition with adaptive noise (CEEMDAN) algorithm and Pearson correlation coefficient method, which reduces the influence of noise on RUL prediction. Then, the capacity is predicted by CNN-GRU, and the CNN-GRU prediction value is used as the observation value of PF, and the prediction error of CNN-GRU is corrected by the state prediction ability of PF. A moving window is used to iteratively update the training set, and the PF optimization value is added to the CNN-GRU training set, forming an iterative training and dynamic updating between them, which improves the long-term prediction performance of CNN-GRU. To verify the effectiveness of proposed method, CNN-GRU-PF model is applied to predict the battery's RUL. The experiments show that CNN-GRU-PF improves the prediction accuracy of battery B5 by 87.27%, 82.88%, and 55.43% respectively compared with GRU, PF and GRU-PF, and also achieves significant improvement for other batteries. The new model is an effective RUL prediction method with good accuracy and robustness.",
+  "assigned_func": "Prognostics (RUL)"
+ },
+ {
+  "doi": "10.1016/j.jclepro.2018.12.041",
+  "title": "Validation and verification of a hybrid method for remaining useful life prediction of lithium-ion batteries",
+  "journal": "Journal of Cleaner Production",
+  "year": 2019,
+  "cites": 127,
+  "databases": [
+   "Crossref"
+  ],
+  "func_tags": [
+   "Prognostics (RUL)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Prognostics (RUL)"
+ },
+ {
+  "doi": "10.1016/j.xcrp.2024.101928",
+  "title": "Multivariate prognosis of battery advanced state of health via transformers",
+  "journal": "Cell Reports Physical Science",
+  "year": 2024,
+  "cites": 18,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)",
+   "Prognostics (RUL)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://doi.org/10.1016/j.xcrp.2024.101928",
+  "abs": "De-risking energy storage investments necessary to meet CO 2 reduction targets requires a deep understanding of the connections between battery health, design, and use. The historical definition of the battery state of health (SOH) as the percentage of current versus initial capacity is inadequate for this purpose, motivating an expanded SOH consisting of an interrelated set of descriptors including capacity, energy, ionic and electronic impedances, open-circuit voltages, and microstructure metrics. In this work, we introduce deep transformer networks for the simultaneous prognosis of 28 battery SOH descriptors using two cycling datasets representing six lithium-ion cathode chemistries, multiple electrolyte/anode compositions, and different charge-discharge scenarios. The accuracy of these predictions for battery life (with an unprecedented mean absolute error of 19 cycles in predicting end of life for a lithium-iron-phosphate fast-charging dataset) illustrates the promise of deep learning toward providing enhanced understanding and control of battery health.",
+  "assigned_func": "Prognostics (RUL)"
+ },
+ {
+  "doi": "10.1049/iet-epa.2018.5732",
+  "title": "Health monitoring and prognosis of electric vehicle motor using intelligent\u2010digital twin",
+  "journal": "IET Electric Power Applications",
+  "year": 2019,
+  "cites": 207,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Prognostics (RUL)"
+  ],
+  "theme_tags": [
+   "Digital twins"
+  ],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "Electric mobility has become an essential part of the future of transportation. Detection, diagnosis and prognosis of fault in electric drives are improving the reliability, of electric vehicles (EV). Permanent magnet synchronous motor (PMSM) drives are used in a large variety of applications due to their dynamic performances, higher power density and higher efficiency. In this study, health monitoring and prognosis of PMSM is developed by creating intelligent digital twin (i\u2010DT) in MATLAB/Simulink. An artificial neural network (ANN) and fuzzy logic are used for mapping inputs distance, time of travel of EV and outputs casing temperature, winding temperature, time to refill the bearing lubricant, percentage deterioration of magnetic flux to compute remaining useful life (RUL) of permanent magnet (PM). Health monitoring and prognosis of EV motor using i\u2010DT is developed with two approaches. Firstly, in\u2010house health monitoring and prognosis is developed to monitor the performance of the motor in\u2010house. Secondly, Remote Health Monitoring and Prognosis Centre (RHMPC) is developed to monitor the performance of the motor remotely using cloud communication by the service provider of the EV. The simulation results prove that the RUL of PM and time to refill the bearing lubricant obtained by i\u2010DT twins theoretical results.",
+  "assigned_func": "Prognostics (RUL)"
+ },
+ {
+  "doi": "10.1109/access.2025.3554682",
+  "title": "A Machine Learning-Based Real-Time Remaining Useful Life Estimation and Fair Pricing Strategy for Electric Vehicle Battery Swapping Stations",
+  "journal": "IEEE Access",
+  "year": 2025,
+  "cites": 10,
+  "databases": [
+   "Crossref",
+   "DOAJ",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Prognostics (RUL)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://doi.org/10.1109/access.2025.3554682",
+  "abs": "The increasing adoption of electric vehicles (EVs) has led to the widespread implementation of battery swapping stations. However, ensuring fairness in battery pricing remains a significant challenge since variations in battery health and performance among swapped batteries can result in user dissatisfaction and operational inefficiencies. This paper introduces a novel approach to enhance fairness in battery swapping by integrating a machine learning-based real-time prediction model with a pricing strategy based on remaining useful life (RUL) estimation to address this issue. The proposed solution comprises a real-time RUL estimation system and a dynamic pricing mechanism that ensures fair pricing based on battery health and performance. This integrated approach aims to improve user satisfaction and the operational efficiency of swapping stations. The paper evaluates various machine learning algorithms for real-time RUL estimation regarding accuracy, computation time, and memory usage. The results suggest that XGBoost provides the most suitable balance between accuracy and efficiency, making it an effective solution for real-world applications. Comparative analysis shows that the XGBoost model outperforms the second-best method (Random Forest) with a lower error (3.50 vs 3.79) while maintaining competitive computational efficiency (9.75 vs 8.52 seconds) and memory usage (2.12 vs 2.32 MB) when solving a typical numerical case study problem. The proposed approach has the potential to accelerate the adoption of electric vehicles and contribute to sustainability goals by promoting efficient battery utilization and fair pricing mechanisms.",
+  "assigned_func": "Prognostics (RUL)"
+ },
+ {
+  "doi": "10.1109/tim.2025.3628427",
+  "title": "A Physics-Informed Dual-Branch Architecture for Lithium-Ion Battery Modeling and Prognostics",
+  "journal": "IEEE Transactions on Instrumentation and Measurement",
+  "year": 2025,
+  "cites": 6,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Prognostics (RUL)"
+  ],
+  "theme_tags": [
+   "Physics-informed"
+  ],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "Accurate prediction of end-of-discharge (EoD) for lithium-ion batteries is essential for ensuring safety and reliability in battery-powered systems. Conventional physics-based models provide interpretability but involve a trade-off between accuracy and computational efficiency, whereas purely data-driven approaches often suffer from overfitting in the absence of physical constraints when available data are limited, which in turn degrades their generalization capability under varying operating conditions. A physics-informed dual-branch framework is presented to address these challenges by integrating physical modeling with deep learning for EoD prediction. The proposed architecture consists of a physics-informed recurrent neural network that encodes battery dynamics through numerical differentiation to maintain consistency with first principles, and a residual correction module based on gated recurrent units that captures nonlinear dynamics not represented in the physical formulation. This explicit decoupling improves interpretability and reduces reliance on large training datasets. Extensive evaluations on three public benchmark datasets demonstrate that the proposed method achieves superior accuracy and robustness compared with state-of-the-art baselines, thereby validating its effectiveness for EoD prediction.",
+  "assigned_func": "Prognostics (RUL)"
+ },
+ {
+  "doi": "10.3390/electronics10243126",
+  "title": "Overview of Machine Learning Methods for Lithium-Ion Battery Remaining Useful Lifetime Prediction",
+  "journal": "Electronics",
+  "year": 2021,
+  "cites": 106,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Prognostics (RUL)"
+  ],
+  "theme_tags": [
+   "Reviews"
+  ],
+  "is_oa": true,
+  "oa_url": "https://www.mdpi.com/2079-9292/10/24/3126/pdf?version=1639639013",
+  "abs": "Lithium-ion batteries play an indispensable role, from portable electronic devices to electric vehicles and home storage systems. Even though they are characterized by superior performance than most other storage technologies, their lifetime is not unlimited and has to be predicted to ensure the economic viability of the battery application. Furthermore, to ensure the optimal battery system operation, the remaining useful lifetime (RUL) prediction has become an essential feature of modern battery management systems (BMSs). Thus, the prediction of RUL of Lithium-ion batteries has become a hot topic for both industry and academia. The purpose of this work is to review, classify, and compare different machine learning (ML)-based methods for the prediction of the RUL of Lithium-ion batteries. First, this article summarizes and classifies various Lithium-ion battery RUL estimation methods that have been proposed in recent years. Secondly, an innovative method was selected for evaluation and compared in terms of accuracy and complexity. DNN is more suitable for RUL prediction due to its strong independent learning ability and generalization ability. In addition, the challenges and prospects of BMS and RUL prediction research are also put forward. Finally, the development of various methods is summarized.",
+  "assigned_func": "Prognostics (RUL)"
+ },
+ {
+  "doi": "10.3390/en15186599",
+  "title": "Prognosis and Health Management (PHM) of Solid-State Batteries: Perspectives, Challenges, and Opportunities",
+  "journal": "Energies",
+  "year": 2022,
+  "cites": 40,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Prognostics (RUL)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://www.mdpi.com/1996-1073/15/18/6599/pdf?version=1663316443",
+  "abs": "Solid-state batteries (SSBs) have proven to have the potential to be a proper substitute for conventional lithium-ion batteries due to their promising features. In order for the SSBs to be market-ready, the prognostics and health management (PHM) of battery systems plays a critical role in achieving such a goal. PHM ensures the reliability and availability of batteries during their operational time with acceptable safety margin. In the past two decades, much of the focus has been directed towards the PHM of lithium-ion batteries, while little attention has been given to PHM of solid-state batteries. Hence, this report presents a holistic review of the recent advances and current trends in PHM techniques of solid-state batteries and the associated challenges. For this purpose, notable commonly employed physics-based, data-driven, and hybrid methods are discussed in this report. The goal of this study is to bridge the gap between liquid state and SSBs and present the crucial aspects of SSBs that should be considered in order to have an accurate PHM model. The primary focus is given to the ML-based data-driven methods and the requirements that are needed to be included in the models, including anode, cathode, and electrolyte materials.",
+  "assigned_func": "Prognostics (RUL)"
+ },
+ {
+  "doi": "10.37965/jdmd.2024.594",
+  "title": "Domain Generalization Prognosis Method for Lithium-ion Battery State of Health with Transformer and Multi-kernel MMD",
+  "journal": "Journal of Dynamics Monitoring and Diagnostics",
+  "year": 2024,
+  "cites": 11,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Health estimation (SOH)",
+   "Prognostics (RUL)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://ojs.istp-press.com/dmd/article/download/594/533",
+  "abs": "In recent years, a number of intelligent algorithm have been proposed for forecasting the lithium-ion battery state of health (SOH). Due to the varying specifications and operating conditions of batteries, it is difficult to anticipate the health condition of lithium battery as it begins to deteriorate. There are still few studies on health state prediction models for different types of batteries. In this paper, 40 battery data from 5 public datasets are selected to carry out research, and a model architecture consisting of Denoising Autoencoder and Transformer is designed. One or two types of battery packs are identified as the source domain, and multiple types of battery packs are identified as the target domain. By employing Maximum Mean Discrepancy (MMD) on the Transformer architecture, the source and target domains were evaluated and found to converge as training continued. Finally, 29 transfer learning combination tasks were constructed. Results show that the model built with two kinds of batteries as the target domain has the best prediction accuracy and excels in prediction and is versatile in its application. The experimental results also reveal that this study provides a promising tool for predicting Lithium-ion batteries' SOH and strives to build a generalized model of the Lithium-ion batteries' SOH indicators. Conflict of Interest Statement The authors declare no conflicts of interest.",
+  "assigned_func": "Prognostics (RUL)"
+ },
+ {
+  "doi": "10.3934/energy.2023043",
+  "title": "Remaining useful life indirect prediction of lithium-ion batteries using CNN-BiGRU fusion model and TPE optimization",
+  "journal": "AIMS energy",
+  "year": 2023,
+  "cites": 11,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Prognostics (RUL)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "http://www.aimspress.com/aimspress-data/aimse/2023/5/PDF/energy-11-05-043.pdf",
+  "abs": "<abstract><p>The performance of lithium-ion batteries declines rapidly over time, inducing anxiety in their usage. Ascertaining the capacity of these batteries is difficult to measure directly during online remaining useful life (RUL) prediction, and a single deep learning model falls short of accuracy and applicability in RUL predictive analysis. Hence, this study proposes a lithium-ion battery RUL indirect prediction model, fusing convolutional neural networks and bidirectional gated recurrent units (CNN-BiGRU). The analysis of characteristic parameters of battery life status reveals the selection of pressure discharge time, average discharge voltage and average temperature as health factors of lithium-ion batteries. Following this, a CNN-BiGRU model for lithium-ion battery RUL indirect prediction is established, and the Tree-structured Parzen Estimator (TPE) adaptive hyperparameter optimization method is used for CNN-BiGRU model hyperparameter optimization. Overall, comparison experiments on single-model and other fusion models demonstrate our proposed model's superiority in the prediction of RUL in terms of stability and accuracy.</p> </abstract>",
+  "assigned_func": "Prognostics (RUL)"
+ },
+ {
+  "doi": "10.1007/s11581-026-07359-5",
+  "title": "A hybrid neural network combined with variational mode decomposition for estimating state of charge of lithium-ion batteries",
+  "journal": "Ionics",
+  "year": 2026,
+  "cites": 0,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "State estimation (SOC)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "State estimation (SOC)"
+ },
+ {
+  "doi": "10.1016/j.est.2024.111549",
+  "title": "A novel genetic weight-directed feed forward backpropagation neural network for state of charge estimation of lithium-ion batteries",
+  "journal": "Journal of Energy Storage",
+  "year": 2024,
+  "cites": 12,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "State estimation (SOC)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://doi.org/10.1016/j.est.2024.111549",
+  "abs": "",
+  "assigned_func": "State estimation (SOC)"
+ },
+ {
+  "doi": "10.1016/j.jpowsour.2019.227558",
+  "title": "State-of-charge sequence estimation of lithium-ion battery based on bidirectional long short-term memory encoder-decoder architecture",
+  "journal": "Journal of Power Sources",
+  "year": 2019,
+  "cites": 148,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "State estimation (SOC)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "State estimation (SOC)"
+ },
+ {
+  "doi": "10.1038/s41598-021-84729-1",
+  "title": "A parameter adaptive method for state of charge estimation of lithium-ion batteries with an improved extended Kalman filter",
+  "journal": "Scientific Reports",
+  "year": 2021,
+  "cites": 0,
+  "databases": [
+   "DOAJ"
+  ],
+  "func_tags": [
+   "State estimation (SOC)"
+  ],
+  "theme_tags": [
+   "Physics-informed"
+  ],
+  "is_oa": true,
+  "oa_url": "",
+  "abs": "Abstract An accurate state of charge (SOC) estimation in battery management systems (BMS) is of crucial importance to guarantee the safe and effective operation of automotive batteries. However, the BMS consistently suffers from inaccuracy of SOC estimation. Herein, we propose a SOC estimation approach with both high accuracy and robustness based on an improved extended Kalman filter (IEKF). An equivalent circuit model is established, and the simulated annealing-particle swarm optimization (SA-PSO) algorithm is used for offline parameter identification. Furthermore, improvements have been made with noise adaptation, a fading filter and a linear-nonlinear filtering based on the traditional EKF method, and rigorous mathematical proof has been carried out accordingly. To deal with model mismatch, online parameter identification is achieved by a dual Kalman filter. Finally, various experiments are performed to validate the proposed IEKF. Experimental results show that the IEKF algorithm can reduce the error to 2.94% under dynamic stress test conditions, and robustness analysis is verified with noise interference, hence demonstrating its practicability for extending to state estimation of battery packs applied in real-world operating conditions.",
+  "assigned_func": "State estimation (SOC)"
+ },
+ {
+  "doi": "10.1038/s41598-026-65033-2",
+  "title": "State of charge estimation method for sodium-ion batteries based on a hybrid deep learning network",
+  "journal": "Scientific Reports",
+  "year": 2026,
+  "cites": 0,
+  "databases": [
+   "DOAJ",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "State estimation (SOC)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://www.nature.com/articles/s41598-026-65033-2_reference.pdf",
+  "abs": "Abstract With the rapid development of transportation electrification, power electronics, and large-scale renewable energy integration, the demand for high-performance and low-cost battery technologies continues to grow. Sodium-ion batteries (SIBs) have emerged as a promising alternative to lithium-ion batteries due to their abundant resources and cost advantages. However, accurate state-of-charge (SOC) estimation for SIBs remains challenging under varying temperatures, operating conditions, and cell types, limiting battery management system reliability. To address this issue, a hybrid deep learning model combining a Temporal Convolutional Network, Bidirectional Long Short-Term Memory, and Squeeze-and-Excitation module (TCN-BiLSTM-SE) is proposed for SOC estimation. Experiments were conducted on four cylindrical SIB cell types under three temperatures (5\u2103, 25\u2103, and 45\u2103) and ten operating profiles. The results demonstrate that the proposed model achieves superior SOC estimation accuracy and generalization performance compared with conventional deep learning methods across different temperatures, cell types, and operating conditions, supporting the practical application of SIBs in energy storage and electric vehicle systems.",
+  "assigned_func": "State estimation (SOC)"
+ },
+ {
+  "doi": "10.1080/10584587.2019.1592620",
+  "title": "Lithium-ion Battery Modeling and State of Charge Estimation",
+  "journal": "Integrated Ferroelectrics",
+  "year": 2019,
+  "cites": 33,
+  "databases": [
+   "Crossref"
+  ],
+  "func_tags": [
+   "State estimation (SOC)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "State estimation (SOC)"
+ },
+ {
+  "doi": "10.1080/15472450.2021.2010053",
+  "title": "Learning electric vehicle driver range anxiety with an initial state of charge-oriented gradient boosting approach",
+  "journal": "Journal of Intelligent Transportation Systems",
+  "year": 2021,
+  "cites": 44,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "State estimation (SOC)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://www.osti.gov/servlets/purl/2462812",
+  "abs": "This manuscript focuses on the modeling of electric vehicle (EV) driver\u2019s range anxiety, a fear that a vehicle does not have sufficient range, or state of charge (SOC) of the battery pack, to reach its destination and would strand its occupants. Despite numerous research studies on the modeling of charging behaviors, modeling efforts to understand at what battery percentages do EV drivers charge their vehicles, and what are the associated contributing factors, are rather limited. To this end, an ensemble learning model based on gradient boosting is developed. The model sequentially fits new predictors to new residuals of the previous prediction and, then, minimizes the loss when adding the latest prediction. A total of 18 features are defined and extracted from the multisource data, which cover information on driver, vehicles, stations, traffic conditions, as well as spatial-temporal context information of the charging events. The analyzed dataset includes 4.5-year\u2019s charging event log data from 3,096 users and 468 public charging stations in Kansas City Missouri, and the macroscopic travel demand model maintained by the metropolitan planning organization. The result shows the proposed model achieved a satisfactory result with a R square value of 0.54 and root mean square error of 0.14, both better than multiple linear regression model and random forest model. To reduce range anxiety, it is suggested that the priorities of deploying new charging facilities should be given to the areas with higher daily traffic prediction, with more conservative EV users or that are further from residential areas.",
+  "assigned_func": "State estimation (SOC)"
+ },
+ {
+  "doi": "10.1109/access.2019.2913078",
+  "title": "Accurate State-of-Charge Estimation Approach for Lithium-Ion Batteries by Gated Recurrent Unit With Ensemble Optimizer",
+  "journal": "IEEE Access",
+  "year": 2019,
+  "cites": 186,
+  "databases": [
+   "DOAJ",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "State estimation (SOC)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://ieeexplore.ieee.org/ielx7/6287639/8600701/08698286.pdf",
+  "abs": "State-of-charge (SoC) estimation is indispensable for battery management systems (BMSs). Accurate SoC estimation can improve the efficiency of battery utilization, especially for electric vehicles (EVs). Several kinds of battery SoC estimation approaches have been developed, but a simple and efficient method for battery SoC estimation that can adapt to a variety of lithium-ion batteries is worth exploring. To this end, a recurrent neural network (RNN) model based on a gated recurrent unit (GRU) is presented for battery SoC estimation. The GRU-RNN model can rapidly learn its own parameters by means of an ensemble optimization method based on the Nadam and AdaMax optimizers. The Nadam optimizer is used in the model pre-training phase to find the minimum optimized value as soon as possible, and then the AdaMax optimizer is used in the model fine-tuning phase to further determine the model parameters. To validate the effectiveness and robustness of the proposed method, the GRU-RNN model was trained and tested with three kinds of dynamic loading profiles and compared with existing SoC estimation methods. The experimental results show that the proposed method dramatically reduces the model training time and increases estimation accuracy.",
+  "assigned_func": "State estimation (SOC)"
+ },
+ {
+  "doi": "10.1109/tii.2026.3660847",
+  "title": "An Energy Compensation Method With Dropout Technique Based on Data-Driven Approach for SOE Estimation of Lithium-Ion Batteries",
+  "journal": "IEEE Transactions on Industrial Informatics",
+  "year": 2026,
+  "cites": 3,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "State estimation (SOC)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "Accurate state of energy (SOE) estimation of lithium-ion batteries (LIBs) is critical for providing feedback on the remaining range of electric vehicles, which is one of the most concerning metrics for drivers. The power integration (PI) method is a simple approach for SOE estimation and serves as the foundation for other modeling techniques. The performance of the PI method, however, is limited by its cumulative error. To tackle this issue, this article proposes an SOE estimation method with energy compensation, and the method employs a data-driven approach to reduce the cumulative error of the PI method. The causes of the cumulative error are first analyzed, and a variable maximum energy metric is presented to improve the accuracy of the cumulative discharge energy calculation. The parameters characterizing the energy errors between the maximum energy and the reference energy are extracted via data-driven methods. To use data-driven parameters for reducing cumulative error, an energy-compensated SOE estimation method is proposed by designing the scaling mechanism that considers multiple discharge factors. In addition, a dropout technique is introduced into the compensation method to prevent overcorrection under unknown working conditions. The experiments validate the effectiveness of the proposed method under complex working conditions, with satisfactory estimation results.",
+  "assigned_func": "State estimation (SOC)"
+ },
+ {
+  "doi": "10.1149/1945-7111/aeb4ee",
+  "title": "A Fusion State-of-Charge Estimation Framework for Lithium-Ion Batteries of Electric Vehicles Using Enhanced Single Particle Model and CNN-BiLSTM",
+  "journal": "Journal of The Electrochemical Society",
+  "year": 2026,
+  "cites": 0,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "State estimation (SOC)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "Accurate state-of-charge (SOC) estimation is critical for driving range prediction and battery safety in lithium-ion electric vehicles. Purely data-driven methods often lack physical interpretability, whereas electrochemical models are limited by model complexity, parameter identification, and real-time computational burden. This study proposes a physics-guided SOC estimation framework that integrates an enhanced single-particle model (ESPM) with a convolutional bidirectional long short-term memory network (CNN-BiLSTM). The ESPM incorporates electrolyte-phase dynamics and derives electrode utilization variables to describe internal electrochemical states. These physically meaningful variables are combined with measured current, voltage, and temperature as hybrid inputs, while Bayesian optimization is used to tune key hyperparameters. Experiments are performed on A123 lithium iron phosphate cells under FUDS, DST, and US06 profiles from \u2212 10 to 40 \u00b0C. The proposed framework limits maximum relative SOC errors to 4% under DST and 3% under US06, with maximum RMSE and MAE values of 1.35% and 1.08%. Compared with LSTM, GRU, and CNN-BiLSTM baselines, the framework improves estimation accuracy by 15.16% to 51.06%, demonstrating improved robustness under dynamic and wide-temperature conditions.",
+  "assigned_func": "State estimation (SOC)"
+ },
+ {
+  "doi": "10.13272/j.issn.1671-251x.2018060051",
+  "title": "State of charge prediction for mine-used power battery",
+  "journal": "Gong-kuang zidonghua",
+  "year": 2019,
+  "cites": 0,
+  "databases": [
+   "DOAJ",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "State estimation (SOC)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "",
+  "abs": "It was difficult to optimize parameters of regularization and kernel function when least squares support vector machine(LSSVM) was used to predict state of charge(SOC) of mine-used power battery, and grey wolf optimization(GWO) algorithm was prone to early maturity, poor stability and local optimization when solving constraint optimization problem alone. In view of above problems, on the basis of differential evolution GWO(DE-GWO) algorithm, non-linear convergence factor in the form of exponential function is used to improve the DE-GWO algorithm. The non-linear convergence factor has low attenuation rate in the early stage of iterative process and the global optimal solution can better be found, while it has high attenuation rate at the end of iterative process and the local optimal solution can be found more accurately, which effectively balances global search ability and local search ability. The experimental results show that the maximum absolute error and the maximum relative error of SOC prediction model for mine-used power battery are 3.7% and 5.3% respectively after LSSVM parameters are optimized by the improved DE-GWO algorithm.",
+  "assigned_func": "State estimation (SOC)"
+ },
+ {
+  "doi": "10.14419/ijet.v7i3.17.21909",
+  "title": "Review of Lithium-Ion Battery State of Charge Estimation Methodologies for Electric Vehicle Application",
+  "journal": "International Journal of Engineering and Technology",
+  "year": 2026,
+  "cites": 0,
+  "databases": [
+   "Crossref"
+  ],
+  "func_tags": [
+   "State estimation (SOC)"
+  ],
+  "theme_tags": [
+   "Reviews"
+  ],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "With the ever-rising concerns over energy conservation, global warming, and climate change issues, extensive research on electric vehicles (EVs) is being actively performed. EVs are considered to be the most promising replacement of gasoline-based vehicles in reducing CO2 emissions in recent decades. The number of EV run by rechargeable batteries has been increased significantly due to enhanced performances and efficiencies. The lithium-ion battery has some advantageous features such as lightweight, long lifespan, low self-discharge, high voltage, high energy density, and low memory effect. However, EVs using lithium-ion batteries have drawbacks with regard to short mileage, slow charging, and high cost. Moreover, load variation, temperature variations, and battery aging can degrade EV performance and efficiency. Therefore, there is an urgent necessity to develop an efficient energy storage management system that can evaluate the charging state and health condition of lithium-ion batteries. The state of charge (SOC) is an essential parameter of EV which determines the remaining charge of lithium-ion batteries. Also, SOC provides information about the charging/discharging approach and thus protects the battery from being overcharged/over discharged. This paper comprehensively reviews the different estimation methodologies to evaluate SOC. The estimation approaches of SOC are discussed in detail on their algorithm, mathematical model, strength, weakness and error rate. Finally, the review delivers some important proposals for the future development of SOC estimation in EV application.",
+  "assigned_func": "State estimation (SOC)"
+ },
+ {
+  "doi": "10.19799/j.cnki.2095-4239.2020.0132",
+  "title": "Research on SOC estimation of lithium-ion power battery based on feature combination and stacking fusion ensemble Learning",
+  "journal": "Energy Storage Science and Technology",
+  "year": 2020,
+  "cites": 4,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "State estimation (SOC)"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "\u5173\u4e8e\u7535\u6c60SOC\u4f30\u7b97\u7684\u7814\u7a76\u591a\u91c7\u7528\u5355\u4f53\u7535\u6c60\u5728\u7406\u60f3\u5b9e\u9a8c\u6761\u4ef6\u4e0b\u7684\u5145\u653e\u7535\u6570\u636e\u8fdb\u884c,\u8fd9\u672a\u5fc5\u80fd\u9002\u5e94\u771f\u5b9e\u590d\u6742\u591a\u53d8\u7684\u884c\u9a76\u5de5\u51b5\u3002\u9488\u5bf9\u6b64\u95ee\u9898,\u672c\u5de5\u4f5c\u4f9d\u6258\u65b0\u80fd\u6e90\u6c7d\u8f66\u56fd\u5bb6\u5927\u6570\u636e\u8054\u76df,\u5229\u7528\u6570\u636e\u9a71\u52a8\u7684\u65b9\u6cd5,\u6784\u5efa\u4e86\u77ac\u6001\u3001\u9a7e\u9a76\u884c\u4e3a\u3001\u8870\u8001\u3001\u65f6\u53d8\u3001\u884c\u9a76\u91cc\u7a0b\u548c\u52a8\u6001\u7279\u5f81\u6765\u4ece\u591a\u4e2a\u89d2\u5ea6\u53cd\u6620\u52a8\u529b\u7535\u6c60\u7684\u5de5\u4f5c\u72b6\u51b5\u3002\u91c7\u7528\u57fa\u4e8e\u7279\u5f81\u7ec4\u5408\u7684\u5806\u53e0\u878d\u5408\u96c6\u6210\u5b66\u4e60\u65b9\u6cd5,\u5bf9\u5b9e\u9645\u590d\u6742\u591a\u53d8\u5de5\u51b5\u4e0b\u7684\u52a8\u529b\u7535\u6c60\u653e\u7535\u8fc7\u7a0b\u8fdb\u884c\u4e86SOC\u4f30\u7b97,\u5e76\u6784\u5efa\u4e861\u4e2a\u57fa\u4e8e\u77ac\u6001\u7279\u5f81\u7684Xgboost Model 0\u53c2\u7167\u7ec4\u6a21\u578b,5\u4e2a\u57fa\u4e8e\u7279\u5f81\u7ec4\u5408\u7684Xgboost Model 1\u30012\u30013\u30015\u30016\u6a21\u578b\u4ee5\u53ca1\u4e2a\u7ebf\u6027\u6a21\u578bLinear Model 4\u8fdb\u884c\u5bf9\u6bd4\u5206\u6790\u3002\u7ed3\u679c\u8868\u660e:\u5bf9\u6bd4Model 1\uff5e6\u4e0e\u53c2\u7167\u7ec4Model 0,\u57fa\u4e8e\u7279\u5f81\u7ec4\u5408\u7684\u5806\u53e0\u878d\u5408\u6a21\u578b\uff08\u5806\u53e0\u6a21\u578b\uff09\u5e73\u5747\u7edd\u5bf9\u8bef\u5dee\uff08MAE\uff09\u3001\u5747\u65b9\u8bef\u5dee\uff08MSE\uff09\u6700\u5c0f,\u5206\u522b\u4e3a0.39\u548c0.32,\u76f8\u8f83\u4e8e\u53c2\u7167\u7ec4\u6a21\u578b\u5206\u522b\u964d\u4f4e\u4e8638%\u548c46%;\u540c\u65f6\u5176\u51b3\u5b9a\u7cfb\u6570R2\u6700\u9ad8,\u8fbe\u52300.9995,\u76f8\u8f83\u4e8e\u53c2\u7167\u7ec4\u6a21\u578b\u63d0\u9ad8\u4e862%\u3002\u5806\u53e0\u6a21\u578b\u7684\u6cdb\u5316\u80fd\u529b\u4e5f\u8868\u73b0\u826f\u597d,\u5176\u51c6\u786e\u6027\u5e73\u5747\u503c\u548c\u6807\u51c6\u5dee\u5206\u522b\u8fbe\u523098.89%\u548c0.03%\u3002\u5bf9\u6bd4Model 5\u30016\u4e0e\u53c2\u7167\u7ec4Model 0,\u53ef\u77e5\u968f\u7740\u7279\u5f81\u7ef4\u5ea6\u7684\u589e\u52a0,\u6a21\u578b\u7684MAE\u3001MSE\u4f1a\u51cf\u5c0f,R2\u4f1a\u589e\u52a0,\u6a21\u578b\u7684\u6027\u80fd\u53d8\u597d\u3002\u672c\u7814\u7a76\u6709\u52a9\u4e8e\u63a8\u52a8\u6570\u636e\u9a71\u52a8\u65b9\u6cd5\u5728\u52a8\u529b\u7535\u6c60SOC\u4f30\u7b97\u7684\u5e94\u7528,\u5bf9\u5b9e\u9645\u884c\u9a76\u7684\u7535\u52a8\u6c7d\u8f66SOC\u4f30\u7b97\u6709\u4e00\u5b9a\u6307\u5bfc\u548c\u53c2\u8003\u610f\u4e49\u3002",
+  "assigned_func": "State estimation (SOC)"
+ },
+ {
+  "doi": "10.26689/jera.v8i6.8570",
+  "title": "An Ensemble Learning Method for SOC Estimation of Lithium-Ion Batteries Using Machine Learning",
+  "journal": "Journal of Electronic Research and Application",
+  "year": 2024,
+  "cites": 6,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "State estimation (SOC)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://doi.org/10.26689/jera.v8i6.8570",
+  "abs": "Accurately assessing the State of Charge (SOC) is paramount for optimizing battery management systems, a cornerstone for ensuring peak battery performance and safety across diverse applications, encompassing vehicle powertrains and renewable energy storage systems. Confronted with the challenges of traditional SOC estimation methods, which often struggle with accuracy and cost-effectiveness, this research endeavors to elevate the precision of SOC estimation to a new level, thereby refining battery management strategies. Leveraging the power of integrated learning techniques, the study fuses Random Forest Regressor, Gradient Boosting Regressor, and Linear Regression into a comprehensive framework that substantially enhances the accuracy and overall performance of SOC predictions. By harnessing the publicly accessible National Aeronautics and Space Administration (NASA) Battery Cycle dataset, our analysis reveals that these integrated learning approaches significantly outperform traditional methods like Coulomb counting and electrochemical models, achieving remarkable improvements in SOC estimation accuracy, error reduction, and optimization of key metrics like R2 and Adjusted R2. This pioneering work propels the development of innovative battery management systems grounded in machine learning and deepens our comprehension of how this cutting-edge technology can revolutionize battery technology.",
+  "assigned_func": "State estimation (SOC)"
+ },
+ {
+  "doi": "10.28926/briliant.v9i4.1955",
+  "title": "Estimasi State Of Charge (Soc) Pada Baterai Lithium Ion Menggunakan Long Short-Term Memory (LSTM) Neural Network",
+  "journal": "Briliant Jurnal Riset dan Konseptual",
+  "year": 2024,
+  "cites": 3,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "State estimation (SOC)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "http://jurnal.unublitar.ac.id/index.php/briliant/article/download/1955/848",
+  "abs": "Lithium-ion batteries have become one of the primary choices for efficient and environmentally friendly mobility in today's era. These batteries play a crucial role in our digital lifestyle, from smartphones to electric cars. The use of these batteries involves challenges in estimating the State of Charge (SOC), which is a key parameter for monitoring the remaining energy availability in the battery. Therefore, an accurate SOC estimation method is essential for efficient energy management and battery safety. The Long Short Term Memory (LSTM) model was chosen for its ability to handle complex time-series data and nonlinear patterns in battery performance. This research aims to provide a solution for estimating the SOC of lithium-ion batteries. In this study, an RMSE value of 3.53% was achieved at a temperature of 25\u00b0C.Baterai lithium-ion telah menjadi salah satu pilihan utama untuk mobilitas yang efisien dan ramah lingkungan di era saat ini. Baterai memainkan peran penting dalam gaya hidup digital kita, mulai dari smartphone hingga mobil listrik. Penggunaan baterai ini tidak terlepas dari tantangan dalam mengestimasi State of Charge (SOC), yang merupakan parameter kunci untuk memantau ketersediaan energi yang tersisa dalam baterai. Oleh karena itu diperlukan sebuah metode Estimasi SOC yang akurat penting untuk manajemen energi yang efisien dan keamanan penggunaan baterai. Model Long Short Term Memory (LSTM) dipilih karena kemampuannya menangani data deret waktu yang kompleks dan pola nonlier dalam performa baterai. Penelitian ini diharapkan dapat menjadi salah satu solusi dalam mengestimasi SOC baterai lithium ion. Pada penelitian ini menghasilkan nilai RMSE sebesar 3,53% pada temperature 25\u00b0C.",
+  "assigned_func": "State estimation (SOC)"
+ },
+ {
+  "doi": "10.3390/machines10100912",
+  "title": "Deep Learning in the State of Charge Estimation for Li-Ion Batteries of Electric Vehicles: A Review",
+  "journal": "Machines",
+  "year": 2022,
+  "cites": 0,
+  "databases": [
+   "DOAJ"
+  ],
+  "func_tags": [
+   "State estimation (SOC)"
+  ],
+  "theme_tags": [
+   "Reviews"
+  ],
+  "is_oa": true,
+  "oa_url": "",
+  "abs": "As one of the critical state parameters of the battery management system, the state of charge (SOC) of lithium batteries can provide an essential reference for battery safety management, charge/discharge control, and the energy management of electric vehicles (EVs). To analyze the application of deep learning in electric vehicles\u2019 power battery SOC estimation, this study reviewed the technical process, common public datasets, and the neural networks used, as well as the structural characteristics and advantages and disadvantages of lithium battery SOC estimation in deep learning methods. First, the specific technical processes of the deep learning method for SOC estimation were analyzed, including data collection, data preprocessing, feature engineering, model training, and model evaluation. Second, the current commonly and publicly used lithium battery dataset was summarized. Then, the input variables, data sets, errors, and advantages and disadvantages of three types of deep learning methods were obtained using the structure of the neural network used for training as the classification criterion; further, the selection of the deep learning structure for SOC estimation was discussed. Finally, the challenges and future development directions of lithium battery SOC estimation using the deep learning method were explained. Over all, this review provides insights into deep learning for EVs\u2019 Li-ion battery SOC estimation in the future.",
+  "assigned_func": "State estimation (SOC)"
+ },
+ {
+  "doi": "10.64808/engineeringperspective.1999755",
+  "title": "A Multi-Stage AdSS-NARX-LSTM Approach for Enhanced State-of-Charge Estimation in Lithium-Ion Batteries",
+  "journal": "Engineering Perspective",
+  "year": 2026,
+  "cites": 0,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "State estimation (SOC)"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://dergipark.org.tr/en/download/article-file/6247019",
+  "abs": "Accurate state of charge (SoC) estimation is essential for the reliable operation, energy management, and safety of lithium-ion batteries in electric vehicles and energy storage systems. However, accurate estimation remains challenging due to battery nonlinearities, measurement uncertainties, and changing operating conditions. This study proposes a hybrid AdSS-NARX-LSTM framework integrating Adaptive State Smoothing (AdSS), Nonlinear Autoregressive with Exogenous Inputs (NARX), and Long Short-Term Memory (LSTM) networks for SoC estimation. Battery voltage and current are used as primary inputs. The AdSS stage generates a temporally consistent SoC trajectory through an adaptive smoothing process, reducing the influence of measurement noise and short-term signal fluctuations while preserving the overall state evolution trend. In parallel, the NARX model exploits historical input-output relationships to capture nonlinear temporal dynamics associated with battery behavior. The AdSS and NARX outputs are fused with measured variables as auxiliary features before being fed into the LSTM network. This integration enables the LSTM to exploit complementary information while learning long-term temporal dependencies from sequential data. The framework improves estimation stability and robustness without requiring complex electrochemical or equivalent-circuit models. The effectiveness of the proposed method is evaluated using five dynamic driving cycles, including US06, UDDS, LA92, HWFTa, and HWFTb. Estimation performance is assessed using mean absolute error (MAE), mean squared error (MSE), and coefficient of determination (R\u00b2) metrics and compared with AdSS, NARX, LSTM, AdSS+LSTM, and NARX+LSTM approaches. Results demonstrate that the proposed framework achieves high estimation accuracy and stable performance across different driving profiles, indicating its potential for battery management applications. Further validation, including computational complexity and embedded-system implementation, is required to assess its suitability for real-time operation.",
+  "assigned_func": "State estimation (SOC)"
+ },
+ {
+  "doi": "10.1016/j.apenergy.2020.114640",
+  "title": "Self-adapting J-type air-based battery thermal management system via model predictive control",
+  "journal": "Applied Energy",
+  "year": 2020,
+  "cites": 156,
+  "databases": [
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Thermal management"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Thermal management"
+ },
+ {
+  "doi": "10.1016/j.ijft.2024.100897",
+  "title": "Numerical and artificial neural network inspired study on step-like-plenum battery thermal management system",
+  "journal": "International Journal of Thermofluids",
+  "year": 2024,
+  "cites": 7,
+  "databases": [
+   "DOAJ",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Thermal management"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://doi.org/10.1016/j.ijft.2024.100897",
+  "abs": "This study leverage numerical simulation (NS) and artificial neural network (ANN) capabilities to carry out additional investigations on step-like plenum battery thermal management system (BTMS). Different cooling strategies have been developed over the years in BTMSs\u2019 design. Yet, air-cooling strategies still remains relevant, especially in battery-powered aircrafts, where light-weight is important and air is the preferred cooling fluid. Hence, additional study become necessary especially on the step-like plenum design to provide more insight on the performance of the design by considering several number of step, varied air inlet temperature and velocity. Computational fluid dynamics (CFD) approach was employed to obtained results for different number of step; N s = 1, 3, 4, 7, 9, 15 and 19, varied air inlet temperature; T i = 278, 298 and 318 K , and varied air inlet velocity; V i = 3, 3.5, 4, 5 and 6 m / s . Artificial Neural Network (ANN) approach was then employed to predict the BTMSs\u2019 performance for additional values of T i and V i . Minimum temperature ( T min ), maximum temperature ( T max ), maximum temperature difference (\u0394 T max ) and pressure drop (\u0394 P ) were computed. By comparing the CFD results with the result predicted by the ANN , the percentage difference, for the entire dataset were 0.01 %, 0.005 %, 1 % and 0.14 % for T max , T min \u0394 T max and \u0394 P , respectively. Based on the optimum design parameters predicted using ANN, for T max = 299.24 comprises N s = 4, V i = 6 m / s and T i = 278 K , while for \u0394 P , comprises N s = 1, V i = 3 m / s and T i = 318 K .",
+  "assigned_func": "Thermal management"
+ },
+ {
+  "doi": "10.1016/j.ijthermalsci.2025.109900",
+  "title": "Optimization and thermal performance analysis of direct cooling plates with multi-splitting-merging channels for electric-vehicle battery thermal management",
+  "journal": "International Journal of Thermal Sciences",
+  "year": 2025,
+  "cites": 28,
+  "databases": [
+   "Crossref"
+  ],
+  "func_tags": [
+   "Thermal management"
+  ],
+  "theme_tags": [],
+  "is_oa": false,
+  "oa_url": "",
+  "abs": "",
+  "assigned_func": "Thermal management"
+ },
+ {
+  "doi": "10.3390/en17164132",
+  "title": "Advanced Deep Learning Techniques for Battery Thermal Management in New Energy Vehicles",
+  "journal": "Energies",
+  "year": 2024,
+  "cites": 43,
+  "databases": [
+   "DOAJ",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Thermal management"
+  ],
+  "theme_tags": [],
+  "is_oa": true,
+  "oa_url": "https://www.mdpi.com/1996-1073/17/16/4132/pdf?version=1724083075",
+  "abs": "In the current era of energy conservation and emission reduction, the development of electric and other new energy vehicles is booming. With their various attributes, lithium batteries have become the ideal power source for new energy vehicles. However, lithium-ion batteries are highly sensitive to temperature changes. Excessive temperatures, either high or low, can lead to abnormal operation of the batteries, posing a threat to the safety of the entire vehicle. Therefore, developing a reliable and efficient Battery Thermal Management System (BTMS) that can monitor battery status and prevent thermal runaway is becoming increasingly important. In recent years, deep learning has gradually become widely applied in various fields as an efficient method, and it has also been applied to some extent in the development of BTMS. In this work, we discuss the basic principles of deep learning and related optimization principles and elaborate on the algorithmic principles, frameworks, and applications of various advanced deep learning methods in BTMS. We also discuss several emerging deep learning algorithms proposed in recent years, their principles, and their feasibility in BTMS applications. Finally, we discuss the obstacles faced by various deep learning algorithms in the development of BTMS and potential directions for development, proposing some ideas for progress. This paper aims to analyze the advanced deep learning technologies commonly used in BTMS and some emerging deep learning technologies and provide new insights into the current combination of deep learning technology in new energy trams to assist the development of BTMS.",
+  "assigned_func": "Thermal management"
+ },
+ {
+  "doi": "10.64289/iej.25.0309.2672263",
+  "title": "Advancing Battery Safety: Machine Learning-Driven Thermal Management and Cloud-Based Analytics",
+  "journal": "International Energy Journal",
+  "year": 2025,
+  "cites": 0,
+  "databases": [
+   "Crossref",
+   "OpenAlex"
+  ],
+  "func_tags": [
+   "Thermal management",
+   "Fault & safety"
+  ],
+  "theme_tags": [
+   "Cloud & fleet"
+  ],
+  "is_oa": true,
+  "oa_url": "http://www.rericjournal.ait.ac.th/index.php/reric/article/download/3112/pdf",
+  "abs": "In this paper, we explore how machine learning can be used to improve battery safety in an machine learning thermal management system, with a focus towards cloud battery safety analytics. Describing how critical the battery fire hazard mitigation is, the aim of this study is to make predictions of real values set as temperature by comparing predicted values based on three machine learning models used as linear regression, decision tree and random forest. The experimental results were analyzed based on performance metrics (explained variance), training time and prediction time for lithium iron phosphate (LiFePO4), The Random Forest model the most accurate demonstrated by the highest R\u00b2 (0.997), least MSE (0.0024) and least MAE (0.026). Learning curve and action taken curves confirm superiority of random forest model. the decision tree (R\u00b2 = 0.99 0 and MSE Lowest belonging model) also gave good results as were already in earlier models. Linear regression (fastest, least accurate with an R\u00b2 of 0.604) The results of this research highlight how essential cloud-based battery safety analytics are in harvesting ML driven methodologies for ideal mitigation of fire hazards and recommend for the use of ML particularly random forest model so as to operate energy storage systems reliably.",
+  "assigned_func": "Thermal management"
+ }
+]

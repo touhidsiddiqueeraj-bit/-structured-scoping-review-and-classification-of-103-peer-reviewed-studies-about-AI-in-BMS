@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML–BMS Multi-Database Scoping Review (n = 9,609) | Results Explorer</title>
+  <meta name="description" content="Interactive results portal for the PLOS ONE multi-database scoping review of 9,609 ML battery management studies, 103 adjudicated Tier-2a studies, and 100 stratified Tier-2b replication studies." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>ML–BMS Scoping Review</span>
+      </a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#prisma">PRISMA &amp; DBs</a>
+        <a href="#trends">Trends</a>
+        <a href="#tier2a">Tier 2a (103)</a>
+        <a href="#tier2b">Tier 2b (100)</a>
+        <a href="#explorer">Corpus Explorer</a>
+        <a href="#standards">BMS-ML-RC</a>
+        <a href="#downloads" class="nav-cta">Downloads</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="top" class="hero">
+    <div class="container">
+      <div class="pill-row">
+        <span class="pill pill-accent">Four Uncapped Databases</span>
+        <span class="pill">2019 – 28 Nov 2026</span>
+        <span class="pill">PRISMA-ScR</span>
+        <span class="pill">PCC Framework</span>
+      </div>
+      <h1 id="paper-title">Validation practice in machine-learning battery management research: a multi-database scoping review of 9,609 eligible studies with in-depth classification and stratified replication audit</h1>
+      <div class="authors-block" id="authors-block"></div>
+      <p class="affiliation" id="affiliation"></p>
+      <div class="hero-actions">
+        <a href="downloads/Manuscript.pdf" class="btn btn-primary" target="_blank" rel="noopener">Read Manuscript PDF</a>
+        <a href="#explorer" class="btn btn-secondary">Explore 203 Coded Studies</a>
+        <a href="downloads/S3_Data_ML-BMS-Corpus.xlsx" class="btn btn-outline">Download S3 Workbook (.xlsx)</a>
+        <a id="repo-link" href="https://github.com/touhidsiddiqueeraj-bit/-structured-scoping-review-and-classification-of-103-peer-reviewed-studies-about-AI-in-BMS" class="btn btn-outline" target="_blank" rel="noopener">GitHub Repository</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" class="section container">
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="callout-banner">
+        <div>
+          <strong>Core Takeaways:</strong> Multi-database expansion (OpenAlex authenticated <code>cursor=*</code>, Crossref incl. dedicated 2024 slice, DOAJ year-sliced, Europe PMC) lifted benchmark recall from <code>16.6%</code> to <code>80.0%</code> (<code>448/560</code>) and captured all <code>103/103</code> Tier-2a seed studies organically. Yet headline validation lags: only <code>9.3%</code> of Tier-2a primaries (<code>5.0%</code> in Tier 2b) test online/on vehicles, <code>18.6%</code> (<code>20.8%</code> determinable in Tier 2b) rely on trajectory-leaking splits, and <code>38%</code> of stratified Tier-2b papers remain locked behind abstract-less paywalls.
+        </div>
+      </div>
+    </section>
+
+    <section id="prisma" class="section container">
+      <div class="section-head">
+        <h2>1. Multi-Database PRISMA-ScR Funnel &amp; Database Complementarity</h2>
+        <p>Programmatic retrieval without per-query caps, year gaps, or citation thresholds across four independent scholarly indices (<code>38,987</code> raw &rarr; <code>26,334</code> unique &rarr; <code>9,609</code> eligible).</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Screening Cascade (Deterministic Stages 1–3)</h3>
+          <div id="prisma-cascade" class="cascade"></div>
+        </div>
+        <div class="card">
+          <h3>Database Presence &amp; Single-DB Exclusivity (n = 9,609)</h3>
+          <div id="db-bars" class="bar-list"></div>
+          <div class="mini-note" id="db-note"></div>
+          <div class="fig-thumb-wrap">
+            <img src="figs/fig1_prisma.png" alt="Fig 1 PRISMA-ScR Flowchart" class="fig-thumb" data-caption="Fig 1. Multi-database PRISMA-ScR selection flowchart (2019–2026)." />
+            <span class="zoom-hint">Click figure to enlarge</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trends" class="section container">
+      <div class="section-head">
+        <h2>2. Eight-Year Growth (2019–2026*), BMS Functions &amp; Leading Venues</h2>
+        <p>Annual peer-reviewed output expanded <strong>11.8&times;</strong> from 2019 (<code>232</code>) to 2026* (<code>2,734</code>), eliminating the 2024 capped-retrieval hole completely.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Annual Tier-1 Output (n = 9,609)</h3>
+          <div id="year-chart" class="svg-chart"></div>
+          <div class="fig-thumb-wrap">
+            <img src="figs/fig3_method_evolution.png" alt="Fig 3 Annual Growth and Method Evolution" class="fig-thumb" data-caption="Fig 3. Multi-database Tier-1 annual output and Tier-2a methodological shifts (2019–2026*)." />
+            <span class="zoom-hint">Click figure to enlarge</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn active" data-trend-tab="functions">BMS Functions</button>
+            <button class="tab-btn" data-trend-tab="themes">Cross-Cutting Themes</button>
+            <button class="tab-btn" data-trend-tab="journals">Top 15 Journals</button>
+          </div>
+          <div id="trend-tab-body" class="tab-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tier2a" class="section container">
+      <div class="section-head">
+        <h2>3. Adjudicated Tier-2a Audit (n = 103: 86 Primaries + 17 Reviews)</h2>
+        <p>Two-round inter-coder reliability reached <code>&kappa; = 0.92–1.00</code> under Codebook v1.1 after eight verified full-text adjudications. Click any cell in the matrix to inspect those exact papers in the Corpus Explorer below.</p>
+      </div>
+
+      <div class="card">
+        <h3>Interactive Function &times; Method Family Matrix (n = 86 Primary Studies)</h3>
+        <div id="heatmap-wrap" class="table-scroll"></div>
+      </div>
+
+      <div class="stats-row">
+        <div class="card">
+          <h3>Validation Protocol Rigor (n = 86)</h3>
+          <div id="rigor-bars" class="bar-list"></div>
+        </div>
+        <div class="card">
+          <h3>Physics-Informed Test &amp; Sensitivity Bounds</h3>
+          <ul class="metric-list" id="sensitivity-list"></ul>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Method Map (Fig 2)</h3>
+          <div class="fig-thumb-wrap">
+            <img src="figs/fig2_function_method_map.png" alt="Fig 2 Function x Method Heatmap" class="fig-thumb" data-caption="Fig 2. Adjudicated Tier-2a primary studies mapped across BMS functions and method families (n = 86)." />
+            <span class="zoom-hint">Click figure to enlarge</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Shared Benchmark Saturation (Fig 4)</h3>
+          <div class="fig-thumb-wrap">
+            <img src="figs/fig4_dataset_saturation.png" alt="Fig 4 Shared Benchmark Saturation" class="fig-thumb" data-caption="Fig 4. Concentration on Severson-MATR, NASA, and CALCE benchmarks (23/86 primaries; 23/103 total)." />
+            <span class="zoom-hint">Click figure to enlarge</span>
+          </div>
+        </div>
+      </div>
+
+      <details class="card adj-details">
+        <summary>View Round-2 Full-Text &amp; Repository Adjudication Log (n = 8 records)</summary>
+        <div id="adj-table-wrap" class="table-scroll"></div>
+      </details>
+    </section>
+
+    <section id="tier2b" class="section container">
+      <div class="section-head">
+        <h2>4. Stratified Multi-Database Replication Audit (Tier 2b, n = 100)</h2>
+        <p>Seed-pinned probability sample stratified across all 4 databases &times; 8 BMS functions testing screening precision and external generalization across the <code>9,609</code>-study corpus.</p>
+      </div>
+      <div class="card table-scroll">
+        <table class="data-table" id="comparison-table"></table>
+      </div>
+    </section>
+
+    <section id="explorer" class="section container">
+      <div class="section-head">
+        <h2>5. Interactive Corpus Explorer (Tier 2a + Tier 2b)</h2>
+        <p>Search titles, DOIs, journals, and notes, or filter by BMS function, validation tier, and evidence access.</p>
+      </div>
+
+      <div class="card">
+        <div class="explorer-top">
+          <div class="dataset-switch">
+            <button id="btn-ds-2a" class="switch-btn active">Tier 2a: Adjudicated Core (103)</button>
+            <button id="btn-ds-2b" class="switch-btn">Tier 2b: Stratified Replication (100)</button>
+          </div>
+          <div id="explorer-count" class="result-count"></div>
+        </div>
+
+        <div id="explorer-controls" class="filters-grid"></div>
+        <div id="explorer-table-wrap" class="table-scroll explorer-scroll"></div>
+      </div>
+    </section>
+
+    <section id="standards" class="section container">
+      <div class="section-head">
+        <h2>6. Automotive Safety Standards Alignment &amp; Interactive BMS-ML-RC Checklist</h2>
+        <p>Mapping measured validation deficits to UN GTR 20, GB 38031-2025, ISO 26262:2018, ISO/PAS 8800:2024, and ISO 21448, plus an interactive 12-item submission self-check.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Standards Requirement vs. Current Corpus Status</h3>
+          <div id="standards-table-wrap" class="table-scroll"></div>
+        </div>
+        <div class="card">
+          <div class="checklist-head">
+            <h3>BMS-ML-RC 12-Item Self-Check</h3>
+            <span id="checklist-score" class="score-badge">0 / 12 Complete</span>
+          </div>
+          <div id="checklist-items" class="checklist"></div>
+          <div class="checklist-actions">
+            <button id="copy-checklist" class="btn btn-primary btn-sm">Copy Markdown Checklist</button>
+            <button id="reset-checklist" class="btn btn-outline btn-sm">Reset</button>
+            <span id="copy-status" class="copy-status"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads" class="section container">
+      <div class="section-head">
+        <h2>7. Complete Open-Science &amp; Supporting Information Package</h2>
+        <p>All manuscript files, PRISMA-ScR checklist, search logs, coding workbooks, and Python pipelines are openly available below.</p>
+      </div>
+      <div class="dl-grid">
+        <a class="dl-card" href="downloads/Manuscript.pdf" target="_blank" rel="noopener">
+          <span class="dl-tag">PDF &bull; 44 Pages</span>
+          <h4>Full Revised Manuscript</h4>
+          <p>PLOS ONE LaTeX-compiled manuscript with line numbers, 4 figures, 9 tables, 111 sequential Vancouver references.</p>
+        </a>
+        <a class="dl-card" href="downloads/S1_Checklist_PRISMA_ScR.pdf" target="_blank" rel="noopener">
+          <span class="dl-tag">S1 Checklist &bull; PDF</span>
+          <h4>PRISMA-ScR Checklist</h4>
+          <p>All 20 essential and 2 optional PRISMA-ScR items mapped to exact manuscript sections and pages.</p>
+        </a>
+        <a class="dl-card" href="downloads/S2_Appendix_Robustness_Material.pdf" target="_blank" rel="noopener">
+          <span class="dl-tag">S2 Appendix &bull; PDF</span>
+          <h4>Robustness &amp; Search Appendix</h4>
+          <p>Sections S1–S9: claim rules, Monte Carlo sensitivity, MDE power, recall audit, verbatim queries, Tier-2b DOIs.</p>
+        </a>
+        <a class="dl-card" href="downloads/S3_Data_ML-BMS-Corpus.xlsx" download>
+          <span class="dl-tag">S3 Data &bull; XLSX</span>
+          <h4>Master 6-Sheet Workbook</h4>
+          <p>Papers (103), Summary, Tier1_MultiDB_Summary (9,609), Tier2b_Replication (100), Adjudication_Log (8), Conf. set.</p>
+        </a>
+        <a class="dl-card" href="downloads/S4_File_MultiDB_Pipeline_and_Logs.zip" download>
+          <span class="dl-tag">S4 File &bull; 4.86 MB ZIP</span>
+          <h4>Pipeline Scripts &amp; 26,334-Row Log</h4>
+          <p>Executable Python scripts, 26,334-row screening CSV, 9,609-study JSON, Codebook v1.1, and term rules.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>ML–BMS Scoping Review</strong> &bull; H. T. Siddiquee, S. S. Islam, J. I. Chowdhury &bull; Leading University, Sylhet, Bangladesh &bull; Open Science Companion Portal (2026)</p>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button id="lightbox-close" class="lightbox-close" aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
